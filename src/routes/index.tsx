@@ -1,24 +1,534 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { motion, useScroll, useTransform, useSpring, useMotionValue } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import heroImg from "@/assets/hero-navratna.jpg";
+import mandalaImg from "@/assets/mandala.png";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+type Gem = {
+  name: string;
+  hindi: string;
+  translit: string;
+  tagline: string;
+  planet: string;
+  color: string;
+  glow: string;
+};
+
+const GEMS: Gem[] = [
+  { name: "Ruby", hindi: "माणिक", translit: "Manik", tagline: "The King of Gems — authority, vitality & leadership.", planet: "Sun · Surya", color: "oklch(0.6 0.24 25)", glow: "oklch(0.72 0.28 22)" },
+  { name: "Pearl", hindi: "मोती", translit: "Moti", tagline: "The Ocean's Teardrop — calm, intuition & emotional harmony.", planet: "Moon · Chandra", color: "oklch(0.94 0.02 90)", glow: "oklch(0.98 0.02 90)" },
+  { name: "Red Coral", hindi: "मूंगा", translit: "Moonga", tagline: "Fire from the Sea — courage, strength & Mangal relief.", planet: "Mars · Mangal", color: "oklch(0.62 0.22 30)", glow: "oklch(0.72 0.24 30)" },
+  { name: "Emerald", hindi: "पन्ना", translit: "Panna", tagline: "The Gem of Genius — intellect, speech & commerce mastery.", planet: "Mercury · Budh", color: "oklch(0.55 0.18 155)", glow: "oklch(0.72 0.22 155)" },
+  { name: "Yellow Sapphire", hindi: "पुखराज", translit: "Pukhraj", tagline: "The Guru's Gift — wisdom, wealth, marriage & grace.", planet: "Jupiter · Guru", color: "oklch(0.82 0.18 90)", glow: "oklch(0.88 0.2 88)" },
+  { name: "Diamond", hindi: "हीरा", translit: "Heera", tagline: "The Eternal Stone — love, luxury & artistic brilliance.", planet: "Venus · Shukra", color: "oklch(0.94 0.02 260)", glow: "oklch(0.98 0.04 240)" },
+  { name: "Blue Sapphire", hindi: "नीलम", translit: "Neelam", tagline: "The Most Powerful Navratna — discipline & karmic justice.", planet: "Saturn · Shani", color: "oklch(0.35 0.18 265)", glow: "oklch(0.55 0.25 265)" },
+  { name: "Hessonite", hindi: "गोमेद", translit: "Gomed", tagline: "Taming the Shadow — career, fame, foreign fortune.", planet: "Rahu · North Node", color: "oklch(0.55 0.16 55)", glow: "oklch(0.7 0.2 55)" },
+  { name: "Cat's Eye", hindi: "लहसुनिया", translit: "Lahsuniya", tagline: "The Mystical Eye — protection, sudden wealth, mokṣa.", planet: "Ketu · South Node", color: "oklch(0.52 0.09 110)", glow: "oklch(0.7 0.14 110)" },
+];
+
+function Home() {
+  return (
+    <div className="min-h-screen overflow-x-hidden text-foreground">
+      <Nav />
+      <Hero />
+      <NavratnaOrbit />
+      <GemGrid />
+      <Difference />
+      <PlanetCorrespondence />
+      <Stats />
+      <CTA />
+      <Footer />
+    </div>
+  );
+}
+
+function Nav() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", on);
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  const links = [
+    { href: "#collection", label: "Navratna" },
+    { href: "#planets", label: "Planets" },
+    { href: "#difference", label: "Why Us" },
+    { href: "#contact", label: "Consult" },
+  ];
+  return (
+    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "backdrop-blur-xl bg-ink/60 border-b border-gold/15" : ""}`}>
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
+        <a href="#" className="flex items-center gap-2 font-display text-lg tracking-widest">
+          <span className="grid h-9 w-9 place-items-center rounded-full border border-gold/40 text-gold shadow-[inset_0_0_20px_rgba(212,175,55,.25)]">॥</span>
+          <span className="text-gold-gradient font-semibold">SHREE DEV RATNA</span>
+        </a>
+        <nav className="hidden items-center gap-8 md:flex">
+          {links.map((l) => (
+            <a key={l.href} href={l.href} className="group relative text-sm uppercase tracking-widest text-muted-foreground transition-colors hover:text-gold">
+              {l.label}
+              <span className="absolute -bottom-1 left-0 h-px w-0 bg-gradient-to-r from-gold to-transparent transition-all duration-500 group-hover:w-full" />
+            </a>
+          ))}
+          <a href="https://wa.me/919664593780" className="rounded-full border border-gold/50 px-4 py-2 text-xs uppercase tracking-widest text-gold transition hover:bg-gold hover:text-ink">Chat Now</a>
+        </nav>
+        <button aria-label="menu" onClick={() => setOpen((v) => !v)} className="md:hidden">
+          <div className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full border border-gold/40 text-gold">
+            <span className={`h-px w-4 bg-gold transition-transform ${open ? "translate-y-[3px] rotate-45" : ""}`} />
+            <span className={`h-px w-4 bg-gold transition-transform ${open ? "-translate-y-[3px] -rotate-45" : ""}`} />
+          </div>
+        </button>
+      </div>
+      {open && (
+        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mx-4 mb-4 rounded-2xl border border-gold/20 bg-ink/95 p-6 backdrop-blur md:hidden">
+          <div className="flex flex-col gap-4">
+            {links.map((l) => (
+              <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="text-lg font-display text-gold-soft">
+                {l.label}
+              </a>
+            ))}
+            <a href="https://wa.me/919664593780" className="mt-2 rounded-full bg-gold px-5 py-3 text-center text-sm uppercase tracking-widest text-ink">Chat on WhatsApp</a>
+          </div>
+        </motion.div>
+      )}
+    </header>
+  );
+}
+
+function Hero() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], [0, 200]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
+  const rotate = useTransform(scrollYProgress, [0, 1], [0, 45]);
+  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+
+  return (
+    <section ref={ref} className="relative flex min-h-[100svh] items-center justify-center pt-24 pb-16">
+      {/* cosmic bg */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <motion.img
+          src={mandalaImg}
+          alt=""
+          style={{ rotate }}
+          className="absolute left-1/2 top-1/2 h-[140vmin] w-[140vmin] -translate-x-1/2 -translate-y-1/2 opacity-[0.08] animate-spin-slow"
+        />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,oklch(0.4_0.15_320/.35),transparent_60%)]" />
+        <Sparkles />
+      </div>
+
+      <motion.div style={{ opacity }} className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-5 md:grid-cols-2 md:gap-12 md:px-8">
+        <div className="order-2 text-center md:order-1 md:text-left">
+          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="mb-4 inline-flex items-center gap-2 rounded-full border border-gold/30 px-4 py-1.5 text-xs uppercase tracking-[0.3em] text-gold">
+            <span className="h-1.5 w-1.5 rounded-full bg-gold animate-pulse-glow text-gold" />
+            Vedic Astrology · Since 2011
+          </motion.p>
+          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.9 }} className="font-display text-5xl leading-[1.05] sm:text-6xl md:text-7xl">
+            The right <span className="text-gold-gradient italic font-serif">gemstone</span> will change your <span className="text-gold-gradient">luck</span>.
+          </motion.h1>
+          <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55, duration: 0.9 }} className="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground md:mx-0">
+            Selected as per Vedic astrology, energised as per scriptures, and lab-certified — each gemstone is matched to your horoscope. Trusted by <span className="text-gold-soft">10,000+</span> seekers.
+          </motion.p>
+          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75 }} className="mt-8 flex flex-wrap items-center justify-center gap-4 md:justify-start">
+            <a href="#collection" className="group relative overflow-hidden rounded-full bg-[image:var(--gradient-gold)] px-8 py-4 text-sm font-medium uppercase tracking-widest text-ink shadow-[var(--shadow-gold)] transition hover:scale-[1.03]">
+              <span className="relative z-10">Explore Navratna</span>
+              <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
+            </a>
+            <a href="https://wa.me/919664593780" className="rounded-full border border-gold/40 px-8 py-4 text-sm uppercase tracking-widest text-gold-soft transition hover:border-gold hover:bg-gold/10">
+              Consult Now
+            </a>
+          </motion.div>
+        </div>
+
+        <motion.div style={{ y, scale }} className="order-1 md:order-2">
+          <div className="relative mx-auto aspect-square w-full max-w-[560px]">
+            <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,oklch(0.82_0.15_82/.35),transparent_60%)] blur-2xl" />
+            <motion.img
+              src={heroImg}
+              alt="Navratna sacred gemstones cluster"
+              width={1600}
+              height={1600}
+              animate={{ y: [0, -18, 0] }}
+              transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+              className="relative z-10 h-full w-full rounded-full object-cover shadow-[var(--shadow-deep)] ring-1 ring-gold/20"
+            />
+            {/* Orbit rings */}
+            <div className="absolute inset-[-8%] rounded-full border border-gold/20 animate-spin-slow" />
+            <div className="absolute inset-[-16%] rounded-full border border-dashed border-gold/10" style={{ animation: "spin-slow 60s linear infinite reverse" }} />
+          </div>
+        </motion.div>
+      </motion.div>
+
+      <div className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 text-xs uppercase tracking-[0.4em] text-gold/60">
+        <span className="inline-block animate-bounce">↓ scroll</span>
+      </div>
+    </section>
+  );
+}
+
+function Sparkles() {
+  const dots = Array.from({ length: 40 });
+  return (
+    <div className="absolute inset-0">
+      {dots.map((_, i) => {
+        const s = (i * 97) % 100;
+        const t = (i * 53) % 100;
+        const d = 3 + ((i * 7) % 6);
+        return (
+          <span
+            key={i}
+            className="absolute h-[3px] w-[3px] rounded-full bg-gold-soft"
+            style={{
+              left: `${s}%`,
+              top: `${t}%`,
+              opacity: 0.35 + ((i % 4) * 0.15),
+              animation: `float-y ${d}s ease-in-out ${(i % 5) * 0.4}s infinite`,
+              filter: "drop-shadow(0 0 6px oklch(0.82 0.15 82 / 0.8))",
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+function NavratnaOrbit() {
+  return (
+    <section id="collection" className="relative py-24 md:py-36">
+      <SectionHeader eyebrow="The Sacred Nine" title="The Navratna Collection" subtitle="Nine celestial gemstones — each a conduit between a planet's cosmic energy and your earthly destiny." />
+      <div className="relative mx-auto mt-16 grid aspect-square w-[92vw] max-w-[560px] place-items-center md:hidden">
+        <OrbitVisual />
+      </div>
+      <div className="relative mx-auto mt-16 hidden aspect-square w-full max-w-[720px] place-items-center md:grid">
+        <OrbitVisual large />
+      </div>
+    </section>
+  );
+}
+
+function OrbitVisual({ large = false }: { large?: boolean }) {
+  const radius = large ? 280 : 40; // percent of half
+  return (
+    <div className="relative h-full w-full">
+      <div className="absolute inset-[10%] rounded-full border border-gold/15 animate-spin-slow" />
+      <div className="absolute inset-[22%] rounded-full border border-dashed border-gold/10" />
+      <img src={mandalaImg} alt="" width={512} height={512} loading="lazy" className="absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 opacity-20 animate-spin-slow" />
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
+        <p className="font-devanagari text-3xl text-gold-soft md:text-5xl">नवरत्न</p>
+        <p className="mt-1 text-[10px] uppercase tracking-[0.4em] text-gold/70">nine gems · one destiny</p>
+      </div>
+      {GEMS.map((g, i) => {
+        const angle = (i / GEMS.length) * 2 * Math.PI - Math.PI / 2;
+        const x = Math.cos(angle) * (large ? 44 : 42);
+        const y = Math.sin(angle) * (large ? 44 : 42);
+        return (
+          <motion.a
+            key={g.name}
+            href={`#gem-${i}`}
+            initial={{ opacity: 0, scale: 0.4 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.08, type: "spring" }}
+            whileHover={{ scale: 1.2 }}
+            className="group absolute grid place-items-center"
+            style={{ left: `${50 + x}%`, top: `${50 + y}%`, transform: "translate(-50%,-50%)" }}
+          >
+            <Gem3D color={g.color} glow={g.glow} size={large ? 72 : 52} />
+            <span className="pointer-events-none absolute top-full mt-2 whitespace-nowrap rounded-full border border-gold/30 bg-ink/80 px-2 py-1 text-[10px] uppercase tracking-widest text-gold opacity-0 backdrop-blur transition group-hover:opacity-100">
+              {g.name}
+            </span>
+          </motion.a>
+        );
+      })}
+      {radius}
+    </div>
+  );
+}
+
+function Gem3D({ color, glow, size = 60 }: { color: string; glow: string; size?: number }) {
   return (
     <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
+      className="relative rounded-full animate-float"
+      style={{
+        width: size,
+        height: size,
+        background: `radial-gradient(circle at 30% 25%, oklch(1 0 0 / .9), ${color} 40%, ${color} 60%, oklch(0.15 0.03 300) 100%)`,
+        boxShadow: `0 0 30px ${glow}, inset -6px -8px 20px oklch(0 0 0 / .55), inset 4px 4px 12px oklch(1 0 0 / .35)`,
+      }}
     >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
+      <div
+        className="absolute rounded-full"
+        style={{
+          left: "18%",
+          top: "12%",
+          width: "35%",
+          height: "28%",
+          background: "radial-gradient(ellipse, oklch(1 0 0 / .8), transparent 70%)",
+          filter: "blur(2px)",
+        }}
+      />
+      <div
+        className="absolute inset-0 rounded-full ring-2"
+        style={{ boxShadow: `inset 0 0 0 2px oklch(0.72 0.16 82 / .6)` }}
       />
     </div>
+  );
+}
+
+function GemGrid() {
+  return (
+    <section className="relative py-20 md:py-28">
+      <div className="mx-auto grid max-w-7xl gap-5 px-5 sm:grid-cols-2 md:px-8 lg:grid-cols-3">
+        {GEMS.map((g, i) => (
+          <GemCard key={g.name} gem={g} index={i} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function GemCard({ gem, index }: { gem: Gem; index: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const rx = useSpring(useMotionValue(0), { stiffness: 150, damping: 15 });
+  const ry = useSpring(useMotionValue(0), { stiffness: 150, damping: 15 });
+
+  function handleMove(e: React.MouseEvent) {
+    const el = ref.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    ry.set(px * 18);
+    rx.set(-py * 18);
+  }
+  function reset() { rx.set(0); ry.set(0); }
+
+  return (
+    <motion.div
+      id={`gem-${index}`}
+      ref={ref}
+      onMouseMove={handleMove}
+      onMouseLeave={reset}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ delay: (index % 3) * 0.1 }}
+      style={{ perspective: 1200 }}
+      className="group relative"
+    >
+      <motion.div
+        style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}
+        className="glass relative overflow-hidden rounded-3xl p-8"
+      >
+        <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-40 blur-3xl transition group-hover:opacity-70"
+          style={{ background: `radial-gradient(circle, ${gem.glow}, transparent 70%)` }} />
+        <div className="relative flex items-start justify-between" style={{ transform: "translateZ(40px)" }}>
+          <div>
+            <p className="text-[10px] uppercase tracking-[0.35em] text-gold/70">{gem.planet}</p>
+            <h3 className="mt-2 font-display text-3xl text-gold-soft">{gem.name}</h3>
+            <p className="mt-1 font-devanagari text-xl text-foreground/90">{gem.hindi} <span className="text-sm text-muted-foreground">· {gem.translit}</span></p>
+          </div>
+          <Gem3D color={gem.color} glow={gem.glow} size={64} />
+        </div>
+        <p className="relative mt-6 text-sm leading-relaxed text-muted-foreground" style={{ transform: "translateZ(20px)" }}>
+          {gem.tagline}
+        </p>
+        <div className="relative mt-6 flex items-center justify-between" style={{ transform: "translateZ(30px)" }}>
+          <a href="#" className="text-xs uppercase tracking-[0.3em] text-gold transition-all hover:tracking-[0.4em]">
+            Explore →
+          </a>
+          <span className="font-serif italic text-xs text-gold/50">No.{String(index + 1).padStart(2, "0")}</span>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+function SectionHeader({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle?: string }) {
+  return (
+    <div className="mx-auto max-w-3xl px-5 text-center md:px-8">
+      <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.4em] text-gold/70">
+        <span className="h-px w-8 bg-gold/40" />{eyebrow}<span className="h-px w-8 bg-gold/40" />
+      </motion.p>
+      <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="mt-4 font-display text-4xl leading-tight md:text-6xl">
+        <span className="text-gold-gradient">{title}</span>
+      </motion.h2>
+      {subtitle && (
+        <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="mx-auto mt-5 max-w-xl text-base text-muted-foreground md:text-lg">
+          {subtitle}
+        </motion.p>
+      )}
+    </div>
+  );
+}
+
+function Difference() {
+  const items = [
+    { title: "Lab Certified", desc: "Every gemstone certified by GIA, GRS, IGI, or Gübelin. Complete treatment disclosure. No exceptions.", icon: "◈" },
+    { title: "Expert Astrology", desc: "Our Jyotish consultants analyse your birth chart before recommending any gemstone. Science meets tradition.", icon: "☉" },
+    { title: "Finest Origins", desc: "Kashmir Blue Sapphires. Colombian Emeralds. Burmese Rubies. Ceylon Yellow Sapphires. Only the best.", icon: "❖" },
+  ];
+  return (
+    <section id="difference" className="relative py-24 md:py-36">
+      <SectionHeader eyebrow="Why Choose Us" title="The Shreedevratna Difference" />
+      <div className="mx-auto mt-16 grid max-w-6xl gap-6 px-5 md:grid-cols-3 md:px-8">
+        {items.map((it, i) => (
+          <motion.div
+            key={it.title}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.15 }}
+            className="glass group relative overflow-hidden rounded-3xl p-8 text-center transition hover:-translate-y-2"
+          >
+            <div className="mx-auto grid h-16 w-16 place-items-center rounded-full border border-gold/40 text-3xl text-gold transition group-hover:rotate-180 group-hover:bg-gold/10" style={{ transitionDuration: "800ms" }}>
+              {it.icon}
+            </div>
+            <h3 className="mt-5 font-display text-2xl text-gold-soft">{it.title}</h3>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{it.desc}</p>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function PlanetCorrespondence() {
+  return (
+    <section id="planets" className="relative py-24 md:py-36">
+      <SectionHeader eyebrow="Cosmic Correspondence" title="Every Planet Has Its Gem" subtitle="A living map between the graha and the ratna they command." />
+      <div className="mx-auto mt-16 max-w-6xl px-5 md:px-8">
+        <div className="relative overflow-hidden rounded-3xl border border-gold/20 bg-surface/50 p-4 md:p-8 backdrop-blur">
+          <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-gold/10 blur-3xl" />
+          <div className="relative grid gap-3 md:grid-cols-2">
+            {GEMS.map((g, i) => (
+              <motion.div
+                key={g.name}
+                initial={{ opacity: 0, x: i % 2 ? 30 : -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: (i % 4) * 0.08 }}
+                className="group flex items-center gap-4 rounded-2xl border border-transparent p-4 transition hover:border-gold/30 hover:bg-gold/5"
+              >
+                <Gem3D color={g.color} glow={g.glow} size={48} />
+                <div className="min-w-0 flex-1">
+                  <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">{g.planet}</p>
+                  <p className="truncate font-display text-lg text-gold-soft">{g.name} · <span className="font-devanagari">{g.hindi}</span></p>
+                </div>
+                <span className="hidden shrink-0 text-gold/40 transition group-hover:translate-x-1 group-hover:text-gold md:block">→</span>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Stats() {
+  const stats = [
+    { value: 10000, suffix: "+", label: "Happy Seekers" },
+    { value: 9, suffix: "", label: "Sacred Navratna Gems" },
+    { value: 100, suffix: "%", label: "Lab Certified" },
+    { value: 14, suffix: "+", label: "Years of Trust" },
+  ];
+  return (
+    <section className="relative py-20 md:py-28">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-5 md:grid-cols-4 md:px-8">
+        {stats.map((s, i) => (
+          <motion.div
+            key={s.label}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.1 }}
+            className="glass rounded-3xl p-6 text-center"
+          >
+            <Counter to={s.value} suffix={s.suffix} />
+            <p className="mt-2 text-xs uppercase tracking-[0.3em] text-muted-foreground">{s.label}</p>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
+  const [n, setN] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        const start = performance.now();
+        const dur = 1800;
+        const step = (t: number) => {
+          const p = Math.min(1, (t - start) / dur);
+          setN(Math.floor(p * to));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+        io.disconnect();
+      }
+    }, { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [to]);
+  return (
+    <span ref={ref} className="font-display text-4xl md:text-5xl text-gold-gradient">
+      {n.toLocaleString()}{suffix}
+    </span>
+  );
+}
+
+function CTA() {
+  return (
+    <section id="contact" className="relative py-24 md:py-36">
+      <div className="mx-auto max-w-5xl px-5 md:px-8">
+        <div className="relative overflow-hidden rounded-[2rem] border border-gold/25 p-8 md:p-16 text-center"
+          style={{ background: "radial-gradient(ellipse at top, oklch(0.28 0.08 320) 0%, oklch(0.1 0.03 310) 70%)" }}>
+          <img src={mandalaImg} alt="" width={600} height={600} loading="lazy" className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 opacity-20 animate-spin-slow" />
+          <img src={mandalaImg} alt="" width={600} height={600} loading="lazy" className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 opacity-10" style={{ animation: "spin-slow 80s linear infinite reverse" }} />
+          <p className="text-xs uppercase tracking-[0.4em] text-gold/70">Personal Consultation</p>
+          <h2 className="mx-auto mt-4 max-w-2xl font-display text-4xl leading-tight md:text-6xl">
+            <span className="text-gold-gradient">Find your perfect gemstone</span>
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
+            Share your birth chart with our Jyotish consultants. Receive a horoscope-matched, certified Navratna — hand-picked for your path.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <a href="tel:919664593780" className="rounded-full bg-[image:var(--gradient-gold)] px-8 py-4 text-sm font-medium uppercase tracking-widest text-ink shadow-[var(--shadow-gold)] transition hover:scale-[1.03]">
+              ☎ Call Now
+            </a>
+            <a href="https://wa.me/919664593780" className="rounded-full border border-gold/40 px-8 py-4 text-sm uppercase tracking-widest text-gold-soft transition hover:bg-gold/10">
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="relative border-t border-gold/15 py-10">
+      <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 px-5 text-center md:flex-row md:justify-between md:text-left md:px-8">
+        <div className="flex items-center gap-2">
+          <span className="grid h-8 w-8 place-items-center rounded-full border border-gold/40 text-gold">॥</span>
+          <span className="font-display tracking-widest text-gold-soft">SHREE DEV RATNA</span>
+        </div>
+        <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} Shree Dev Ratna · Sacred gems, honestly certified.</p>
+        <div className="flex gap-4 text-xs uppercase tracking-widest text-muted-foreground">
+          <a href="#collection" className="hover:text-gold">Collection</a>
+          <a href="#contact" className="hover:text-gold">Consult</a>
+        </div>
+      </div>
+    </footer>
   );
 }
