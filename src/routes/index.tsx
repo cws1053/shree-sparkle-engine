@@ -244,7 +244,6 @@ function OrbitVisual({ large = false }: { large?: boolean }) {
           </motion.a>
         );
       })}
-      {radius}
     </div>
   );
 }
