@@ -257,7 +257,7 @@ function OrbitVisual({ large = false }: { large?: boolean }) {
             className="group absolute grid place-items-center"
             style={{ left: `${50 + x}%`, top: `${50 + y}%`, transform: "translate(-50%,-50%)" }}
           >
-            <Gem3D color={g.color} glow={g.glow} size={large ? 72 : 52} />
+            <Gem3D color={g.color} glow={g.glow} size={large ? 80 : 58} image={g.image} />
             <span className="pointer-events-none absolute top-full mt-2 whitespace-nowrap rounded-full border border-gold/30 bg-ink/80 px-2 py-1 text-[10px] uppercase tracking-widest text-gold opacity-0 backdrop-blur transition group-hover:opacity-100">
               {g.name}
             </span>
@@ -369,7 +369,7 @@ function GemCard({ gem, index }: { gem: Gem; index: number }) {
             <h3 className="mt-2 font-display text-3xl text-gold-soft">{gem.name}</h3>
             <p className="mt-1 font-devanagari text-xl text-foreground/90">{gem.hindi} <span className="text-sm text-muted-foreground">· {gem.translit}</span></p>
           </div>
-          <Gem3D color={gem.color} glow={gem.glow} size={64} />
+          <Gem3D color={gem.color} glow={gem.glow} size={76} image={gem.image} />
         </div>
         <p className="relative mt-6 text-sm leading-relaxed text-muted-foreground" style={{ transform: "translateZ(20px)" }}>
           {gem.tagline}
