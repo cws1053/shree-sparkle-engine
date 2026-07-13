@@ -3,7 +3,12 @@ import { motion, useScroll, useTransform, useSpring, useMotionValue } from "moti
 import { useEffect, useRef, useState } from "react";
 import heroImg from "@/assets/hero-navratna.jpg";
 import mandalaImg from "@/assets/mandala.png";
+import brandLogo from "@/assets/sdr-logo.webp";
+import brandHero from "@/assets/sdr-hero.webp";
 import { useCart } from "@/lib/cart";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { RudrakshaSection } from "@/components/rudraksha-section";
+import { YouTubeSection } from "@/components/youtube-section";
 
 export const Route = createFileRoute("/")({
   component: Home,
@@ -39,8 +44,10 @@ function Home() {
       <Hero />
       <NavratnaOrbit />
       <GemGrid />
+      <RudrakshaSection />
       <Difference />
       <PlanetCorrespondence />
+      <YouTubeSection />
       <Stats />
       <CTA />
       <Footer />
@@ -63,11 +70,11 @@ function Nav() {
     { href: "#difference", label: "Why Us" },
   ];
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "backdrop-blur-xl bg-ink/60 border-b border-gold/15" : ""}`}>
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 md:px-8">
+    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "backdrop-blur-xl bg-background/70 border-b border-gold/15" : ""}`}>
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-3 md:px-8">
         <a href="#" className="flex min-w-0 items-center gap-2 font-display text-lg tracking-widest">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-gold/40 text-gold shadow-[inset_0_0_20px_rgba(212,175,55,.25)]">॥</span>
-          <span className="text-gold-gradient truncate font-semibold">SHREE DEV RATNA</span>
+          <img src={brandLogo} alt="Shree Dev Ratna" className="h-8 w-auto md:h-10" />
+          <span className="text-gold-gradient hidden truncate font-semibold sm:inline">SHREE DEV RATNA</span>
         </a>
         <nav className="hidden items-center gap-8 md:flex">
           {links.map((l) => (
@@ -79,6 +86,7 @@ function Nav() {
           <Link to="/shop" className="text-sm uppercase tracking-widest text-muted-foreground transition-colors hover:text-gold">Shop</Link>
         </nav>
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <Link to="/cart" aria-label="Cart" className="relative grid h-10 w-10 place-items-center rounded-full border border-gold/40 text-gold transition hover:bg-gold/10">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 4h2l2.4 12.5a2 2 0 0 0 2 1.5h8.5a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="21" r="1.4"/><circle cx="17" cy="21" r="1.4"/></svg>
             {count > 0 && <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[10px] font-bold text-ink">{count}</span>}
@@ -157,8 +165,8 @@ function Hero() {
           <div className="relative mx-auto aspect-square w-full max-w-[560px]">
             <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,oklch(0.82_0.15_82/.35),transparent_60%)] blur-2xl" />
             <motion.img
-              src={heroImg}
-              alt="Navratna sacred gemstones cluster"
+              src={brandHero}
+              alt="Shree Dev Ratna Navratna gemstones"
               width={1600}
               height={1600}
               animate={{ y: [0, -18, 0] }}
