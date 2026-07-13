@@ -14,7 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      gem_leads: {
+        Row: {
+          birth_place: string | null
+          birth_time: string | null
+          chat: Json | null
+          concern: string | null
+          created_at: string
+          dob: string | null
+          gender: string | null
+          id: string
+          name: string | null
+          phone: string
+          recommendation: Json | null
+        }
+        Insert: {
+          birth_place?: string | null
+          birth_time?: string | null
+          chat?: Json | null
+          concern?: string | null
+          created_at?: string
+          dob?: string | null
+          gender?: string | null
+          id?: string
+          name?: string | null
+          phone: string
+          recommendation?: Json | null
+        }
+        Update: {
+          birth_place?: string | null
+          birth_time?: string | null
+          chat?: Json | null
+          concern?: string | null
+          created_at?: string
+          dob?: string | null
+          gender?: string | null
+          id?: string
+          name?: string | null
+          phone?: string
+          recommendation?: Json | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
