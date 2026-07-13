@@ -23,18 +23,21 @@ type Gem = {
   color: string;
   glow: string;
   slug: string;
+  image: string;
 };
 
+const gemImg = (slug: string) => getCategory(slug)?.products?.[0]?.image ?? "";
+
 const GEMS: Gem[] = [
-  { name: "Ruby", hindi: "माणिक", translit: "Manik", tagline: "The King of Gems — authority, vitality & leadership.", planet: "Sun · Surya", color: "oklch(0.6 0.24 25)", glow: "oklch(0.72 0.28 22)", slug: "ruby-manik-stone" },
-  { name: "Pearl", hindi: "मोती", translit: "Moti", tagline: "The Ocean's Teardrop — calm, intuition & emotional harmony.", planet: "Moon · Chandra", color: "oklch(0.94 0.02 90)", glow: "oklch(0.98 0.02 90)", slug: "pearl-moti-stone" },
-  { name: "Red Coral", hindi: "मूंगा", translit: "Moonga", tagline: "Fire from the Sea — courage, strength & Mangal relief.", planet: "Mars · Mangal", color: "oklch(0.62 0.22 30)", glow: "oklch(0.72 0.24 30)", slug: "red-coral-moonga-stone" },
-  { name: "Emerald", hindi: "पन्ना", translit: "Panna", tagline: "The Gem of Genius — intellect, speech & commerce mastery.", planet: "Mercury · Budh", color: "oklch(0.55 0.18 155)", glow: "oklch(0.72 0.22 155)", slug: "emerald-panna-stone" },
-  { name: "Yellow Sapphire", hindi: "पुखराज", translit: "Pukhraj", tagline: "The Guru's Gift — wisdom, wealth, marriage & grace.", planet: "Jupiter · Guru", color: "oklch(0.82 0.18 90)", glow: "oklch(0.88 0.2 88)", slug: "yellow-sapphire-pukhraj-stone" },
-  { name: "Diamond", hindi: "हीरा", translit: "Heera", tagline: "The Eternal Stone — love, luxury & artistic brilliance.", planet: "Venus · Shukra", color: "oklch(0.94 0.02 260)", glow: "oklch(0.98 0.04 240)", slug: "diamond-heera-stone" },
-  { name: "Blue Sapphire", hindi: "नीलम", translit: "Neelam", tagline: "The Most Powerful Navratna — discipline & karmic justice.", planet: "Saturn · Shani", color: "oklch(0.35 0.18 265)", glow: "oklch(0.55 0.25 265)", slug: "blue-sapphire-neelam-stone" },
-  { name: "Hessonite", hindi: "गोमेद", translit: "Gomed", tagline: "Taming the Shadow — career, fame, foreign fortune.", planet: "Rahu · North Node", color: "oklch(0.55 0.16 55)", glow: "oklch(0.7 0.2 55)", slug: "hessonite-gomed-stone" },
-  { name: "Cat's Eye", hindi: "लहसुनिया", translit: "Lahsuniya", tagline: "The Mystical Eye — protection, sudden wealth, mokṣa.", planet: "Ketu · South Node", color: "oklch(0.52 0.09 110)", glow: "oklch(0.7 0.14 110)", slug: "cats-eye-lahsuniya-stone" },
+  { name: "Ruby", hindi: "माणिक", translit: "Manik", tagline: "The King of Gems — authority, vitality & leadership.", planet: "Sun · Surya", color: "oklch(0.6 0.24 25)", glow: "oklch(0.72 0.28 22)", slug: "ruby-manik-stone", image: gemImg("ruby-manik-stone") },
+  { name: "Pearl", hindi: "मोती", translit: "Moti", tagline: "The Ocean's Teardrop — calm, intuition & emotional harmony.", planet: "Moon · Chandra", color: "oklch(0.94 0.02 90)", glow: "oklch(0.98 0.02 90)", slug: "pearl-moti-stone", image: gemImg("pearl-moti-stone") },
+  { name: "Red Coral", hindi: "मूंगा", translit: "Moonga", tagline: "Fire from the Sea — courage, strength & Mangal relief.", planet: "Mars · Mangal", color: "oklch(0.62 0.22 30)", glow: "oklch(0.72 0.24 30)", slug: "red-coral-moonga-stone", image: gemImg("red-coral-moonga-stone") },
+  { name: "Emerald", hindi: "पन्ना", translit: "Panna", tagline: "The Gem of Genius — intellect, speech & commerce mastery.", planet: "Mercury · Budh", color: "oklch(0.55 0.18 155)", glow: "oklch(0.72 0.22 155)", slug: "emerald-panna-stone", image: gemImg("emerald-panna-stone") },
+  { name: "Yellow Sapphire", hindi: "पुखराज", translit: "Pukhraj", tagline: "The Guru's Gift — wisdom, wealth, marriage & grace.", planet: "Jupiter · Guru", color: "oklch(0.82 0.18 90)", glow: "oklch(0.88 0.2 88)", slug: "yellow-sapphire-pukhraj-stone", image: gemImg("yellow-sapphire-pukhraj-stone") },
+  { name: "Diamond", hindi: "हीरा", translit: "Heera", tagline: "The Eternal Stone — love, luxury & artistic brilliance.", planet: "Venus · Shukra", color: "oklch(0.94 0.02 260)", glow: "oklch(0.98 0.04 240)", slug: "diamond-heera-stone", image: gemImg("diamond-heera-stone") },
+  { name: "Blue Sapphire", hindi: "नीलम", translit: "Neelam", tagline: "The Most Powerful Navratna — discipline & karmic justice.", planet: "Saturn · Shani", color: "oklch(0.35 0.18 265)", glow: "oklch(0.55 0.25 265)", slug: "blue-sapphire-neelam-stone", image: gemImg("blue-sapphire-neelam-stone") },
+  { name: "Hessonite", hindi: "गोमेद", translit: "Gomed", tagline: "Taming the Shadow — career, fame, foreign fortune.", planet: "Rahu · North Node", color: "oklch(0.55 0.16 55)", glow: "oklch(0.7 0.2 55)", slug: "hessonite-gomed-stone", image: gemImg("hessonite-gomed-stone") },
+  { name: "Cat's Eye", hindi: "लहसुनिया", translit: "Lahsuniya", tagline: "The Mystical Eye — protection, sudden wealth, mokṣa.", planet: "Ketu · South Node", color: "oklch(0.52 0.09 110)", glow: "oklch(0.7 0.14 110)", slug: "cats-eye-lahsuniya-stone", image: gemImg("cats-eye-lahsuniya-stone") },
 ];
 
 function Home() {
