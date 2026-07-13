@@ -9,8 +9,14 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as EmeraldPannaStoneRouteImport } from './routes/emerald-panna-stone'
 import { Route as IndexRouteImport } from './routes/index'
 
+const EmeraldPannaStoneRoute = EmeraldPannaStoneRouteImport.update({
+  id: '/emerald-panna-stone',
+  path: '/emerald-panna-stone',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +25,39 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/emerald-panna-stone': typeof EmeraldPannaStoneRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/emerald-panna-stone': typeof EmeraldPannaStoneRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/emerald-panna-stone': typeof EmeraldPannaStoneRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/emerald-panna-stone'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/emerald-panna-stone'
+  id: '__root__' | '/' | '/emerald-panna-stone'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  EmeraldPannaStoneRoute: typeof EmeraldPannaStoneRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/emerald-panna-stone': {
+      id: '/emerald-panna-stone'
+      path: '/emerald-panna-stone'
+      fullPath: '/emerald-panna-stone'
+      preLoaderRoute: typeof EmeraldPannaStoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,6 +70,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  EmeraldPannaStoneRoute: EmeraldPannaStoneRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
