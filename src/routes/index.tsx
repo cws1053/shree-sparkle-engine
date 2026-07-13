@@ -1,14 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useScroll, useTransform, useSpring, useMotionValue } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import heroImg from "@/assets/hero-navratna.jpg";
+import heroImg from "@/assets/hero-navratna-v2.jpg";
 import mandalaImg from "@/assets/mandala.png";
 import brandLogo from "@/assets/sdr-logo.webp";
-import brandHero from "@/assets/sdr-hero.webp";
 import { useCart } from "@/lib/cart";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { RudrakshaSection } from "@/components/rudraksha-section";
 import { YouTubeSection } from "@/components/youtube-section";
+import { getCategory } from "@/lib/catalog";
 
 export const Route = createFileRoute("/")({
   component: Home,
