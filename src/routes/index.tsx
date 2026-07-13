@@ -1,8 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useScroll, useTransform, useSpring, useMotionValue } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import heroImg from "@/assets/hero-navratna.jpg";
 import mandalaImg from "@/assets/mandala.png";
+import { useCart } from "@/lib/cart";
 
 export const Route = createFileRoute("/")({
   component: Home,
@@ -16,18 +17,19 @@ type Gem = {
   planet: string;
   color: string;
   glow: string;
+  slug: string;
 };
 
 const GEMS: Gem[] = [
-  { name: "Ruby", hindi: "माणिक", translit: "Manik", tagline: "The King of Gems — authority, vitality & leadership.", planet: "Sun · Surya", color: "oklch(0.6 0.24 25)", glow: "oklch(0.72 0.28 22)" },
-  { name: "Pearl", hindi: "मोती", translit: "Moti", tagline: "The Ocean's Teardrop — calm, intuition & emotional harmony.", planet: "Moon · Chandra", color: "oklch(0.94 0.02 90)", glow: "oklch(0.98 0.02 90)" },
-  { name: "Red Coral", hindi: "मूंगा", translit: "Moonga", tagline: "Fire from the Sea — courage, strength & Mangal relief.", planet: "Mars · Mangal", color: "oklch(0.62 0.22 30)", glow: "oklch(0.72 0.24 30)" },
-  { name: "Emerald", hindi: "पन्ना", translit: "Panna", tagline: "The Gem of Genius — intellect, speech & commerce mastery.", planet: "Mercury · Budh", color: "oklch(0.55 0.18 155)", glow: "oklch(0.72 0.22 155)" },
-  { name: "Yellow Sapphire", hindi: "पुखराज", translit: "Pukhraj", tagline: "The Guru's Gift — wisdom, wealth, marriage & grace.", planet: "Jupiter · Guru", color: "oklch(0.82 0.18 90)", glow: "oklch(0.88 0.2 88)" },
-  { name: "Diamond", hindi: "हीरा", translit: "Heera", tagline: "The Eternal Stone — love, luxury & artistic brilliance.", planet: "Venus · Shukra", color: "oklch(0.94 0.02 260)", glow: "oklch(0.98 0.04 240)" },
-  { name: "Blue Sapphire", hindi: "नीलम", translit: "Neelam", tagline: "The Most Powerful Navratna — discipline & karmic justice.", planet: "Saturn · Shani", color: "oklch(0.35 0.18 265)", glow: "oklch(0.55 0.25 265)" },
-  { name: "Hessonite", hindi: "गोमेद", translit: "Gomed", tagline: "Taming the Shadow — career, fame, foreign fortune.", planet: "Rahu · North Node", color: "oklch(0.55 0.16 55)", glow: "oklch(0.7 0.2 55)" },
-  { name: "Cat's Eye", hindi: "लहसुनिया", translit: "Lahsuniya", tagline: "The Mystical Eye — protection, sudden wealth, mokṣa.", planet: "Ketu · South Node", color: "oklch(0.52 0.09 110)", glow: "oklch(0.7 0.14 110)" },
+  { name: "Ruby", hindi: "माणिक", translit: "Manik", tagline: "The King of Gems — authority, vitality & leadership.", planet: "Sun · Surya", color: "oklch(0.6 0.24 25)", glow: "oklch(0.72 0.28 22)", slug: "ruby-manik-stone" },
+  { name: "Pearl", hindi: "मोती", translit: "Moti", tagline: "The Ocean's Teardrop — calm, intuition & emotional harmony.", planet: "Moon · Chandra", color: "oklch(0.94 0.02 90)", glow: "oklch(0.98 0.02 90)", slug: "pearl-moti-stone" },
+  { name: "Red Coral", hindi: "मूंगा", translit: "Moonga", tagline: "Fire from the Sea — courage, strength & Mangal relief.", planet: "Mars · Mangal", color: "oklch(0.62 0.22 30)", glow: "oklch(0.72 0.24 30)", slug: "red-coral-moonga-stone" },
+  { name: "Emerald", hindi: "पन्ना", translit: "Panna", tagline: "The Gem of Genius — intellect, speech & commerce mastery.", planet: "Mercury · Budh", color: "oklch(0.55 0.18 155)", glow: "oklch(0.72 0.22 155)", slug: "emerald-panna-stone" },
+  { name: "Yellow Sapphire", hindi: "पुखराज", translit: "Pukhraj", tagline: "The Guru's Gift — wisdom, wealth, marriage & grace.", planet: "Jupiter · Guru", color: "oklch(0.82 0.18 90)", glow: "oklch(0.88 0.2 88)", slug: "yellow-sapphire-pukhraj-stone" },
+  { name: "Diamond", hindi: "हीरा", translit: "Heera", tagline: "The Eternal Stone — love, luxury & artistic brilliance.", planet: "Venus · Shukra", color: "oklch(0.94 0.02 260)", glow: "oklch(0.98 0.04 240)", slug: "diamond-heera-stone" },
+  { name: "Blue Sapphire", hindi: "नीलम", translit: "Neelam", tagline: "The Most Powerful Navratna — discipline & karmic justice.", planet: "Saturn · Shani", color: "oklch(0.35 0.18 265)", glow: "oklch(0.55 0.25 265)", slug: "blue-sapphire-neelam-stone" },
+  { name: "Hessonite", hindi: "गोमेद", translit: "Gomed", tagline: "Taming the Shadow — career, fame, foreign fortune.", planet: "Rahu · North Node", color: "oklch(0.55 0.16 55)", glow: "oklch(0.7 0.2 55)", slug: "hessonite-gomed-stone" },
+  { name: "Cat's Eye", hindi: "लहसुनिया", translit: "Lahsuniya", tagline: "The Mystical Eye — protection, sudden wealth, mokṣa.", planet: "Ketu · South Node", color: "oklch(0.52 0.09 110)", glow: "oklch(0.7 0.14 110)", slug: "cats-eye-lahsuniya-stone" },
 ];
 
 function Home() {
@@ -49,6 +51,7 @@ function Home() {
 function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { count } = useCart();
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", on);
@@ -58,14 +61,13 @@ function Nav() {
     { href: "#collection", label: "Navratna" },
     { href: "#planets", label: "Planets" },
     { href: "#difference", label: "Why Us" },
-    { href: "#contact", label: "Consult" },
   ];
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "backdrop-blur-xl bg-ink/60 border-b border-gold/15" : ""}`}>
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
-        <a href="#" className="flex items-center gap-2 font-display text-lg tracking-widest">
-          <span className="grid h-9 w-9 place-items-center rounded-full border border-gold/40 text-gold shadow-[inset_0_0_20px_rgba(212,175,55,.25)]">॥</span>
-          <span className="text-gold-gradient font-semibold">SHREE DEV RATNA</span>
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 md:px-8">
+        <a href="#" className="flex min-w-0 items-center gap-2 font-display text-lg tracking-widest">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-gold/40 text-gold shadow-[inset_0_0_20px_rgba(212,175,55,.25)]">॥</span>
+          <span className="text-gold-gradient truncate font-semibold">SHREE DEV RATNA</span>
         </a>
         <nav className="hidden items-center gap-8 md:flex">
           {links.map((l) => (
@@ -74,23 +76,30 @@ function Nav() {
               <span className="absolute -bottom-1 left-0 h-px w-0 bg-gradient-to-r from-gold to-transparent transition-all duration-500 group-hover:w-full" />
             </a>
           ))}
-          <a href="https://wa.me/919664593780" className="rounded-full border border-gold/50 px-4 py-2 text-xs uppercase tracking-widest text-gold transition hover:bg-gold hover:text-ink">Chat Now</a>
+          <Link to="/shop" className="text-sm uppercase tracking-widest text-muted-foreground transition-colors hover:text-gold">Shop</Link>
         </nav>
-        <button aria-label="menu" onClick={() => setOpen((v) => !v)} className="md:hidden">
-          <div className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full border border-gold/40 text-gold">
-            <span className={`h-px w-4 bg-gold transition-transform ${open ? "translate-y-[3px] rotate-45" : ""}`} />
-            <span className={`h-px w-4 bg-gold transition-transform ${open ? "-translate-y-[3px] -rotate-45" : ""}`} />
-          </div>
-        </button>
+        <div className="flex items-center gap-2">
+          <Link to="/cart" aria-label="Cart" className="relative grid h-10 w-10 place-items-center rounded-full border border-gold/40 text-gold transition hover:bg-gold/10">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 4h2l2.4 12.5a2 2 0 0 0 2 1.5h8.5a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="21" r="1.4"/><circle cx="17" cy="21" r="1.4"/></svg>
+            {count > 0 && <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[10px] font-bold text-ink">{count}</span>}
+          </Link>
+          <a href="https://wa.me/919664593780" className="hidden rounded-full border border-gold/50 px-4 py-2 text-xs uppercase tracking-widest text-gold transition hover:bg-gold hover:text-ink md:inline-block">Chat</a>
+          <button aria-label="menu" onClick={() => setOpen((v) => !v)} className="md:hidden">
+            <div className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full border border-gold/40 text-gold">
+              <span className={`h-px w-4 bg-gold transition-transform ${open ? "translate-y-[3px] rotate-45" : ""}`} />
+              <span className={`h-px w-4 bg-gold transition-transform ${open ? "-translate-y-[3px] -rotate-45" : ""}`} />
+            </div>
+          </button>
+        </div>
       </div>
       {open && (
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mx-4 mb-4 rounded-2xl border border-gold/20 bg-ink/95 p-6 backdrop-blur md:hidden">
           <div className="flex flex-col gap-4">
             {links.map((l) => (
-              <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="text-lg font-display text-gold-soft">
-                {l.label}
-              </a>
+              <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="text-lg font-display text-gold-soft">{l.label}</a>
             ))}
+            <Link to="/shop" onClick={() => setOpen(false)} className="text-lg font-display text-gold-soft">Shop All Gems</Link>
+            <Link to="/cart" onClick={() => setOpen(false)} className="text-lg font-display text-gold-soft">Cart {count > 0 && <span className="text-sm text-gold">({count})</span>}</Link>
             <a href="https://wa.me/919664593780" className="mt-2 rounded-full bg-gold px-5 py-3 text-center text-sm uppercase tracking-widest text-ink">Chat on WhatsApp</a>
           </div>
         </motion.div>
@@ -337,9 +346,9 @@ function GemCard({ gem, index }: { gem: Gem; index: number }) {
           {gem.tagline}
         </p>
         <div className="relative mt-6 flex items-center justify-between" style={{ transform: "translateZ(30px)" }}>
-          <a href="#" className="text-xs uppercase tracking-[0.3em] text-gold transition-all hover:tracking-[0.4em]">
+          <Link to="/category/$slug" params={{ slug: gem.slug }} className="text-xs uppercase tracking-[0.3em] text-gold transition-all hover:tracking-[0.4em]">
             Explore →
-          </a>
+          </Link>
           <span className="font-serif italic text-xs text-gold/50">No.{String(index + 1).padStart(2, "0")}</span>
         </div>
       </motion.div>

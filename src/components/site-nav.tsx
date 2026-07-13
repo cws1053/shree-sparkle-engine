@@ -1,0 +1,205 @@
+import { Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { categories } from "@/lib/catalog";
+import { useCart } from "@/lib/cart";
+
+export function SiteNav() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [shopOpen, setShopOpen] = useState(false);
+  const { count } = useCart();
+
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 40);
+    on();
+    window.addEventListener("scroll", on);
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+        scrolled ? "backdrop-blur-xl bg-ink/70 border-b border-gold/15" : ""
+      }`}
+    >
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 md:px-8 md:py-4">
+        <Link to="/" className="flex min-w-0 items-center gap-2 font-display tracking-widest">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-gold/40 text-gold shadow-[inset_0_0_20px_rgba(212,175,55,.25)]">
+            ॥
+          </span>
+          <span className="text-gold-gradient truncate text-sm font-semibold md:text-base">
+            SHREE DEV RATNA
+          </span>
+        </Link>
+
+        <nav className="hidden items-center gap-6 md:flex">
+          <Link
+            to="/"
+            className="text-sm uppercase tracking-widest text-muted-foreground transition hover:text-gold"
+          >
+            Home
+          </Link>
+          <div
+            className="relative"
+            onMouseEnter={() => setShopOpen(true)}
+            onMouseLeave={() => setShopOpen(false)}
+          >
+            <Link
+              to="/shop"
+              className="text-sm uppercase tracking-widest text-muted-foreground transition hover:text-gold"
+            >
+              Shop ▾
+            </Link>
+            <AnimatePresence>
+              {shopOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 8 }}
+                  className="absolute left-1/2 top-full mt-3 w-72 -translate-x-1/2 rounded-2xl border border-gold/20 bg-ink/95 p-3 backdrop-blur-xl shadow-[var(--shadow-deep)]"
+                >
+                  <div className="grid gap-1">
+                    {categories.map((c) => (
+                      <Link
+                        key={c.slug}
+                        to="/category/$slug"
+                        params={{ slug: c.slug }}
+                        className="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-foreground/85 hover:bg-gold/10 hover:text-gold"
+                      >
+                        <span className="flex items-center gap-3">
+                          <span
+                            className="h-3 w-3 rounded-full ring-1 ring-white/20"
+                            style={{
+                              background: `radial-gradient(circle at 30% 25%, #fff, ${c.gemColor})`,
+                            }}
+                          />
+                          {c.name}
+                        </span>
+                        <span className="text-[10px] uppercase tracking-widest text-muted-foreground">
+                          {c.products.length}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+          <a
+            href="https://wa.me/919664593780"
+            className="text-sm uppercase tracking-widest text-muted-foreground transition hover:text-gold"
+          >
+            Consult
+          </a>
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <Link
+            to="/cart"
+            aria-label="Cart"
+            className="relative grid h-10 w-10 place-items-center rounded-full border border-gold/40 text-gold transition hover:bg-gold/10"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <path d="M3 4h2l2.4 12.5a2 2 0 0 0 2 1.5h8.5a2 2 0 0 0 2-1.6L21 8H6" />
+              <circle cx="10" cy="21" r="1.4" />
+              <circle cx="17" cy="21" r="1.4" />
+            </svg>
+            {count > 0 && (
+              <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[10px] font-bold text-ink">
+                {count}
+              </span>
+            )}
+          </Link>
+          <button
+            aria-label="menu"
+            onClick={() => setOpen((v) => !v)}
+            className="md:hidden"
+          >
+            <div className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full border border-gold/40 text-gold">
+              <span className={`h-px w-4 bg-gold transition-transform ${open ? "translate-y-[3px] rotate-45" : ""}`} />
+              <span className={`h-px w-4 bg-gold transition-transform ${open ? "-translate-y-[3px] -rotate-45" : ""}`} />
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="mx-3 mb-3 overflow-hidden rounded-2xl border border-gold/20 bg-ink/95 backdrop-blur-xl md:hidden"
+          >
+            <div className="flex flex-col p-4">
+              <Link
+                to="/"
+                onClick={() => setOpen(false)}
+                className="rounded-lg px-3 py-3 font-display text-lg text-gold-soft hover:bg-gold/10"
+              >
+                Home
+              </Link>
+              <Link
+                to="/shop"
+                onClick={() => setOpen(false)}
+                className="rounded-lg px-3 py-3 font-display text-lg text-gold-soft hover:bg-gold/10"
+              >
+                All Gems
+              </Link>
+              <div className="mt-1 border-t border-gold/10 pt-2">
+                <p className="px-3 pb-2 text-[10px] uppercase tracking-[0.3em] text-gold/60">Categories</p>
+                <div className="grid grid-cols-2 gap-1">
+                  {categories.map((c) => (
+                    <Link
+                      key={c.slug}
+                      to="/category/$slug"
+                      params={{ slug: c.slug }}
+                      onClick={() => setOpen(false)}
+                      className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-foreground/85 hover:bg-gold/10"
+                    >
+                      <span
+                        className="h-3 w-3 shrink-0 rounded-full ring-1 ring-white/20"
+                        style={{
+                          background: `radial-gradient(circle at 30% 25%, #fff, ${c.gemColor})`,
+                        }}
+                      />
+                      <span className="truncate">{c.name.split(" (")[0]}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+              <a
+                href="https://wa.me/919664593780"
+                className="mt-3 rounded-full bg-[image:var(--gradient-gold)] px-5 py-3 text-center text-sm uppercase tracking-widest text-ink"
+              >
+                Chat on WhatsApp
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="relative mt-24 border-t border-gold/15 py-10">
+      <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 px-5 text-center md:flex-row md:justify-between md:text-left md:px-8">
+        <div className="flex items-center gap-2">
+          <span className="grid h-8 w-8 place-items-center rounded-full border border-gold/40 text-gold">॥</span>
+          <span className="font-display tracking-widest text-gold-soft">SHREE DEV RATNA</span>
+        </div>
+        <p className="text-xs text-muted-foreground">
+          © {new Date().getFullYear()} Shree Dev Ratna · Sacred gems, honestly certified.
+        </p>
+        <div className="flex gap-4 text-xs uppercase tracking-widest text-muted-foreground">
+          <Link to="/shop" className="hover:text-gold">Shop</Link>
+          <Link to="/cart" className="hover:text-gold">Cart</Link>
+          <a href="https://wa.me/919664593780" className="hover:text-gold">WhatsApp</a>
+        </div>
+      </div>
+    </footer>
+  );
+}
