@@ -1,16 +1,20 @@
 import { motion } from "motion/react";
 import { Link } from "@tanstack/react-router";
 
+// Real product images from the Shree Dev Ratna catalog (Natural-{N}-Mukhi series).
+const IMG = (n: number, v: number = 2) =>
+  `https://shreedevratna.com/wp-content/uploads/2026/07/Natural-${n}-Mukhi-Rudraksha-${v}.webp`;
+
 const RUDRAKSHA = [
-  { mukhi: "1", planet: "Sun · Surya", benefit: "Consciousness, authority, mokṣa", color: "oklch(0.7 0.22 40)" },
-  { mukhi: "2", planet: "Moon · Chandra", benefit: "Harmony in relationships & mind", color: "oklch(0.88 0.06 90)" },
-  { mukhi: "3", planet: "Mars · Mangal", benefit: "Confidence, past-karma release", color: "oklch(0.55 0.2 25)" },
-  { mukhi: "4", planet: "Mercury · Budh", benefit: "Intellect, speech, learning", color: "oklch(0.6 0.16 155)" },
-  { mukhi: "5", planet: "Jupiter · Guru", benefit: "Wisdom, health, protection", color: "oklch(0.75 0.14 85)" },
-  { mukhi: "6", planet: "Venus · Shukra", benefit: "Love, arts, family bliss", color: "oklch(0.72 0.14 320)" },
-  { mukhi: "7", planet: "Saturn · Shani", benefit: "Wealth flow, obstacle removal", color: "oklch(0.5 0.14 260)" },
-  { mukhi: "8", planet: "Ketu / Ganesh", benefit: "Success, obstacle-breaker", color: "oklch(0.45 0.09 40)" },
-  { mukhi: "9", planet: "Durga · Bhairav", benefit: "Courage, fearlessness, śakti", color: "oklch(0.42 0.18 20)" },
+  { mukhi: "1", planet: "Sun · Surya", benefit: "Consciousness, authority, mokṣa", image: IMG(1) },
+  { mukhi: "2", planet: "Moon · Chandra", benefit: "Harmony in relationships & mind", image: IMG(2) },
+  { mukhi: "3", planet: "Mars · Mangal", benefit: "Confidence, past-karma release", image: IMG(3, 3) },
+  { mukhi: "4", planet: "Mercury · Budh", benefit: "Intellect, speech, learning", image: IMG(4, 4) },
+  { mukhi: "5", planet: "Jupiter · Guru", benefit: "Wisdom, health, protection", image: IMG(5, 4) },
+  { mukhi: "6", planet: "Venus · Shukra", benefit: "Love, arts, family bliss", image: "https://shreedevratna.com/wp-content/uploads/2026/07/Natural-6-Mukhi-Rudraksha.webp" },
+  { mukhi: "7", planet: "Saturn · Shani", benefit: "Wealth flow, obstacle removal", image: IMG(7) },
+  { mukhi: "8", planet: "Ketu / Ganesh", benefit: "Success, obstacle-breaker", image: IMG(8, 3) },
+  { mukhi: "9", planet: "Durga · Bhairav", benefit: "Courage, fearlessness, śakti", image: IMG(10) },
 ];
 
 export function RudrakshaSection() {
@@ -36,27 +40,25 @@ export function RudrakshaSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ delay: (i % 5) * 0.06 }}
-              whileHover={{ y: -6, rotateY: 8 }}
-              style={{ ["--rud" as string]: r.color }}
-              className="group relative flex flex-col items-center gap-3 rounded-2xl border border-gold/20 bg-card p-5 text-center backdrop-blur transition hover:border-gold/50"
+              whileHover={{ y: -8, rotate: 4 }}
+              className="group relative flex flex-col items-center gap-3 rounded-2xl border border-gold/20 bg-card p-5 text-center backdrop-blur transition hover:border-gold/50 hover:shadow-[0_20px_50px_-20px_oklch(0.55_0.15_55/.6)]"
             >
-              <div
-                className="relative grid h-24 w-24 place-items-center rounded-full"
-                style={{
-                  background: `radial-gradient(circle at 30% 25%, oklch(0.98 0.02 60), var(--rud) 60%, oklch(0.2 0.08 30) 100%)`,
-                  boxShadow: `0 20px 40px -18px var(--rud), inset 0 -4px 12px oklch(0 0 0 / .35), inset 0 4px 12px oklch(1 0 0 / .1)`,
-                }}
-              >
-                {/* facets */}
-                {Array.from({ length: 8 }).map((_, k) => (
-                  <span
-                    key={k}
-                    className="absolute inset-2 rounded-full border border-white/10"
-                    style={{ transform: `rotate(${k * 22.5}deg)` }}
-                  />
-                ))}
-                <span className="relative z-10 font-display text-2xl text-white drop-shadow">{r.mukhi}</span>
-                <span className="absolute -bottom-2 text-[9px] uppercase tracking-widest text-gold/80">Mukhi</span>
+              <div className="relative h-28 w-28">
+                <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,oklch(0.75_0.15_60/.35),transparent_65%)] blur-xl" />
+                <div className="absolute inset-0 rounded-full ring-1 ring-gold/25 animate-spin-slow" />
+                <img
+                  src={r.image}
+                  alt={`${r.mukhi} Mukhi Rudraksha`}
+                  loading="lazy"
+                  className="relative h-full w-full rounded-full object-cover shadow-[0_10px_30px_-10px_oklch(0.35_0.1_40/.7)] transition group-hover:scale-105"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).src =
+                      "https://shreedevratna.com/wp-content/uploads/2026/07/Natural-8-Mukhi-Rudraksha-3.webp";
+                  }}
+                />
+                <span className="absolute -bottom-2 left-1/2 grid h-7 min-w-7 -translate-x-1/2 place-items-center rounded-full bg-[image:var(--gradient-gold)] px-2 font-display text-xs font-bold text-ink shadow-lg">
+                  {r.mukhi}
+                </span>
               </div>
               <p className="mt-3 font-display text-sm text-foreground">{r.planet}</p>
               <p className="text-xs text-muted-foreground">{r.benefit}</p>

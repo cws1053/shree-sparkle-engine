@@ -1,14 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useScroll, useTransform, useSpring, useMotionValue } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import heroImg from "@/assets/hero-navratna.jpg";
+import heroImg from "@/assets/hero-navratna-v2.jpg";
 import mandalaImg from "@/assets/mandala.png";
 import brandLogo from "@/assets/sdr-logo.webp";
-import brandHero from "@/assets/sdr-hero.webp";
 import { useCart } from "@/lib/cart";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { RudrakshaSection } from "@/components/rudraksha-section";
 import { YouTubeSection } from "@/components/youtube-section";
+import { getCategory } from "@/lib/catalog";
 
 export const Route = createFileRoute("/")({
   component: Home,
@@ -23,18 +23,21 @@ type Gem = {
   color: string;
   glow: string;
   slug: string;
+  image: string;
 };
 
+const gemImg = (slug: string) => getCategory(slug)?.products?.[0]?.image ?? "";
+
 const GEMS: Gem[] = [
-  { name: "Ruby", hindi: "माणिक", translit: "Manik", tagline: "The King of Gems — authority, vitality & leadership.", planet: "Sun · Surya", color: "oklch(0.6 0.24 25)", glow: "oklch(0.72 0.28 22)", slug: "ruby-manik-stone" },
-  { name: "Pearl", hindi: "मोती", translit: "Moti", tagline: "The Ocean's Teardrop — calm, intuition & emotional harmony.", planet: "Moon · Chandra", color: "oklch(0.94 0.02 90)", glow: "oklch(0.98 0.02 90)", slug: "pearl-moti-stone" },
-  { name: "Red Coral", hindi: "मूंगा", translit: "Moonga", tagline: "Fire from the Sea — courage, strength & Mangal relief.", planet: "Mars · Mangal", color: "oklch(0.62 0.22 30)", glow: "oklch(0.72 0.24 30)", slug: "red-coral-moonga-stone" },
-  { name: "Emerald", hindi: "पन्ना", translit: "Panna", tagline: "The Gem of Genius — intellect, speech & commerce mastery.", planet: "Mercury · Budh", color: "oklch(0.55 0.18 155)", glow: "oklch(0.72 0.22 155)", slug: "emerald-panna-stone" },
-  { name: "Yellow Sapphire", hindi: "पुखराज", translit: "Pukhraj", tagline: "The Guru's Gift — wisdom, wealth, marriage & grace.", planet: "Jupiter · Guru", color: "oklch(0.82 0.18 90)", glow: "oklch(0.88 0.2 88)", slug: "yellow-sapphire-pukhraj-stone" },
-  { name: "Diamond", hindi: "हीरा", translit: "Heera", tagline: "The Eternal Stone — love, luxury & artistic brilliance.", planet: "Venus · Shukra", color: "oklch(0.94 0.02 260)", glow: "oklch(0.98 0.04 240)", slug: "diamond-heera-stone" },
-  { name: "Blue Sapphire", hindi: "नीलम", translit: "Neelam", tagline: "The Most Powerful Navratna — discipline & karmic justice.", planet: "Saturn · Shani", color: "oklch(0.35 0.18 265)", glow: "oklch(0.55 0.25 265)", slug: "blue-sapphire-neelam-stone" },
-  { name: "Hessonite", hindi: "गोमेद", translit: "Gomed", tagline: "Taming the Shadow — career, fame, foreign fortune.", planet: "Rahu · North Node", color: "oklch(0.55 0.16 55)", glow: "oklch(0.7 0.2 55)", slug: "hessonite-gomed-stone" },
-  { name: "Cat's Eye", hindi: "लहसुनिया", translit: "Lahsuniya", tagline: "The Mystical Eye — protection, sudden wealth, mokṣa.", planet: "Ketu · South Node", color: "oklch(0.52 0.09 110)", glow: "oklch(0.7 0.14 110)", slug: "cats-eye-lahsuniya-stone" },
+  { name: "Ruby", hindi: "माणिक", translit: "Manik", tagline: "The King of Gems — authority, vitality & leadership.", planet: "Sun · Surya", color: "oklch(0.6 0.24 25)", glow: "oklch(0.72 0.28 22)", slug: "ruby-manik-stone", image: gemImg("ruby-manik-stone") },
+  { name: "Pearl", hindi: "मोती", translit: "Moti", tagline: "The Ocean's Teardrop — calm, intuition & emotional harmony.", planet: "Moon · Chandra", color: "oklch(0.94 0.02 90)", glow: "oklch(0.98 0.02 90)", slug: "pearl-moti-stone", image: gemImg("pearl-moti-stone") },
+  { name: "Red Coral", hindi: "मूंगा", translit: "Moonga", tagline: "Fire from the Sea — courage, strength & Mangal relief.", planet: "Mars · Mangal", color: "oklch(0.62 0.22 30)", glow: "oklch(0.72 0.24 30)", slug: "red-coral-moonga-stone", image: gemImg("red-coral-moonga-stone") },
+  { name: "Emerald", hindi: "पन्ना", translit: "Panna", tagline: "The Gem of Genius — intellect, speech & commerce mastery.", planet: "Mercury · Budh", color: "oklch(0.55 0.18 155)", glow: "oklch(0.72 0.22 155)", slug: "emerald-panna-stone", image: gemImg("emerald-panna-stone") },
+  { name: "Yellow Sapphire", hindi: "पुखराज", translit: "Pukhraj", tagline: "The Guru's Gift — wisdom, wealth, marriage & grace.", planet: "Jupiter · Guru", color: "oklch(0.82 0.18 90)", glow: "oklch(0.88 0.2 88)", slug: "yellow-sapphire-pukhraj-stone", image: gemImg("yellow-sapphire-pukhraj-stone") },
+  { name: "Diamond", hindi: "हीरा", translit: "Heera", tagline: "The Eternal Stone — love, luxury & artistic brilliance.", planet: "Venus · Shukra", color: "oklch(0.94 0.02 260)", glow: "oklch(0.98 0.04 240)", slug: "diamond-heera-stone", image: gemImg("diamond-heera-stone") },
+  { name: "Blue Sapphire", hindi: "नीलम", translit: "Neelam", tagline: "The Most Powerful Navratna — discipline & karmic justice.", planet: "Saturn · Shani", color: "oklch(0.35 0.18 265)", glow: "oklch(0.55 0.25 265)", slug: "blue-sapphire-neelam-stone", image: gemImg("blue-sapphire-neelam-stone") },
+  { name: "Hessonite", hindi: "गोमेद", translit: "Gomed", tagline: "Taming the Shadow — career, fame, foreign fortune.", planet: "Rahu · North Node", color: "oklch(0.55 0.16 55)", glow: "oklch(0.7 0.2 55)", slug: "hessonite-gomed-stone", image: gemImg("hessonite-gomed-stone") },
+  { name: "Cat's Eye", hindi: "लहसुनिया", translit: "Lahsuniya", tagline: "The Mystical Eye — protection, sudden wealth, mokṣa.", planet: "Ketu · South Node", color: "oklch(0.52 0.09 110)", glow: "oklch(0.7 0.14 110)", slug: "cats-eye-lahsuniya-stone", image: gemImg("cats-eye-lahsuniya-stone") },
 ];
 
 function Home() {
@@ -165,7 +168,7 @@ function Hero() {
           <div className="relative mx-auto aspect-square w-full max-w-[560px]">
             <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,oklch(0.82_0.15_82/.35),transparent_60%)] blur-2xl" />
             <motion.img
-              src={brandHero}
+              src={heroImg}
               alt="Shree Dev Ratna Navratna gemstones"
               width={1600}
               height={1600}
@@ -254,7 +257,7 @@ function OrbitVisual({ large = false }: { large?: boolean }) {
             className="group absolute grid place-items-center"
             style={{ left: `${50 + x}%`, top: `${50 + y}%`, transform: "translate(-50%,-50%)" }}
           >
-            <Gem3D color={g.color} glow={g.glow} size={large ? 72 : 52} />
+            <Gem3D color={g.color} glow={g.glow} size={large ? 80 : 58} image={g.image} />
             <span className="pointer-events-none absolute top-full mt-2 whitespace-nowrap rounded-full border border-gold/30 bg-ink/80 px-2 py-1 text-[10px] uppercase tracking-widest text-gold opacity-0 backdrop-blur transition group-hover:opacity-100">
               {g.name}
             </span>
@@ -265,7 +268,41 @@ function OrbitVisual({ large = false }: { large?: boolean }) {
   );
 }
 
-function Gem3D({ color, glow, size = 60 }: { color: string; glow: string; size?: number }) {
+function Gem3D({ color, glow, size = 60, image }: { color: string; glow: string; size?: number; image?: string }) {
+  if (image) {
+    return (
+      <div
+        className="relative rounded-full animate-float overflow-hidden"
+        style={{
+          width: size,
+          height: size,
+          boxShadow: `0 0 ${size * 0.6}px ${glow}, inset 0 0 0 2px oklch(0.82 0.15 82 / .6)`,
+        }}
+      >
+        <div
+          className="absolute inset-0"
+          style={{ background: `radial-gradient(circle at 50% 50%, ${glow}55, transparent 70%)` }}
+        />
+        <img
+          src={image}
+          alt=""
+          loading="lazy"
+          className="relative h-full w-full rounded-full object-cover"
+        />
+        <div
+          className="pointer-events-none absolute rounded-full"
+          style={{
+            left: "16%",
+            top: "10%",
+            width: "35%",
+            height: "26%",
+            background: "radial-gradient(ellipse, oklch(1 0 0 / .55), transparent 70%)",
+            filter: "blur(3px)",
+          }}
+        />
+      </div>
+    );
+  }
   return (
     <div
       className="relative rounded-full animate-float"
@@ -275,23 +312,7 @@ function Gem3D({ color, glow, size = 60 }: { color: string; glow: string; size?:
         background: `radial-gradient(circle at 30% 25%, oklch(1 0 0 / .9), ${color} 40%, ${color} 60%, oklch(0.15 0.03 300) 100%)`,
         boxShadow: `0 0 30px ${glow}, inset -6px -8px 20px oklch(0 0 0 / .55), inset 4px 4px 12px oklch(1 0 0 / .35)`,
       }}
-    >
-      <div
-        className="absolute rounded-full"
-        style={{
-          left: "18%",
-          top: "12%",
-          width: "35%",
-          height: "28%",
-          background: "radial-gradient(ellipse, oklch(1 0 0 / .8), transparent 70%)",
-          filter: "blur(2px)",
-        }}
-      />
-      <div
-        className="absolute inset-0 rounded-full ring-2"
-        style={{ boxShadow: `inset 0 0 0 2px oklch(0.72 0.16 82 / .6)` }}
-      />
-    </div>
+    />
   );
 }
 
@@ -348,7 +369,7 @@ function GemCard({ gem, index }: { gem: Gem; index: number }) {
             <h3 className="mt-2 font-display text-3xl text-gold-soft">{gem.name}</h3>
             <p className="mt-1 font-devanagari text-xl text-foreground/90">{gem.hindi} <span className="text-sm text-muted-foreground">· {gem.translit}</span></p>
           </div>
-          <Gem3D color={gem.color} glow={gem.glow} size={64} />
+          <Gem3D color={gem.color} glow={gem.glow} size={76} image={gem.image} />
         </div>
         <p className="relative mt-6 text-sm leading-relaxed text-muted-foreground" style={{ transform: "translateZ(20px)" }}>
           {gem.tagline}
