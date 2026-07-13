@@ -168,7 +168,7 @@ function Hero() {
           <div className="relative mx-auto aspect-square w-full max-w-[560px]">
             <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,oklch(0.82_0.15_82/.35),transparent_60%)] blur-2xl" />
             <motion.img
-              src={brandHero}
+              src={heroImg}
               alt="Shree Dev Ratna Navratna gemstones"
               width={1600}
               height={1600}
@@ -268,7 +268,41 @@ function OrbitVisual({ large = false }: { large?: boolean }) {
   );
 }
 
-function Gem3D({ color, glow, size = 60 }: { color: string; glow: string; size?: number }) {
+function Gem3D({ color, glow, size = 60, image }: { color: string; glow: string; size?: number; image?: string }) {
+  if (image) {
+    return (
+      <div
+        className="relative rounded-full animate-float overflow-hidden"
+        style={{
+          width: size,
+          height: size,
+          boxShadow: `0 0 ${size * 0.6}px ${glow}, inset 0 0 0 2px oklch(0.82 0.15 82 / .6)`,
+        }}
+      >
+        <div
+          className="absolute inset-0"
+          style={{ background: `radial-gradient(circle at 50% 50%, ${glow}55, transparent 70%)` }}
+        />
+        <img
+          src={image}
+          alt=""
+          loading="lazy"
+          className="relative h-full w-full rounded-full object-cover"
+        />
+        <div
+          className="pointer-events-none absolute rounded-full"
+          style={{
+            left: "16%",
+            top: "10%",
+            width: "35%",
+            height: "26%",
+            background: "radial-gradient(ellipse, oklch(1 0 0 / .55), transparent 70%)",
+            filter: "blur(3px)",
+          }}
+        />
+      </div>
+    );
+  }
   return (
     <div
       className="relative rounded-full animate-float"
@@ -278,23 +312,7 @@ function Gem3D({ color, glow, size = 60 }: { color: string; glow: string; size?:
         background: `radial-gradient(circle at 30% 25%, oklch(1 0 0 / .9), ${color} 40%, ${color} 60%, oklch(0.15 0.03 300) 100%)`,
         boxShadow: `0 0 30px ${glow}, inset -6px -8px 20px oklch(0 0 0 / .55), inset 4px 4px 12px oklch(1 0 0 / .35)`,
       }}
-    >
-      <div
-        className="absolute rounded-full"
-        style={{
-          left: "18%",
-          top: "12%",
-          width: "35%",
-          height: "28%",
-          background: "radial-gradient(ellipse, oklch(1 0 0 / .8), transparent 70%)",
-          filter: "blur(2px)",
-        }}
-      />
-      <div
-        className="absolute inset-0 rounded-full ring-2"
-        style={{ boxShadow: `inset 0 0 0 2px oklch(0.72 0.16 82 / .6)` }}
-      />
-    </div>
+    />
   );
 }
 
