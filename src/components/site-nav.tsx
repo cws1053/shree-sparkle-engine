@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { categories } from "@/lib/catalog";
 import { useCart } from "@/lib/cart";
+import { ThemeToggle } from "@/components/theme-toggle";
+import brandLogo from "@/assets/sdr-logo.webp";
 
 export function SiteNav() {
   const [open, setOpen] = useState(false);
@@ -20,15 +22,13 @@ export function SiteNav() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled ? "backdrop-blur-xl bg-ink/70 border-b border-gold/15" : ""
+        scrolled ? "backdrop-blur-xl bg-background/70 border-b border-gold/15" : ""
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 md:px-8 md:py-4">
         <Link to="/" className="flex min-w-0 items-center gap-2 font-display tracking-widest">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-gold/40 text-gold shadow-[inset_0_0_20px_rgba(212,175,55,.25)]">
-            ॥
-          </span>
-          <span className="text-gold-gradient truncate text-sm font-semibold md:text-base">
+          <img src={brandLogo} alt="Shree Dev Ratna" className="h-8 w-auto md:h-10" />
+          <span className="text-gold-gradient hidden truncate text-sm font-semibold sm:inline md:text-base">
             SHREE DEV RATNA
           </span>
         </Link>
@@ -95,6 +95,7 @@ export function SiteNav() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <Link
             to="/cart"
             aria-label="Cart"
