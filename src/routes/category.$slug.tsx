@@ -1,0 +1,356 @@
+import { createFileRoute, notFound, Link } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { SiteNav, SiteFooter } from "@/components/site-nav";
+import { ProductCard } from "@/components/product-card";
+import { getCategory, type Category, type Product } from "@/lib/catalog";
+
+export const Route = createFileRoute("/category/$slug")({
+  loader: ({ params }) => {
+    const category = getCategory(params.slug);
+    if (!category) throw notFound();
+    return { category };
+  },
+  head: ({ loaderData }) => {
+    if (!loaderData) {
+      return {
+        meta: [
+          { title: "Category not found — Shree Dev Ratna" },
+          { name: "robots", content: "noindex" },
+        ],
+      };
+    }
+    const c = loaderData.category;
+    const title = `${c.name} — ${c.products.length} certified stones`;
+    const desc = `Shop certified natural ${c.name} — ${c.hindi} · Gemstone of ${c.planet}. Lab-tested, energised, matched to your horoscope.`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: desc },
+        { property: "og:title", content: title },
+        { property: "og:description", content: desc },
+        ...(c.products[0]?.image
+          ? [{ property: "og:image", content: c.products[0].image }]
+          : []),
+      ],
+    };
+  },
+  component: CategoryPage,
+  notFoundComponent: NotFound,
+});
+
+function NotFound() {
+  return (
+    <div className="grid min-h-screen place-items-center bg-background text-foreground">
+      <div className="text-center">
+        <p className="font-display text-3xl text-gold-soft">Category not found</p>
+        <Link to="/shop" className="mt-4 inline-block text-gold underline">
+          Browse all gems
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+type SortKey = "featured" | "price-asc" | "price-desc" | "carat-asc" | "carat-desc" | "discount";
+
+function CategoryPage() {
+  const { category } = Route.useLoaderData() as { category: Category };
+
+  const bounds = useMemo(() => {
+    const prices = category.products.map((p: Product) => p.price ?? 0).filter((n: number) => n > 0);
+    const carats = category.products.map((p: Product) => p.carats ?? 0).filter((n: number) => n > 0);
+    return {
+      priceMin: Math.floor(Math.min(...prices, 0)),
+      priceMax: Math.ceil(Math.max(...prices, 100000)),
+      caratMin: Math.floor(Math.min(...carats, 0)),
+      caratMax: Math.ceil(Math.max(...carats, 10)),
+    };
+  }, [category]);
+
+  const [maxPrice, setMaxPrice] = useState(bounds.priceMax);
+  const [maxCarat, setMaxCarat] = useState(bounds.caratMax);
+  const [onlySale, setOnlySale] = useState(false);
+  const [sort, setSort] = useState<SortKey>("featured");
+  const [filtersOpen, setFiltersOpen] = useState(false);
+
+  const filtered = useMemo(() => {
+    let list = category.products.filter((p: Product) => {
+      if (p.price != null && p.price > maxPrice) return false;
+      if (p.carats != null && p.carats > maxCarat) return false;
+      if (onlySale && !p.discount) return false;
+      return true;
+    });
+    switch (sort) {
+      case "price-asc": list = [...list].sort((a, b) => (a.price ?? 0) - (b.price ?? 0)); break;
+      case "price-desc": list = [...list].sort((a, b) => (b.price ?? 0) - (a.price ?? 0)); break;
+      case "carat-asc": list = [...list].sort((a, b) => (a.carats ?? 0) - (b.carats ?? 0)); break;
+      case "carat-desc": list = [...list].sort((a, b) => (b.carats ?? 0) - (a.carats ?? 0)); break;
+      case "discount": list = [...list].sort((a, b) => (b.discount ?? 0) - (a.discount ?? 0)); break;
+    }
+    return list;
+  }, [category, maxPrice, maxCarat, onlySale, sort]);
+
+  const reset = () => {
+    setMaxPrice(bounds.priceMax);
+    setMaxCarat(bounds.caratMax);
+    setOnlySale(false);
+    setSort("featured");
+  };
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <SiteNav />
+
+      {/* HERO */}
+      <section className="relative overflow-hidden pt-28 pb-14 md:pt-36 md:pb-20">
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: `radial-gradient(ellipse at 50% 20%, ${category.gemColor}30, transparent 60%)`,
+          }}
+        />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-5 md:grid-cols-[1fr_auto] md:px-8">
+          <div className="min-w-0">
+            <nav className="mb-4 flex items-center gap-2 text-[11px] uppercase tracking-widest text-muted-foreground">
+              <Link to="/shop" className="hover:text-gold">Shop</Link>
+              <span>/</span>
+              <span className="text-gold-soft">{category.name}</span>
+            </nav>
+            <p className="text-[11px] uppercase tracking-[0.4em] text-gold/70">
+              {category.planet} · Ratna
+            </p>
+            <h1 className="mt-2 font-display text-4xl leading-tight md:text-6xl">
+              <span className="text-gold-gradient">{category.name}</span>
+            </h1>
+            <p className="mt-2 font-devanagari text-2xl text-foreground/80">
+              {category.hindi}
+            </p>
+            <p className="mt-4 max-w-xl text-muted-foreground">
+              {category.products.length} certified natural stones — each energised
+              per Vedic scriptures, lab-tested, and matched to your birth chart.
+            </p>
+          </div>
+          <motion.div
+            animate={{ y: [0, -14, 0], rotate: [0, 6, 0] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            className="mx-auto h-40 w-40 rounded-full ring-1 ring-white/10 md:h-56 md:w-56"
+            style={{
+              background: `radial-gradient(circle at 30% 25%, oklch(1 0 0 / .95), ${category.gemColor} 45%, oklch(0.15 0.03 300) 100%)`,
+              boxShadow: `0 0 80px ${category.gemColor}, inset -12px -16px 40px oklch(0 0 0 / .55), inset 8px 8px 20px oklch(1 0 0 / .35)`,
+            }}
+          />
+        </div>
+      </section>
+
+      {/* CONTROLS */}
+      <div className="sticky top-16 z-40 border-y border-gold/15 bg-ink/70 backdrop-blur-xl md:top-20">
+        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 md:px-8">
+          <button
+            onClick={() => setFiltersOpen(true)}
+            className="flex items-center gap-2 rounded-full border border-gold/40 px-4 py-2 text-xs uppercase tracking-widest text-gold-soft transition hover:bg-gold/10 lg:hidden"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+            Filters
+          </button>
+          <p className="hidden text-xs uppercase tracking-widest text-muted-foreground lg:block">
+            {filtered.length} of {category.products.length} pieces
+          </p>
+          <div className="ml-auto flex items-center gap-2">
+            <label className="text-[10px] uppercase tracking-widest text-muted-foreground">Sort</label>
+            <select
+              value={sort}
+              onChange={(e) => setSort(e.target.value as SortKey)}
+              className="rounded-full border border-gold/30 bg-ink px-3 py-2 text-xs uppercase tracking-widest text-gold-soft focus:border-gold focus:outline-none"
+            >
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price ↑</option>
+              <option value="price-desc">Price ↓</option>
+              <option value="carat-asc">Carat ↑</option>
+              <option value="carat-desc">Carat ↓</option>
+              <option value="discount">Biggest discount</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      {/* CONTENT */}
+      <section className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:px-8 lg:grid-cols-[260px_1fr]">
+        <aside className="hidden lg:block">
+          <div className="sticky top-40">
+            <FilterPanel
+              bounds={bounds}
+              maxPrice={maxPrice}
+              setMaxPrice={setMaxPrice}
+              maxCarat={maxCarat}
+              setMaxCarat={setMaxCarat}
+              onlySale={onlySale}
+              setOnlySale={setOnlySale}
+              reset={reset}
+              accent={category.gemColor}
+            />
+          </div>
+        </aside>
+
+        <div>
+          {filtered.length === 0 ? (
+            <div className="grid place-items-center rounded-3xl border border-gold/15 bg-surface/30 p-16 text-center">
+              <p className="font-display text-2xl text-gold-soft">No stones match your filters</p>
+              <button
+                onClick={reset}
+                className="mt-4 rounded-full border border-gold/40 px-6 py-2 text-xs uppercase tracking-widest text-gold transition hover:bg-gold/10"
+              >
+                Reset filters
+              </button>
+            </div>
+          ) : (
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {filtered.map((p: Product, i: number) => (
+                <ProductCard key={p.id} product={p} category={category} index={i} />
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Mobile filter sheet */}
+      <AnimatePresence>
+        {filtersOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setFiltersOpen(false)}
+              className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm lg:hidden"
+            />
+            <motion.div
+              initial={{ y: "100%" }}
+              animate={{ y: 0 }}
+              exit={{ y: "100%" }}
+              transition={{ type: "spring", damping: 30, stiffness: 260 }}
+              className="fixed inset-x-0 bottom-0 z-50 max-h-[85svh] overflow-y-auto rounded-t-3xl border-t border-gold/30 bg-ink p-6 lg:hidden"
+            >
+              <div className="mx-auto mb-4 h-1 w-12 rounded-full bg-gold/40" />
+              <FilterPanel
+                bounds={bounds}
+                maxPrice={maxPrice}
+                setMaxPrice={setMaxPrice}
+                maxCarat={maxCarat}
+                setMaxCarat={setMaxCarat}
+                onlySale={onlySale}
+                setOnlySale={setOnlySale}
+                reset={reset}
+                accent={category.gemColor}
+              />
+              <button
+                onClick={() => setFiltersOpen(false)}
+                className="mt-6 w-full rounded-full bg-[image:var(--gradient-gold)] py-4 text-sm uppercase tracking-widest text-ink"
+              >
+                Show {filtered.length} results
+              </button>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
+      <SiteFooter />
+    </div>
+  );
+}
+
+function FilterPanel({
+  bounds,
+  maxPrice,
+  setMaxPrice,
+  maxCarat,
+  setMaxCarat,
+  onlySale,
+  setOnlySale,
+  reset,
+  accent,
+}: {
+  bounds: { priceMin: number; priceMax: number; caratMin: number; caratMax: number };
+  maxPrice: number;
+  setMaxPrice: (v: number) => void;
+  maxCarat: number;
+  setMaxCarat: (v: number) => void;
+  onlySale: boolean;
+  setOnlySale: (v: boolean) => void;
+  reset: () => void;
+  accent: string;
+}) {
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h3 className="font-display text-xl text-gold-soft">Refine</h3>
+        <button onClick={reset} className="text-[10px] uppercase tracking-widest text-gold/70 underline-offset-4 hover:underline">
+          Reset
+        </button>
+      </div>
+
+      <div>
+        <div className="flex items-baseline justify-between">
+          <label className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Max price</label>
+          <span className="text-sm text-gold-soft">₹{maxPrice.toLocaleString("en-IN")}</span>
+        </div>
+        <input
+          type="range"
+          min={bounds.priceMin}
+          max={bounds.priceMax}
+          step={500}
+          value={maxPrice}
+          onChange={(e) => setMaxPrice(Number(e.target.value))}
+          className="mt-3 w-full accent-[--accent]"
+          style={{ ["--accent" as string]: accent }}
+        />
+        <div className="mt-1 flex justify-between text-[10px] text-muted-foreground">
+          <span>₹{bounds.priceMin.toLocaleString("en-IN")}</span>
+          <span>₹{bounds.priceMax.toLocaleString("en-IN")}</span>
+        </div>
+      </div>
+
+      <div>
+        <div className="flex items-baseline justify-between">
+          <label className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Max carats</label>
+          <span className="text-sm text-gold-soft">{maxCarat} ct</span>
+        </div>
+        <input
+          type="range"
+          min={bounds.caratMin}
+          max={bounds.caratMax}
+          step={0.1}
+          value={maxCarat}
+          onChange={(e) => setMaxCarat(Number(e.target.value))}
+          className="mt-3 w-full accent-[--accent]"
+          style={{ ["--accent" as string]: accent }}
+        />
+        <div className="mt-1 flex justify-between text-[10px] text-muted-foreground">
+          <span>{bounds.caratMin} ct</span>
+          <span>{bounds.caratMax} ct</span>
+        </div>
+      </div>
+
+      <label className="flex cursor-pointer items-center gap-3 rounded-2xl border border-gold/20 p-3 transition hover:border-gold/40">
+        <input
+          type="checkbox"
+          checked={onlySale}
+          onChange={(e) => setOnlySale(e.target.checked)}
+          className="h-4 w-4 accent-gold"
+        />
+        <div className="min-w-0">
+          <p className="text-sm text-gold-soft">On sale only</p>
+          <p className="text-[10px] text-muted-foreground">Discounted certified pieces</p>
+        </div>
+      </label>
+
+      <div className="rounded-2xl border border-gold/20 bg-surface/40 p-4">
+        <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Certification</p>
+        <p className="mt-1 text-sm text-gold-soft">GIA · GRS · IGI</p>
+        <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+          Every stone ships with a lab certificate & treatment disclosure.
+        </p>
+      </div>
+    </div>
+  );
+}
