@@ -208,6 +208,82 @@ function ProductPage() {
             </div>
           </div>
         </div>
+
+        {/* Deep details */}
+        <div className="mx-auto mt-20 grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <DetailCard title="Astrological Benefits" icon="✧">
+            <ul className="space-y-1.5 text-sm text-muted-foreground">
+              <li>◈ Strengthens <span className="text-gold-soft">{category.planet}</span> in your kundli.</li>
+              <li>◈ Enhances the qualities associated with {category.name} — clarity, courage, prosperity.</li>
+              <li>◈ Balances doshas caused by an afflicted planet.</li>
+              <li>◈ Recommended after a Jyotish reading of your birth chart.</li>
+            </ul>
+          </DetailCard>
+
+          <DetailCard title="Dhaaran Vidhi (Wearing Ritual)" icon="🪔">
+            <ol className="space-y-1.5 text-sm text-muted-foreground [counter-reset:step]">
+              <li>1. Wear on the auspicious day & hora of <span className="text-gold-soft">{category.planet}</span>.</li>
+              <li>2. Cleanse in raw milk, Ganga jal, honey, curd, ghee (panchamrit).</li>
+              <li>3. Chant the beej mantra 108 times.</li>
+              <li>4. Wear on the correct finger in the recommended metal.</li>
+              <li>5. Feed a Brahmin / donate after siddhi.</li>
+            </ol>
+          </DetailCard>
+
+          <DetailCard title="Certification & Purity" icon="◈">
+            <ul className="space-y-1.5 text-sm text-muted-foreground">
+              <li>◈ Lab-tested at IGI / GRS / GIA where applicable.</li>
+              <li>◈ 100% natural — no heat / no dye disclosed transparently.</li>
+              <li>◈ Certificate & tamper-proof packaging included.</li>
+              <li>◈ Buyback / re-certification available.</li>
+            </ul>
+          </DetailCard>
+
+          <DetailCard title="Product Specs" icon="◐">
+            <dl className="grid grid-cols-2 gap-y-2 text-sm">
+              <SpecRow k="Stone" v={category.name.split(" (")[0]} />
+              <SpecRow k="Sanskrit" v={category.hindi} />
+              <SpecRow k="Planet" v={category.planet} />
+              <SpecRow k="Carats" v={product.carats ? `${product.carats} ct` : "—"} />
+              <SpecRow k="Origin" v="Ethically sourced" />
+              <SpecRow k="Treatment" v="Natural" />
+            </dl>
+          </DetailCard>
+
+          <DetailCard title="Who Should Wear" icon="ॐ">
+            <p className="text-sm text-muted-foreground">
+              Wear only after our Jyotish confirms that <span className="text-gold-soft">{category.planet}</span> is a
+              beneficial planet in your kundli — position, dasha, and yogas all matter.
+              <br /><br />
+              Not sure? <a href="https://wa.me/919664593780" className="text-gold underline">Chat with an Acharya</a> or
+              tap the ॥ button to consult our AI advisor.
+            </p>
+          </DetailCard>
+
+          <DetailCard title="Shipping & Returns" icon="✈">
+            <ul className="space-y-1.5 text-sm text-muted-foreground">
+              <li>◈ Free insured shipping across India.</li>
+              <li>◈ Worldwide delivery in 5–9 business days.</li>
+              <li>◈ 7-day return on unworn, unenergised stones.</li>
+              <li>◈ COD available on select PIN codes.</li>
+            </ul>
+          </DetailCard>
+        </div>
+
+        {/* Trust strip */}
+        <div className="mx-auto mt-16 grid max-w-6xl grid-cols-2 gap-3 rounded-2xl border border-gold/20 bg-card p-6 md:grid-cols-4">
+          {[
+            ["10,000+", "Happy seekers"],
+            ["4.9 / 5", "Google reviews"],
+            ["15+ yrs", "Vedic lineage"],
+            ["100%", "Certified natural"],
+          ].map(([n, t]) => (
+            <div key={t} className="text-center">
+              <p className="font-display text-2xl text-gold-gradient">{n}</p>
+              <p className="text-[10px] uppercase tracking-widest text-muted-foreground">{t}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* Related */}
@@ -235,5 +311,31 @@ function ProductPage() {
 
       <SiteFooter />
     </div>
+  );
+}
+
+function DetailCard({ title, icon, children }: { title: string; icon: string; children: React.ReactNode }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      className="rounded-2xl border border-gold/20 bg-card p-6 backdrop-blur"
+    >
+      <div className="mb-3 flex items-center gap-2">
+        <span className="grid h-9 w-9 place-items-center rounded-full bg-[image:var(--gradient-gold)] text-ink">{icon}</span>
+        <h3 className="font-display text-lg text-foreground">{title}</h3>
+      </div>
+      {children}
+    </motion.div>
+  );
+}
+
+function SpecRow({ k, v }: { k: string; v: string }) {
+  return (
+    <>
+      <dt className="text-muted-foreground">{k}</dt>
+      <dd className="text-right text-gold-soft">{v}</dd>
+    </>
   );
 }
