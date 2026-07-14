@@ -8,7 +8,7 @@ import { useCart } from "@/lib/cart";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { RudrakshaSection } from "@/components/rudraksha-section";
 import { YouTubeSection } from "@/components/youtube-section";
-import { getCategory } from "@/lib/catalog";
+import { getCategory, firstProductId } from "@/lib/catalog";
 import { PlanetGlyph } from "@/components/planet-glyph";
 
 export const Route = createFileRoute("/")({
