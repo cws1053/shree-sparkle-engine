@@ -55,7 +55,6 @@ export function RudrakshaSection() {
                   </span>
                 </div>
                 <p className="mt-3 font-display text-sm text-foreground">{r.planet}</p>
-                <p className="text-xs text-muted-foreground">{r.benefit}</p>
                 <span className="mt-1 text-[10px] uppercase tracking-[0.25em] text-gold/80">Explore →</span>
               </>
             );
