@@ -347,11 +347,9 @@ function GemCard({ gem, index }: { gem: Gem; index: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const rx = useSpring(useMotionValue(0), { stiffness: 150, damping: 15 });
   const ry = useSpring(useMotionValue(0), { stiffness: 150, damping: 15 });
-  const info = getCategoryInfo(gem.slug);
   const cat = getCategory(gem.slug);
   const prices = (cat?.products ?? []).map((p) => p.price ?? 0).filter((n) => n > 0);
   const priceMin = prices.length ? Math.min(...prices) : 0;
-  
 
   function handleMove(e: React.MouseEvent) {
     const el = ref.current;
@@ -377,63 +375,39 @@ function GemCard({ gem, index }: { gem: Gem; index: number }) {
       style={{ perspective: 1200 }}
       className="group relative"
     >
-      <motion.div
-        style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}
-        className="glass relative flex h-full flex-col overflow-hidden rounded-3xl p-7"
-      >
-        <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-40 blur-3xl transition group-hover:opacity-70"
-          style={{ background: `radial-gradient(circle, ${gem.glow}, transparent 70%)` }} />
-        <div className="relative flex items-start justify-between" style={{ transform: "translateZ(40px)" }}>
-          <div className="min-w-0">
-            <p className="text-[10px] uppercase tracking-[0.35em] text-gold/70">{gem.planet}</p>
-            <h3 className="mt-2 font-display text-3xl text-gold-soft">{gem.name}</h3>
-            <p className="mt-1 font-devanagari text-xl text-foreground/90">{gem.hindi} <span className="text-sm text-muted-foreground">· {gem.translit}</span></p>
+      <Link to="/category/$slug" params={{ slug: gem.slug }} className="block h-full">
+        <motion.div
+          style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}
+          className="glass relative flex h-full flex-col overflow-hidden rounded-3xl p-7"
+        >
+          <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-40 blur-3xl transition group-hover:opacity-70"
+            style={{ background: `radial-gradient(circle, ${gem.glow}, transparent 70%)` }} />
+          <div className="relative flex items-start justify-between" style={{ transform: "translateZ(40px)" }}>
+            <div className="min-w-0">
+              <p className="text-[10px] uppercase tracking-[0.35em] text-gold/70">{gem.planet}</p>
+              <h3 className="mt-2 font-display text-3xl text-gold-soft">{gem.name}</h3>
+              <p className="mt-1 font-devanagari text-xl text-foreground/90">{gem.hindi} <span className="text-sm text-muted-foreground">· {gem.translit}</span></p>
+            </div>
+            <Gem3D color={gem.color} glow={gem.glow} size={72} image={gem.image} />
           </div>
-          <Gem3D color={gem.color} glow={gem.glow} size={72} image={gem.image} />
-        </div>
 
-        <p className="relative mt-5 text-sm leading-relaxed text-muted-foreground" style={{ transform: "translateZ(20px)" }}>
-          {info?.intro ?? gem.tagline}
-        </p>
+          <p className="relative mt-5 text-sm leading-relaxed text-muted-foreground" style={{ transform: "translateZ(20px)" }}>
+            {gem.tagline}
+          </p>
 
-        {info && (
-          <div className="relative mt-5 grid grid-cols-2 gap-2 text-[11px]" style={{ transform: "translateZ(24px)" }}>
-            <div className="rounded-xl border border-gold/15 bg-ink/30 p-2.5">
-              <p className="text-[9px] uppercase tracking-[0.25em] text-gold/60">Finger</p>
-              <p className="mt-1 text-gold-soft">{info.wearFinger}</p>
-            </div>
-            <div className="rounded-xl border border-gold/15 bg-ink/30 p-2.5">
-              <p className="text-[9px] uppercase tracking-[0.25em] text-gold/60">Day</p>
-              <p className="mt-1 text-gold-soft">{info.wearDay}</p>
-            </div>
-            <div className="col-span-2 rounded-xl border border-gold/15 bg-ink/30 p-2.5">
-              <p className="text-[9px] uppercase tracking-[0.25em] text-gold/60">Beej Mantra</p>
-              <p className="mt-1 font-devanagari text-base text-gold-soft">{info.mantra}</p>
-            </div>
-            <div className="col-span-2 rounded-xl border border-gold/15 bg-ink/30 p-2.5">
-              <p className="text-[9px] uppercase tracking-[0.25em] text-gold/60">Origins</p>
-              <p className="mt-1 flex flex-wrap gap-1">
-                {info.origins.slice(0, 4).map((o) => (
-                  <span key={o} className="rounded-full border border-gold/25 px-2 py-0.5 text-[10px] text-gold-soft">{o}</span>
-                ))}
+          <div className="relative mt-6 flex items-center justify-between border-t border-gold/10 pt-4" style={{ transform: "translateZ(30px)" }}>
+            <div className="min-w-0">
+              <p className="text-[9px] uppercase tracking-[0.3em] text-gold/60">From</p>
+              <p className="font-display text-lg text-gold-soft">
+                {priceMin ? `₹${priceMin.toLocaleString("en-IN")}` : "On request"}
               </p>
             </div>
+            <span className="text-xs uppercase tracking-[0.3em] text-gold transition-all group-hover:tracking-[0.4em]">
+              Explore →
+            </span>
           </div>
-        )}
-
-        <div className="relative mt-6 flex items-center justify-between border-t border-gold/10 pt-4" style={{ transform: "translateZ(30px)" }}>
-          <div className="min-w-0">
-            <p className="text-[9px] uppercase tracking-[0.3em] text-gold/60">From</p>
-            <p className="font-display text-lg text-gold-soft">
-              {priceMin ? `₹${priceMin.toLocaleString("en-IN")}` : "On request"}
-              <span className="ml-1 text-[10px] text-muted-foreground">· {cat?.products.length ?? 0} pieces</span>
-            </p>
-          </div>
-          <Link to="/category/$slug" params={{ slug: gem.slug }} className="text-xs uppercase tracking-[0.3em] text-gold transition-all hover:tracking-[0.4em]">
-            Explore →
-          </Link>
-        </div>
-      </motion.div>
+        </motion.div>
+      </Link>
     </motion.div>
   );
 }
