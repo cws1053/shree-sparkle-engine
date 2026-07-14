@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { categories, type Category } from "@/lib/catalog";
 import { useCart } from "@/lib/cart";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import brandLogo from "@/assets/sdr-logo.webp";
 
 export function SiteNav() {
