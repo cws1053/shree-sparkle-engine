@@ -8,7 +8,7 @@ import { useCart } from "@/lib/cart";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { RudrakshaSection } from "@/components/rudraksha-section";
 import { YouTubeSection } from "@/components/youtube-section";
-import { getCategory } from "@/lib/catalog";
+import { getCategory, firstProductId } from "@/lib/catalog";
 import { PlanetGlyph } from "@/components/planet-glyph";
 
 export const Route = createFileRoute("/")({
@@ -246,23 +246,38 @@ function OrbitVisual({ large = false }: { large?: boolean }) {
         const angle = (i / GEMS.length) * 2 * Math.PI - Math.PI / 2;
         const x = Math.cos(angle) * (large ? 44 : 42);
         const y = Math.sin(angle) * (large ? 44 : 42);
+        const pid = firstProductId(g.slug);
+        const inner = (
+          <>
+            <Gem3D color={g.color} glow={g.glow} size={large ? 80 : 58} image={g.image} />
+            <span className="pointer-events-none absolute top-full mt-2 whitespace-nowrap rounded-full border border-gold/30 bg-ink/80 px-2 py-1 text-[10px] uppercase tracking-widest text-gold opacity-0 backdrop-blur transition group-hover:opacity-100">
+              {g.name}
+            </span>
+          </>
+        );
+        const style = { left: `${50 + x}%`, top: `${50 + y}%`, transform: "translate(-50%,-50%)" };
+        const cls = "group absolute grid place-items-center";
         return (
-          <motion.a
+          <motion.div
             key={g.name}
-            href={`#gem-${i}`}
             initial={{ opacity: 0, scale: 0.4 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.08, type: "spring" }}
             whileHover={{ scale: 1.2 }}
-            className="group absolute grid place-items-center"
-            style={{ left: `${50 + x}%`, top: `${50 + y}%`, transform: "translate(-50%,-50%)" }}
+            className={cls}
+            style={style}
           >
-            <Gem3D color={g.color} glow={g.glow} size={large ? 80 : 58} image={g.image} />
-            <span className="pointer-events-none absolute top-full mt-2 whitespace-nowrap rounded-full border border-gold/30 bg-ink/80 px-2 py-1 text-[10px] uppercase tracking-widest text-gold opacity-0 backdrop-blur transition group-hover:opacity-100">
-              {g.name}
-            </span>
-          </motion.a>
+            {pid ? (
+              <Link to="/product/$id" params={{ id: pid }} className="grid place-items-center">
+                {inner}
+              </Link>
+            ) : (
+              <Link to="/category/$slug" params={{ slug: g.slug }} className="grid place-items-center">
+                {inner}
+              </Link>
+            )}
+          </motion.div>
         );
       })}
     </div>
@@ -376,9 +391,18 @@ function GemCard({ gem, index }: { gem: Gem; index: number }) {
           {gem.tagline}
         </p>
         <div className="relative mt-6 flex items-center justify-between" style={{ transform: "translateZ(30px)" }}>
-          <Link to="/category/$slug" params={{ slug: gem.slug }} className="text-xs uppercase tracking-[0.3em] text-gold transition-all hover:tracking-[0.4em]">
-            Explore →
-          </Link>
+          {(() => {
+            const pid = firstProductId(gem.slug);
+            return pid ? (
+              <Link to="/product/$id" params={{ id: pid }} className="text-xs uppercase tracking-[0.3em] text-gold transition-all hover:tracking-[0.4em]">
+                Shop Now →
+              </Link>
+            ) : (
+              <Link to="/category/$slug" params={{ slug: gem.slug }} className="text-xs uppercase tracking-[0.3em] text-gold transition-all hover:tracking-[0.4em]">
+                Explore →
+              </Link>
+            );
+          })()}
           <span className="font-serif italic text-xs text-gold/50">No.{String(index + 1).padStart(2, "0")}</span>
         </div>
       </motion.div>
@@ -443,17 +467,10 @@ function PlanetCorrespondence() {
         <div className="relative overflow-hidden rounded-3xl border border-gold/20 bg-surface/50 p-4 md:p-8 backdrop-blur">
           <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-gold/10 blur-3xl" />
           <div className="relative grid gap-3 md:grid-cols-2">
-            {GEMS.map((g, i) => (
-              <motion.div
-                key={g.name}
-                initial={{ opacity: 0, x: i % 2 ? 30 : -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: (i % 4) * 0.08 }}
-                whileHover={{ y: -2 }}
-                className="group flex items-center gap-4 rounded-2xl border border-transparent p-4 transition hover:border-gold/30 hover:bg-gold/5"
-              >
-                <Link to="/category/$slug" params={{ slug: g.slug }} className="flex items-center gap-4 flex-1 min-w-0">
+            {GEMS.map((g, i) => {
+              const pid = firstProductId(g.slug);
+              const body = (
+                <>
                   <div className="relative shrink-0">
                     <div className="grid h-14 w-14 place-items-center rounded-full border border-gold/30 bg-ink/60 backdrop-blur">
                       <PlanetGlyph planet={g.planet} size={40} />
@@ -466,9 +483,30 @@ function PlanetCorrespondence() {
                     <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{g.tagline}</p>
                   </div>
                   <span className="hidden shrink-0 text-gold/40 transition group-hover:translate-x-1 group-hover:text-gold md:block">→</span>
-                </Link>
-              </motion.div>
-            ))}
+                </>
+              );
+              return (
+                <motion.div
+                  key={g.name}
+                  initial={{ opacity: 0, x: i % 2 ? 30 : -30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: (i % 4) * 0.08 }}
+                  whileHover={{ y: -2 }}
+                  className="group flex items-center gap-4 rounded-2xl border border-transparent p-4 transition hover:border-gold/30 hover:bg-gold/5"
+                >
+                  {pid ? (
+                    <Link to="/product/$id" params={{ id: pid }} className="flex items-center gap-4 flex-1 min-w-0">
+                      {body}
+                    </Link>
+                  ) : (
+                    <Link to="/category/$slug" params={{ slug: g.slug }} className="flex items-center gap-4 flex-1 min-w-0">
+                      {body}
+                    </Link>
+                  )}
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </div>
