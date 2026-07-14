@@ -10,6 +10,7 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { RudrakshaSection } from "@/components/rudraksha-section";
 import { YouTubeSection } from "@/components/youtube-section";
 import { getCategory, firstProductId } from "@/lib/catalog";
+import { getCategoryInfo } from "@/lib/category-info";
 import { PlanetGlyph } from "@/components/planet-glyph";
 
 export const Route = createFileRoute("/")({
