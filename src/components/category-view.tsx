@@ -150,6 +150,10 @@ export function CategoryView({ category }: { category: Category }) {
         </div>
       </section>
 
+      {/* ABOUT / GUIDE */}
+      <CategoryGuide category={category} />
+
+
       {/* CONTROLS */}
       <div className="sticky top-16 z-40 border-y border-gold/15 bg-ink/70 backdrop-blur-xl md:top-20">
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 md:px-8">
