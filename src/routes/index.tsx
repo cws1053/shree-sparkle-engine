@@ -6,6 +6,7 @@ import mandalaImg from "@/assets/mandala.png";
 import brandLogo from "@/assets/sdr-logo.webp";
 import { useCart } from "@/lib/cart";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { RudrakshaSection } from "@/components/rudraksha-section";
 import { YouTubeSection } from "@/components/youtube-section";
 import { getCategory, firstProductId } from "@/lib/catalog";
@@ -90,6 +91,7 @@ function Nav() {
           <Link to="/shop" className="text-sm uppercase tracking-widest text-muted-foreground transition-colors hover:text-gold">Shop</Link>
         </nav>
         <div className="flex items-center gap-2">
+          <LanguageSwitcher />
           <ThemeToggle />
           <Link to="/cart" aria-label="Cart" className="relative grid h-10 w-10 place-items-center rounded-full border border-gold/40 text-gold transition hover:bg-gold/10">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 4h2l2.4 12.5a2 2 0 0 0 2 1.5h8.5a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="21" r="1.4"/><circle cx="17" cy="21" r="1.4"/></svg>
@@ -255,29 +257,32 @@ function OrbitVisual({ large = false }: { large?: boolean }) {
             </span>
           </>
         );
-        const style = { left: `${50 + x}%`, top: `${50 + y}%`, transform: "translate(-50%,-50%)" };
-        const cls = "group absolute grid place-items-center";
+        const posStyle = { left: `${50 + x}%`, top: `${50 + y}%` };
         return (
-          <motion.div
+          <div
             key={g.name}
-            initial={{ opacity: 0, scale: 0.4 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.08, type: "spring" }}
-            whileHover={{ scale: 1.2 }}
-            className={cls}
-            style={style}
+            className="absolute -translate-x-1/2 -translate-y-1/2"
+            style={posStyle}
           >
-            {pid ? (
-              <Link to="/product/$id" params={{ id: pid }} className="grid place-items-center">
-                {inner}
-              </Link>
-            ) : (
-              <Link to="/category/$slug" params={{ slug: g.slug }} className="grid place-items-center">
-                {inner}
-              </Link>
-            )}
-          </motion.div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.4 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.08, type: "spring" }}
+              whileHover={{ scale: 1.2 }}
+              className="group grid place-items-center"
+            >
+              {pid ? (
+                <Link to="/product/$id" params={{ id: pid }} className="grid place-items-center">
+                  {inner}
+                </Link>
+              ) : (
+                <Link to="/category/$slug" params={{ slug: g.slug }} className="grid place-items-center">
+                  {inner}
+                </Link>
+              )}
+            </motion.div>
+          </div>
         );
       })}
     </div>
