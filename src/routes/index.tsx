@@ -351,7 +351,7 @@ function GemCard({ gem, index }: { gem: Gem; index: number }) {
   const cat = getCategory(gem.slug);
   const prices = (cat?.products ?? []).map((p) => p.price ?? 0).filter((n) => n > 0);
   const priceMin = prices.length ? Math.min(...prices) : 0;
-  const pid = firstProductId(gem.slug);
+  
 
   function handleMove(e: React.MouseEvent) {
     const el = ref.current;
