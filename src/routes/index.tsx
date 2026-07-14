@@ -246,23 +246,38 @@ function OrbitVisual({ large = false }: { large?: boolean }) {
         const angle = (i / GEMS.length) * 2 * Math.PI - Math.PI / 2;
         const x = Math.cos(angle) * (large ? 44 : 42);
         const y = Math.sin(angle) * (large ? 44 : 42);
+        const pid = firstProductId(g.slug);
+        const inner = (
+          <>
+            <Gem3D color={g.color} glow={g.glow} size={large ? 80 : 58} image={g.image} />
+            <span className="pointer-events-none absolute top-full mt-2 whitespace-nowrap rounded-full border border-gold/30 bg-ink/80 px-2 py-1 text-[10px] uppercase tracking-widest text-gold opacity-0 backdrop-blur transition group-hover:opacity-100">
+              {g.name}
+            </span>
+          </>
+        );
+        const style = { left: `${50 + x}%`, top: `${50 + y}%`, transform: "translate(-50%,-50%)" };
+        const cls = "group absolute grid place-items-center";
         return (
-          <motion.a
+          <motion.div
             key={g.name}
-            href={`#gem-${i}`}
             initial={{ opacity: 0, scale: 0.4 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.08, type: "spring" }}
             whileHover={{ scale: 1.2 }}
-            className="group absolute grid place-items-center"
-            style={{ left: `${50 + x}%`, top: `${50 + y}%`, transform: "translate(-50%,-50%)" }}
+            className={cls}
+            style={style}
           >
-            <Gem3D color={g.color} glow={g.glow} size={large ? 80 : 58} image={g.image} />
-            <span className="pointer-events-none absolute top-full mt-2 whitespace-nowrap rounded-full border border-gold/30 bg-ink/80 px-2 py-1 text-[10px] uppercase tracking-widest text-gold opacity-0 backdrop-blur transition group-hover:opacity-100">
-              {g.name}
-            </span>
-          </motion.a>
+            {pid ? (
+              <Link to="/product/$id" params={{ id: pid }} className="grid place-items-center">
+                {inner}
+              </Link>
+            ) : (
+              <Link to="/category/$slug" params={{ slug: g.slug }} className="grid place-items-center">
+                {inner}
+              </Link>
+            )}
+          </motion.div>
         );
       })}
     </div>
