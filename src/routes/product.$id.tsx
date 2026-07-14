@@ -431,6 +431,77 @@ function ProductPage() {
         </section>
       )}
 
+      {/* Ring size guide modal */}
+      <AnimatePresence>
+        {sizeGuideOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              onClick={() => setSizeGuideOpen(false)}
+              className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm"
+            />
+            <motion.div
+              initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }}
+              className="fixed inset-x-4 top-16 z-50 mx-auto max-h-[85svh] max-w-lg overflow-y-auto rounded-3xl border border-gold/30 bg-ink p-6 shadow-2xl md:inset-x-auto md:left-1/2 md:-translate-x-1/2"
+            >
+              <div className="flex items-center justify-between">
+                <h3 className="font-display text-xl text-gold-gradient">Ring size guide</h3>
+                <button onClick={() => setSizeGuideOpen(false)} className="grid h-9 w-9 place-items-center rounded-full border border-gold/30 text-gold-soft hover:bg-gold/10" aria-label="Close">✕</button>
+              </div>
+
+              <div className="mt-5 space-y-4 text-sm text-muted-foreground">
+                <div className="rounded-2xl border border-gold/20 p-4">
+                  <p className="mb-2 text-[10px] uppercase tracking-[0.3em] text-gold/70">Method 1 — String</p>
+                  <ol className="space-y-1.5">
+                    <li>1. Wrap a thin string around the base of the finger.</li>
+                    <li>2. Mark where the string overlaps.</li>
+                    <li>3. Measure the length in mm — that's the inner circumference.</li>
+                    <li>4. Match it to the chart below.</li>
+                  </ol>
+                </div>
+                <div className="rounded-2xl border border-gold/20 p-4">
+                  <p className="mb-2 text-[10px] uppercase tracking-[0.3em] text-gold/70">Method 2 — Existing ring</p>
+                  <ol className="space-y-1.5">
+                    <li>1. Take a ring that already fits comfortably.</li>
+                    <li>2. Measure its inner diameter in mm.</li>
+                    <li>3. Match the mm value to the Indian size column.</li>
+                  </ol>
+                </div>
+                <p className="text-[11px] leading-relaxed">
+                  Tip: measure at the end of the day when fingers are slightly larger.
+                  For a knuckle-wide finger, pick one size larger.
+                </p>
+              </div>
+
+              <div className="mt-5 overflow-hidden rounded-2xl border border-gold/20">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-gold/10 text-[10px] uppercase tracking-widest text-gold-soft">
+                    <tr>
+                      <th className="p-2.5">India</th>
+                      <th className="p-2.5">Inner Ø (mm)</th>
+                      <th className="p-2.5">Circumference (mm)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {RING_SIZES.map((r) => (
+                      <tr key={r.size} className="border-t border-gold/10 text-muted-foreground">
+                        <td className="p-2.5 text-gold-soft">{r.size}</td>
+                        <td className="p-2.5">{r.mmDiameter}</td>
+                        <td className="p-2.5">{r.mmCircumference}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <p className="mt-5 rounded-xl border border-gold/25 bg-gold/5 p-3 text-[11px] leading-relaxed text-gold-soft">
+                Need a size not listed? Send us your circumference in mm on WhatsApp — we craft custom sizes at no extra charge.
+              </p>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
       <SiteFooter />
     </div>
   );
