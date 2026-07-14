@@ -191,119 +191,213 @@ function ProductPage() {
                 <span className="font-display text-4xl text-gold-gradient">
                   {formatPrice(unitPrice)}
                 </span>
-                {product.priceOriginal && product.priceOriginal !== product.price && setting === "loose" && (
+                {product.priceOriginal && product.priceOriginal !== product.price && addOnPrice === 0 && (
                   <span className="text-lg text-muted-foreground line-through">
                     {formatPrice(product.priceOriginal)}
                   </span>
                 )}
               </div>
               <p className="mt-1 text-xs text-muted-foreground">
-                {setting === "loose"
+                {isRudraksha
+                  ? rForm === "bead" && rString === "thread"
+                    ? "Loose energised bead · Free red mauli included · Certificate of authenticity"
+                    : `Bead ${formatPrice(product.price)} + ${RUDRAKSHA_FORMS[rForm].label} in ${RUDRAKSHA_STRINGS[rString].label} ${formatPrice(rudrakshaPrice)}`
+                  : setting === "loose"
                   ? "Loose stone · Inclusive of all taxes · Certificate included"
-                  : `Gemstone ${formatPrice(product.price)} + ${METAL_RATES[metal].label} setting ${formatPrice(metalPrice)} (${settingWeight}g @ ₹${METAL_RATES[metal].pricePerGram.toLocaleString("en-IN")}/g · live market rate)`}
+                  : `Gemstone ${formatPrice(product.price)} + ${METAL_RATES[metal].label} setting ${formatPrice(gemMetalPrice)} (${settingWeight}g @ ₹${METAL_RATES[metal].pricePerGram.toLocaleString("en-IN")}/g · live market rate)`}
               </p>
 
-              {/* Setting selector */}
-              <div className="mt-8">
-                <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Choose setting</p>
-                <div className="mt-3 grid grid-cols-3 gap-2">
-                  {(["loose", "ring", "pendant"] as SettingKey[]).map((s) => (
-                    <button
-                      key={s}
-                      onClick={() => setSetting(s)}
-                      className={`rounded-2xl border px-3 py-3 text-center text-xs uppercase tracking-widest transition ${
-                        setting === s
-                          ? "border-gold bg-gold/15 text-gold shadow-[0_0_20px_-6px_var(--color-gold)]"
-                          : "border-gold/25 text-gold-soft hover:border-gold/60"
-                      }`}
-                    >
-                      <span className="block text-lg" aria-hidden>
-                        {s === "loose" ? "◈" : s === "ring" ? "⌾" : "◐"}
-                      </span>
-                      <span className="mt-1 block">{SETTING_LABELS[s]}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
+              {isRudraksha ? (
+                <>
+                  {/* Rudraksha form selector */}
+                  <div className="mt-8">
+                    <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Choose form</p>
+                    <div className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-4">
+                      {(Object.keys(RUDRAKSHA_FORMS) as RudrakshaFormKey[]).map((f) => (
+                        <button
+                          key={f}
+                          onClick={() => setRForm(f)}
+                          className={`rounded-2xl border px-3 py-3 text-center text-xs uppercase tracking-widest transition ${
+                            rForm === f
+                              ? "border-gold bg-gold/15 text-gold shadow-[0_0_20px_-6px_var(--color-gold)]"
+                              : "border-gold/25 text-gold-soft hover:border-gold/60"
+                          }`}
+                        >
+                          <span className="block text-lg" aria-hidden>{RUDRAKSHA_FORMS[f].icon}</span>
+                          <span className="mt-1 block leading-tight">{RUDRAKSHA_FORMS[f].label}</span>
+                        </button>
+                      ))}
+                    </div>
+                    <p className="mt-2 text-[10px] text-muted-foreground">{RUDRAKSHA_FORMS[rForm].note}</p>
+                  </div>
 
-              {/* Metal selector */}
-              <AnimatePresence>
-                {setting !== "loose" && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    className="mt-6 overflow-hidden"
-                  >
-                    <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Choose metal</p>
+                  {/* Rudraksha stringing / capping */}
+                  <div className="mt-6">
+                    <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Stringing / capping</p>
                     <div className="mt-3 grid grid-cols-2 gap-2">
-                      {(Object.keys(METAL_RATES) as MetalKey[]).map((m) => {
-                        const cost = metalCost(setting, m);
+                      {(Object.keys(RUDRAKSHA_STRINGS) as RudrakshaStringKey[]).map((s) => {
+                        const c = rudrakshaCost(rForm, s);
                         return (
                           <button
-                            key={m}
-                            onClick={() => setMetal(m)}
+                            key={s}
+                            onClick={() => setRString(s)}
                             className={`rounded-xl border px-3 py-2.5 text-left text-xs transition ${
-                              metal === m
+                              rString === s
                                 ? "border-gold bg-gold/10 text-gold"
                                 : "border-gold/25 text-gold-soft hover:border-gold/60"
                             }`}
                           >
-                            <span className="block font-medium">{METAL_RATES[m].label}</span>
+                            <span className="block font-medium">{RUDRAKSHA_STRINGS[s].label}</span>
                             <span className="mt-0.5 block text-[10px] text-muted-foreground">
-                              +{formatPrice(cost)} · ₹{METAL_RATES[m].pricePerGram.toLocaleString("en-IN")}/g
+                              +{formatPrice(c)} · {RUDRAKSHA_STRINGS[s].note}
                             </span>
                           </button>
                         );
                       })}
                     </div>
                     <p className="mt-2 text-[10px] text-muted-foreground">
-                      * Gold & silver update with today's bullion market rate.
+                      * Metal capping updates with today's bullion market rate.
                     </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                  </div>
 
-              {/* Ring size */}
-              <AnimatePresence>
-                {setting === "ring" && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    className="mt-6 overflow-hidden"
-                  >
-                    <div className="flex items-baseline justify-between">
-                      <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Ring size (Indian)</p>
-                      <button
-                        onClick={() => setSizeGuideOpen(true)}
-                        className="text-[11px] uppercase tracking-widest text-gold underline-offset-4 hover:underline"
+                  {/* Bracelet size */}
+                  <AnimatePresence>
+                    {rForm === "bracelet" && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        className="mt-6 overflow-hidden"
                       >
-                        How to measure ↗
-                      </button>
-                    </div>
-                    <div className="mt-3 flex flex-wrap gap-1.5">
-                      {RING_SIZES.map((r) => (
+                        <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Bracelet size</p>
+                        <div className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-4">
+                          {RUDRAKSHA_SIZES.map((r) => (
+                            <button
+                              key={r.size}
+                              onClick={() => setRSize(r.size)}
+                              className={`rounded-xl border px-3 py-2 text-left text-xs transition ${
+                                rSize === r.size
+                                  ? "border-gold bg-gold/10 text-gold"
+                                  : "border-gold/25 text-gold-soft hover:border-gold/60"
+                              }`}
+                            >
+                              <span className="block font-medium">{r.size} · {r.label}</span>
+                              <span className="mt-0.5 block text-[10px] text-muted-foreground">{r.note}</span>
+                            </button>
+                          ))}
+                        </div>
+                        <p className="mt-2 text-[10px] text-muted-foreground">
+                          Custom size? Mention wrist measurement on WhatsApp — no extra cost.
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </>
+              ) : (
+                <>
+                  {/* Gemstone Setting selector */}
+                  <div className="mt-8">
+                    <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Choose setting</p>
+                    <div className="mt-3 grid grid-cols-3 gap-2">
+                      {(["loose", "ring", "pendant"] as SettingKey[]).map((s) => (
                         <button
-                          key={r.size}
-                          onClick={() => setRingSize(r.size)}
-                          className={`min-w-11 rounded-full border px-3 py-2 text-xs transition ${
-                            ringSize === r.size
-                              ? "border-gold bg-gold text-ink"
+                          key={s}
+                          onClick={() => setSetting(s)}
+                          className={`rounded-2xl border px-3 py-3 text-center text-xs uppercase tracking-widest transition ${
+                            setting === s
+                              ? "border-gold bg-gold/15 text-gold shadow-[0_0_20px_-6px_var(--color-gold)]"
                               : "border-gold/25 text-gold-soft hover:border-gold/60"
                           }`}
-                          title={`${r.mmDiameter} mm inner diameter`}
                         >
-                          {r.size}
+                          <span className="block text-lg" aria-hidden>
+                            {s === "loose" ? "◈" : s === "ring" ? "⌾" : "◐"}
+                          </span>
+                          <span className="mt-1 block">{SETTING_LABELS[s]}</span>
                         </button>
                       ))}
                     </div>
-                    <p className="mt-2 text-[10px] text-muted-foreground">
-                      Custom size? Mention it on WhatsApp — no extra cost.
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                  </div>
+
+                  {/* Metal selector */}
+                  <AnimatePresence>
+                    {setting !== "loose" && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        className="mt-6 overflow-hidden"
+                      >
+                        <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Choose metal</p>
+                        <div className="mt-3 grid grid-cols-2 gap-2">
+                          {(Object.keys(METAL_RATES) as MetalKey[]).map((m) => {
+                            const cost = metalCost(setting, m);
+                            return (
+                              <button
+                                key={m}
+                                onClick={() => setMetal(m)}
+                                className={`rounded-xl border px-3 py-2.5 text-left text-xs transition ${
+                                  metal === m
+                                    ? "border-gold bg-gold/10 text-gold"
+                                    : "border-gold/25 text-gold-soft hover:border-gold/60"
+                                }`}
+                              >
+                                <span className="block font-medium">{METAL_RATES[m].label}</span>
+                                <span className="mt-0.5 block text-[10px] text-muted-foreground">
+                                  +{formatPrice(cost)} · ₹{METAL_RATES[m].pricePerGram.toLocaleString("en-IN")}/g
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        <p className="mt-2 text-[10px] text-muted-foreground">
+                          * Gold & silver update with today's bullion market rate.
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  {/* Ring size */}
+                  <AnimatePresence>
+                    {setting === "ring" && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        className="mt-6 overflow-hidden"
+                      >
+                        <div className="flex items-baseline justify-between">
+                          <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Ring size (Indian)</p>
+                          <button
+                            onClick={() => setSizeGuideOpen(true)}
+                            className="text-[11px] uppercase tracking-widest text-gold underline-offset-4 hover:underline"
+                          >
+                            How to measure ↗
+                          </button>
+                        </div>
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                          {RING_SIZES.map((r) => (
+                            <button
+                              key={r.size}
+                              onClick={() => setRingSize(r.size)}
+                              className={`min-w-11 rounded-full border px-3 py-2 text-xs transition ${
+                                ringSize === r.size
+                                  ? "border-gold bg-gold text-ink"
+                                  : "border-gold/25 text-gold-soft hover:border-gold/60"
+                              }`}
+                              title={`${r.mmDiameter} mm inner diameter`}
+                            >
+                              {r.size}
+                            </button>
+                          ))}
+                        </div>
+                        <p className="mt-2 text-[10px] text-muted-foreground">
+                          Custom size? Mention it on WhatsApp — no extra cost.
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </>
+              )}
 
               <div className="mt-8 space-y-4">
                 <div className="flex items-center gap-3">
