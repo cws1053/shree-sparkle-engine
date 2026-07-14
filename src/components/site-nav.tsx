@@ -190,3 +190,77 @@ export function SiteFooter() {
     </footer>
   );
 }
+
+function MobileCategoryAccordion({
+  category,
+  onNavigate,
+}: {
+  category: Category;
+  onNavigate: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="border-b border-gold/5 last:border-b-0">
+      <div className="flex items-center gap-1">
+        <Link
+          to="/category/$slug"
+          params={{ slug: category.slug }}
+          onClick={onNavigate}
+          className="flex flex-1 items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-foreground/90 hover:bg-gold/10"
+        >
+          <span
+            className="h-3 w-3 shrink-0 rounded-full ring-1 ring-white/20"
+            style={{
+              background: `radial-gradient(circle at 30% 25%, #fff, ${category.gemColor})`,
+            }}
+          />
+          <span className="truncate">{category.name.split(" (")[0]}</span>
+          <span className="ml-auto text-[10px] text-gold/60">{category.products.length}</span>
+        </Link>
+        <button
+          aria-label={`Toggle ${category.name} products`}
+          onClick={() => setOpen((v) => !v)}
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-gold/70 hover:bg-gold/10 hover:text-gold"
+        >
+          <span className={`transition-transform ${open ? "rotate-180" : ""}`}>▾</span>
+        </button>
+      </div>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            className="overflow-hidden"
+          >
+            <div className="ml-6 mr-2 mb-2 grid gap-0.5 border-l border-gold/15 pl-3">
+              {category.products.slice(0, 12).map((p) => (
+                <Link
+                  key={p.id}
+                  to="/product/$id"
+                  params={{ id: p.id }}
+                  onClick={onNavigate}
+                  className="flex items-center gap-2 rounded-md px-2 py-1.5 text-[12px] text-muted-foreground hover:bg-gold/5 hover:text-gold"
+                >
+                  <img src={p.image} alt="" loading="lazy" className="h-6 w-6 shrink-0 rounded-full object-cover ring-1 ring-gold/20" />
+                  <span className="truncate">{p.title}</span>
+                </Link>
+              ))}
+              {category.products.length > 12 && (
+                <Link
+                  to="/category/$slug"
+                  params={{ slug: category.slug }}
+                  onClick={onNavigate}
+                  className="rounded-md px-2 py-1.5 text-[11px] uppercase tracking-widest text-gold/80 hover:text-gold"
+                >
+                  View all {category.products.length} →
+                </Link>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
