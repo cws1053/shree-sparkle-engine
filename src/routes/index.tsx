@@ -467,17 +467,10 @@ function PlanetCorrespondence() {
         <div className="relative overflow-hidden rounded-3xl border border-gold/20 bg-surface/50 p-4 md:p-8 backdrop-blur">
           <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-gold/10 blur-3xl" />
           <div className="relative grid gap-3 md:grid-cols-2">
-            {GEMS.map((g, i) => (
-              <motion.div
-                key={g.name}
-                initial={{ opacity: 0, x: i % 2 ? 30 : -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: (i % 4) * 0.08 }}
-                whileHover={{ y: -2 }}
-                className="group flex items-center gap-4 rounded-2xl border border-transparent p-4 transition hover:border-gold/30 hover:bg-gold/5"
-              >
-                <Link to="/category/$slug" params={{ slug: g.slug }} className="flex items-center gap-4 flex-1 min-w-0">
+            {GEMS.map((g, i) => {
+              const pid = firstProductId(g.slug);
+              const body = (
+                <>
                   <div className="relative shrink-0">
                     <div className="grid h-14 w-14 place-items-center rounded-full border border-gold/30 bg-ink/60 backdrop-blur">
                       <PlanetGlyph planet={g.planet} size={40} />
@@ -490,9 +483,30 @@ function PlanetCorrespondence() {
                     <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{g.tagline}</p>
                   </div>
                   <span className="hidden shrink-0 text-gold/40 transition group-hover:translate-x-1 group-hover:text-gold md:block">→</span>
-                </Link>
-              </motion.div>
-            ))}
+                </>
+              );
+              return (
+                <motion.div
+                  key={g.name}
+                  initial={{ opacity: 0, x: i % 2 ? 30 : -30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: (i % 4) * 0.08 }}
+                  whileHover={{ y: -2 }}
+                  className="group flex items-center gap-4 rounded-2xl border border-transparent p-4 transition hover:border-gold/30 hover:bg-gold/5"
+                >
+                  {pid ? (
+                    <Link to="/product/$id" params={{ id: pid }} className="flex items-center gap-4 flex-1 min-w-0">
+                      {body}
+                    </Link>
+                  ) : (
+                    <Link to="/category/$slug" params={{ slug: g.slug }} className="flex items-center gap-4 flex-1 min-w-0">
+                      {body}
+                    </Link>
+                  )}
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </div>
