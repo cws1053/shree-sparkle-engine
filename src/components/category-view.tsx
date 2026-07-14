@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { SiteNav, SiteFooter } from "@/components/site-nav";
 import { ProductCard } from "@/components/product-card";
 import { type Category, type Product } from "@/lib/catalog";
+import { getCategoryInfo } from "@/lib/category-info";
 
 export type SortKey =
   | "featured"
