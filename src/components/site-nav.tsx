@@ -35,12 +35,6 @@ export function SiteNav() {
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
-          <Link
-            to="/"
-            className="text-sm uppercase tracking-widest text-muted-foreground transition hover:text-gold"
-          >
-            Home
-          </Link>
           <div
             className="relative"
             onMouseEnter={() => setShopOpen(true)}
@@ -136,13 +130,6 @@ export function SiteNav() {
             className="mx-3 mb-3 overflow-hidden rounded-2xl border border-gold/20 bg-ink/95 backdrop-blur-xl md:hidden"
           >
             <div className="flex flex-col p-4">
-              <Link
-                to="/"
-                onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-3 font-display text-lg text-gold-soft hover:bg-gold/10"
-              >
-                Home
-              </Link>
               <Link
                 to="/shop"
                 onClick={() => setOpen(false)}
