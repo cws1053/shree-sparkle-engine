@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { SiteNav, SiteFooter } from "@/components/site-nav";
 import { ProductCard } from "@/components/product-card";
 import { type Category, type Product } from "@/lib/catalog";
+import { getCategoryInfo } from "@/lib/category-info";
 
 export type SortKey =
   | "featured"
@@ -148,6 +149,10 @@ export function CategoryView({ category }: { category: Category }) {
           </motion.div>
         </div>
       </section>
+
+      {/* ABOUT / GUIDE */}
+      <CategoryGuide category={category} />
+
 
       {/* CONTROLS */}
       <div className="sticky top-16 z-40 border-y border-gold/15 bg-ink/70 backdrop-blur-xl md:top-20">
@@ -391,3 +396,88 @@ function FilterPanel({
     </div>
   );
 }
+
+function CategoryGuide({ category }: { category: Category }) {
+  const info = getCategoryInfo(category.slug);
+  const prices = category.products.map((p) => p.price ?? 0).filter((n) => n > 0);
+  const carats = category.products.map((p) => p.carats ?? 0).filter((n) => n > 0);
+  const priceMin = prices.length ? Math.min(...prices) : 0;
+  const priceMax = prices.length ? Math.max(...prices) : 0;
+  const caratMin = carats.length ? Math.min(...carats) : 0;
+  const caratMax = carats.length ? Math.max(...carats) : 0;
+
+  const stats = [
+    { label: "Pieces in stock", value: `${category.products.length}` },
+    { label: "Carat range", value: carats.length ? `${caratMin} – ${caratMax} ct` : "—" },
+    { label: "Price range", value: prices.length ? `₹${priceMin.toLocaleString("en-IN")} – ₹${priceMax.toLocaleString("en-IN")}` : "On request" },
+    { label: "Planet", value: category.planet },
+  ];
+
+  return (
+    <section className="mx-auto max-w-7xl px-4 pb-6 md:px-8">
+      <div className="rounded-3xl border border-gold/20 bg-surface/40 p-6 md:p-8">
+        {info?.intro && (
+          <p className="max-w-3xl text-sm leading-relaxed text-foreground/80 md:text-base">
+            {info.intro}
+          </p>
+        )}
+        <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
+          {stats.map((s) => (
+            <div key={s.label} className="rounded-2xl border border-gold/15 bg-ink/40 p-3">
+              <p className="text-[10px] uppercase tracking-[0.25em] text-gold/70">{s.label}</p>
+              <p className="mt-1 font-display text-lg text-gold-soft">{s.value}</p>
+            </div>
+          ))}
+        </div>
+
+        {info && (
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            <div className="rounded-2xl border border-gold/15 bg-ink/30 p-4">
+              <p className="text-[10px] uppercase tracking-[0.25em] text-gold/70">Recommended carat</p>
+              <p className="mt-2 text-sm leading-relaxed text-foreground/80">{info.caratGuide}</p>
+              <p className="mt-3 text-[10px] uppercase tracking-[0.25em] text-gold/70">Origins</p>
+              <p className="mt-1 flex flex-wrap gap-1.5">
+                {info.origins.map((o) => (
+                  <span key={o} className="rounded-full border border-gold/25 px-2.5 py-0.5 text-[11px] text-gold-soft">
+                    {o}
+                  </span>
+                ))}
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-gold/15 bg-ink/30 p-4 md:col-span-2">
+              <p className="text-[10px] uppercase tracking-[0.25em] text-gold/70">Quality tiers</p>
+              <ul className="mt-2 space-y-2">
+                {info.qualities.map((q) => (
+                  <li key={q.tier} className="flex gap-3 text-sm">
+                    <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+                    <span>
+                      <span className="text-gold-soft">{q.tier}</span>
+                      <span className="text-muted-foreground"> — {q.note}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-gold/15 bg-ink/30 p-4">
+              <p className="text-[10px] uppercase tracking-[0.25em] text-gold/70">Wear on</p>
+              <p className="mt-1 text-sm text-foreground/85">{info.wearFinger}</p>
+              <p className="mt-3 text-[10px] uppercase tracking-[0.25em] text-gold/70">Best time</p>
+              <p className="mt-1 text-sm text-foreground/85">{info.wearDay}</p>
+            </div>
+
+            <div className="rounded-2xl border border-gold/15 bg-ink/30 p-4 md:col-span-2">
+              <p className="text-[10px] uppercase tracking-[0.25em] text-gold/70">Beej Mantra</p>
+              <p className="mt-2 font-devanagari text-xl leading-snug text-gold-soft">{info.mantra}</p>
+              <p className="mt-2 text-[11px] text-muted-foreground">
+                Chant during dhaaran vidhi. Free consultation with our acharya on WhatsApp before purchase.
+              </p>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
