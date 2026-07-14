@@ -255,29 +255,32 @@ function OrbitVisual({ large = false }: { large?: boolean }) {
             </span>
           </>
         );
-        const style = { left: `${50 + x}%`, top: `${50 + y}%`, transform: "translate(-50%,-50%)" };
-        const cls = "group absolute grid place-items-center";
+        const posStyle = { left: `${50 + x}%`, top: `${50 + y}%` };
         return (
-          <motion.div
+          <div
             key={g.name}
-            initial={{ opacity: 0, scale: 0.4 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.08, type: "spring" }}
-            whileHover={{ scale: 1.2 }}
-            className={cls}
-            style={style}
+            className="absolute -translate-x-1/2 -translate-y-1/2"
+            style={posStyle}
           >
-            {pid ? (
-              <Link to="/product/$id" params={{ id: pid }} className="grid place-items-center">
-                {inner}
-              </Link>
-            ) : (
-              <Link to="/category/$slug" params={{ slug: g.slug }} className="grid place-items-center">
-                {inner}
-              </Link>
-            )}
-          </motion.div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.4 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.08, type: "spring" }}
+              whileHover={{ scale: 1.2 }}
+              className="group grid place-items-center"
+            >
+              {pid ? (
+                <Link to="/product/$id" params={{ id: pid }} className="grid place-items-center">
+                  {inner}
+                </Link>
+              ) : (
+                <Link to="/category/$slug" params={{ slug: g.slug }} className="grid place-items-center">
+                  {inner}
+                </Link>
+              )}
+            </motion.div>
+          </div>
         );
       })}
     </div>
