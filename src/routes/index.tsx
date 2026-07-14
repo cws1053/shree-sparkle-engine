@@ -391,9 +391,18 @@ function GemCard({ gem, index }: { gem: Gem; index: number }) {
           {gem.tagline}
         </p>
         <div className="relative mt-6 flex items-center justify-between" style={{ transform: "translateZ(30px)" }}>
-          <Link to="/category/$slug" params={{ slug: gem.slug }} className="text-xs uppercase tracking-[0.3em] text-gold transition-all hover:tracking-[0.4em]">
-            Explore →
-          </Link>
+          {(() => {
+            const pid = firstProductId(gem.slug);
+            return pid ? (
+              <Link to="/product/$id" params={{ id: pid }} className="text-xs uppercase tracking-[0.3em] text-gold transition-all hover:tracking-[0.4em]">
+                Shop Now →
+              </Link>
+            ) : (
+              <Link to="/category/$slug" params={{ slug: gem.slug }} className="text-xs uppercase tracking-[0.3em] text-gold transition-all hover:tracking-[0.4em]">
+                Explore →
+              </Link>
+            );
+          })()}
           <span className="font-serif italic text-xs text-gold/50">No.{String(index + 1).padStart(2, "0")}</span>
         </div>
       </motion.div>
