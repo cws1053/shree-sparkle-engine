@@ -1,10 +1,14 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { motion } from "motion/react";
+import { useMemo, useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { SiteNav, SiteFooter } from "@/components/site-nav";
 import { ProductCard } from "@/components/product-card";
 import { getProduct, formatPrice, type Product, type Category } from "@/lib/catalog";
 import { useCart } from "@/lib/cart";
+import {
+  METAL_RATES, SETTING_WEIGHTS, SETTING_LABELS, RING_SIZES, metalCost,
+  type MetalKey, type SettingKey,
+} from "@/lib/metal-prices";
 
 export const Route = createFileRoute("/product/$id")({
   loader: ({ params }) => {
@@ -52,14 +56,28 @@ function ProductPage() {
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
 
+  const [setting, setSetting] = useState<SettingKey>("loose");
+  const [metal, setMetal] = useState<MetalKey>("gold22");
+  const [ringSize, setRingSize] = useState<string>("14");
+  const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
+
+  const metalPrice = useMemo(() => metalCost(setting, metal), [setting, metal]);
+  const unitPrice = (product.price ?? 0) + metalPrice;
+  const settingWeight = SETTING_WEIGHTS[setting];
+
   const related = category.products.filter((p: Product) => p.id !== product.id).slice(0, 4);
 
   const whatsappMsg = encodeURIComponent(
-    `Hi, I'm interested in this stone: ${product.title} (/product/${product.id})`,
+    `Hi, I'm interested in this stone: ${product.title} (/product/${product.id})\nSetting: ${SETTING_LABELS[setting]}${setting !== "loose" ? ` in ${METAL_RATES[metal].label}` : ""}${setting === "ring" ? ` · Size ${ringSize}` : ""}`,
   );
 
   const handleAdd = () => {
-    add(product, category.slug, qty);
+    add(product, category.slug, qty, {
+      setting: SETTING_LABELS[setting],
+      metal: setting === "loose" ? undefined : METAL_RATES[metal].label,
+      ringSize: setting === "ring" ? ringSize : undefined,
+      metalCost: metalPrice,
+    }, unitPrice);
     setAdded(true);
     setTimeout(() => setAdded(false), 1600);
   };
