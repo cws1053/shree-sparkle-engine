@@ -133,14 +133,25 @@ function CategoryPage() {
             </p>
           </div>
           <motion.div
-            animate={{ y: [0, -14, 0], rotate: [0, 6, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            className="mx-auto h-40 w-40 rounded-full ring-1 ring-white/10 md:h-56 md:w-56"
-            style={{
-              background: `radial-gradient(circle at 30% 25%, oklch(1 0 0 / .95), ${category.gemColor} 45%, oklch(0.15 0.03 300) 100%)`,
-              boxShadow: `0 0 80px ${category.gemColor}, inset -12px -16px 40px oklch(0 0 0 / .55), inset 8px 8px 20px oklch(1 0 0 / .35)`,
-            }}
-          />
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6 }}
+            className="relative mx-auto h-44 w-44 md:h-60 md:w-60"
+          >
+            <div
+              className="absolute inset-[-18%] rounded-full opacity-70 blur-3xl"
+              style={{ background: `radial-gradient(circle, ${category.gemColor}80, transparent 70%)` }}
+            />
+            <motion.img
+              src={category.products[0]?.image}
+              alt={category.name}
+              animate={{ y: [0, -12, 0] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+              className="relative h-full w-full rounded-full object-cover shadow-[var(--shadow-deep)] ring-1 ring-gold/30"
+            />
+            <div className="pointer-events-none absolute inset-[-6%] rounded-full border border-gold/25 animate-spin-slow" />
+            <div className="pointer-events-none absolute inset-[-14%] rounded-full border border-dashed border-gold/15" style={{ animation: "spin-slow 60s linear infinite reverse" }} />
+          </motion.div>
         </div>
       </section>
 
