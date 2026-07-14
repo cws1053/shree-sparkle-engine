@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { Link } from "@tanstack/react-router";
+import { findRudrakshaProductId } from "@/lib/catalog";
 
 // Real product images from the Shree Dev Ratna catalog (Natural-{N}-Mukhi series).
 const IMG = (n: number, v: number = 2) =>
