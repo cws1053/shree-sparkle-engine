@@ -9,6 +9,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { RudrakshaSection } from "@/components/rudraksha-section";
 import { YouTubeSection } from "@/components/youtube-section";
 import { getCategory } from "@/lib/catalog";
+import { PlanetGlyph } from "@/components/planet-glyph";
 
 export const Route = createFileRoute("/")({
   component: Home,
@@ -437,7 +438,7 @@ function Difference() {
 function PlanetCorrespondence() {
   return (
     <section id="planets" className="relative py-24 md:py-36">
-      <SectionHeader eyebrow="Cosmic Correspondence" title="Every Planet Has Its Gem" subtitle="A living map between the graha and the ratna they command." />
+      <SectionHeader eyebrow="Cosmic Correspondence" title="Every Planet Has Its Gem" subtitle="A living map between the graha, its presiding deva, and the ratna they command." />
       <div className="mx-auto mt-16 max-w-6xl px-5 md:px-8">
         <div className="relative overflow-hidden rounded-3xl border border-gold/20 bg-surface/50 p-4 md:p-8 backdrop-blur">
           <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-gold/10 blur-3xl" />
@@ -449,14 +450,23 @@ function PlanetCorrespondence() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: (i % 4) * 0.08 }}
+                whileHover={{ y: -2 }}
                 className="group flex items-center gap-4 rounded-2xl border border-transparent p-4 transition hover:border-gold/30 hover:bg-gold/5"
               >
-                <Gem3D color={g.color} glow={g.glow} size={48} />
-                <div className="min-w-0 flex-1">
-                  <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">{g.planet}</p>
-                  <p className="truncate font-display text-lg text-gold-soft">{g.name} · <span className="font-devanagari">{g.hindi}</span></p>
-                </div>
-                <span className="hidden shrink-0 text-gold/40 transition group-hover:translate-x-1 group-hover:text-gold md:block">→</span>
+                <Link to="/category/$slug" params={{ slug: g.slug }} className="flex items-center gap-4 flex-1 min-w-0">
+                  <div className="relative shrink-0">
+                    <div className="grid h-14 w-14 place-items-center rounded-full border border-gold/30 bg-ink/60 backdrop-blur">
+                      <PlanetGlyph planet={g.planet} size={40} />
+                    </div>
+                  </div>
+                  <Gem3D color={g.color} glow={g.glow} size={52} image={g.image} />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">{g.planet}</p>
+                    <p className="truncate font-display text-lg text-gold-soft">{g.name} · <span className="font-devanagari">{g.hindi}</span></p>
+                    <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{g.tagline}</p>
+                  </div>
+                  <span className="hidden shrink-0 text-gold/40 transition group-hover:translate-x-1 group-hover:text-gold md:block">→</span>
+                </Link>
               </motion.div>
             ))}
           </div>

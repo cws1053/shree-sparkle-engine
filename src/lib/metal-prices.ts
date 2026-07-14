@@ -45,3 +45,45 @@ export function metalCost(setting: SettingKey, metal: MetalKey, extraGrams = 0):
   const grams = SETTING_WEIGHTS[setting] + extraGrams;
   return Math.round(grams * METAL_RATES[metal].pricePerGram);
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// RUDRAKSHA — stringing / capping options
+// ─────────────────────────────────────────────────────────────────────────────
+export type RudrakshaFormKey = "bead" | "pendant" | "bracelet" | "mala";
+export type RudrakshaStringKey = "thread" | "silver" | "panchdhatu" | "gold22";
+
+export const RUDRAKSHA_FORMS: Record<
+  RudrakshaFormKey,
+  { label: string; icon: string; capGrams: number; note: string }
+> = {
+  bead:     { label: "Loose Bead",     icon: "◉", capGrams: 0,   note: "Raw energised bead" },
+  pendant:  { label: "Pendant",         icon: "◐", capGrams: 1.2, note: "Capped pendant on chain-loop" },
+  bracelet: { label: "Bracelet",        icon: "◍", capGrams: 2.5, note: "Elastic / metal-cap strung" },
+  mala:     { label: "Mala (108 + 1)",  icon: "☸", capGrams: 5.0, note: "Full japa mala, hand-knotted" },
+};
+
+export const RUDRAKSHA_STRINGS: Record<
+  RudrakshaStringKey,
+  { label: string; pricePerGram: number; addFlat: number; note: string }
+> = {
+  thread:     { label: "Red Mauli Thread", pricePerGram: 0,    addFlat: 51,   note: "Traditional cotton mauli" },
+  silver:     { label: "Silver 92.5 Cap",   pricePerGram: 105,  addFlat: 250,  note: "Sterling silver capping" },
+  panchdhatu: { label: "Panchdhatu Cap",    pricePerGram: 480,  addFlat: 350,  note: "Vedic 5-metal alloy" },
+  gold22:     { label: "22K Gold Cap",      pricePerGram: 7480, addFlat: 600,  note: "Today's bullion rate" },
+};
+
+export const RUDRAKSHA_SIZES: { size: string; label: string; note: string }[] = [
+  { size: "S", label: "Small",   note: "Wrist 5.5–6.0\"" },
+  { size: "M", label: "Medium",  note: "Wrist 6.0–6.5\" (most common)" },
+  { size: "L", label: "Large",   note: "Wrist 6.5–7.0\"" },
+  { size: "XL", label: "X-Large", note: "Wrist 7.0–7.5\"" },
+];
+
+export function rudrakshaCost(
+  form: RudrakshaFormKey,
+  string: RudrakshaStringKey,
+): number {
+  const cap = RUDRAKSHA_FORMS[form].capGrams;
+  const s = RUDRAKSHA_STRINGS[string];
+  return Math.round(cap * s.pricePerGram + s.addFlat);
+}
