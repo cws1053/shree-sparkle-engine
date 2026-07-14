@@ -6,6 +6,7 @@ import mandalaImg from "@/assets/mandala.png";
 import brandLogo from "@/assets/sdr-logo.webp";
 import { useCart } from "@/lib/cart";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { RudrakshaSection } from "@/components/rudraksha-section";
 import { YouTubeSection } from "@/components/youtube-section";
 import { getCategory, firstProductId } from "@/lib/catalog";
