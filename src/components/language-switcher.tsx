@@ -1,10 +1,28 @@
 import { useEffect, useState } from "react";
 
-// Google Website Translator — shows Google's native translate dropdown
-// (the standard "Select Language ▾" widget), with region-aware auto-suggestion.
+// Google Website Translator — custom UI. English is the default; on first
+// visit we detect region and show a soft "Translate to {local}?" prompt.
+// Nothing changes until the user clicks.
 
-const INCLUDED =
-  "en,hi,gu,mr,bn,ta,te,kn,ml,pa,ur,ne,ar,es,fr,de,zh-CN,ja,ru,pt,it,nl,tr,id,vi,th";
+const LANGS: { code: string; label: string; native: string }[] = [
+  { code: "en", label: "English", native: "English" },
+  { code: "hi", label: "Hindi", native: "हिन्दी" },
+  { code: "gu", label: "Gujarati", native: "ગુજરાતી" },
+  { code: "mr", label: "Marathi", native: "मराठी" },
+  { code: "bn", label: "Bengali", native: "বাংলা" },
+  { code: "ta", label: "Tamil", native: "தமிழ்" },
+  { code: "te", label: "Telugu", native: "తెలుగు" },
+  { code: "kn", label: "Kannada", native: "ಕನ್ನಡ" },
+  { code: "ml", label: "Malayalam", native: "മലയാളം" },
+  { code: "pa", label: "Punjabi", native: "ਪੰਜਾਬੀ" },
+  { code: "ur", label: "Urdu", native: "اُردُو" },
+  { code: "ne", label: "Nepali", native: "नेपाली" },
+  { code: "ar", label: "Arabic", native: "العربية" },
+  { code: "es", label: "Spanish", native: "Español" },
+  { code: "fr", label: "French", native: "Français" },
+  { code: "de", label: "German", native: "Deutsch" },
+  { code: "zh-CN", label: "Chinese", native: "中文" },
+];
 
 const REGION_LANG: Record<string, string> = {
   IN: "hi", NP: "ne", PK: "ur", BD: "bn", LK: "ta",
@@ -13,8 +31,6 @@ const REGION_LANG: Record<string, string> = {
   ES: "es", MX: "es", AR: "es",
   FR: "fr", BE: "fr",
   DE: "de", AT: "de",
-  JP: "ja", RU: "ru", BR: "pt", PT: "pt",
-  IT: "it", NL: "nl", TR: "tr", ID: "id", VN: "vi", TH: "th",
 };
 
 const STATE_LANG: Record<string, string> = {
@@ -41,50 +57,57 @@ function setGoogTrans(lang: string) {
   }
 }
 
-let scriptInjected = false;
+function currentLang(): string {
+  const c = getCookie("googtrans");
+  if (c) {
+    const m = c.match(/\/en\/([\w-]+)/);
+    if (m) return m[1];
+  }
+  return "en";
+}
 
 export function LanguageSwitcher() {
-  const [, setReady] = useState(false);
+  const [lang, setLang] = useState("en");
+  const [open, setOpen] = useState(false);
+  const [suggested, setSuggested] = useState<string | null>(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    setLang(currentLang());
 
-    if (!scriptInjected) {
-      scriptInjected = true;
+    // Inject Google Translate script once.
+    if (!document.getElementById("google-translate-script")) {
       (window as any).googleTranslateElementInit = function () {
         const G = (window as any).google;
         if (G?.translate?.TranslateElement) {
           new G.translate.TranslateElement(
             {
               pageLanguage: "en",
-              includedLanguages: INCLUDED,
+              includedLanguages: LANGS.map((l) => l.code).join(","),
               autoDisplay: false,
               layout: G.translate.TranslateElement.InlineLayout.SIMPLE,
             },
             "google_translate_element",
           );
-          setReady(true);
         }
       };
       const s = document.createElement("script");
       s.id = "google-translate-script";
-      s.src =
-        "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+      s.src = "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
       s.async = true;
       document.body.appendChild(s);
-    } else {
-      setReady(true);
     }
 
-    // Auto-detect region → suggest language on first visit only.
-    if (!localStorage.getItem("sdr-lang-picked") && !getCookie("googtrans")) {
+    // Detect region → SUGGEST only. English stays the default.
+    if (
+      !localStorage.getItem("sdr-lang-dismissed") &&
+      !localStorage.getItem("sdr-lang-picked") &&
+      !getCookie("googtrans")
+    ) {
       const nav = navigator.language || "en";
       const short = nav.split("-")[0];
-      const supported = INCLUDED.split(",");
-      if (supported.includes(short) && short !== "en") {
-        setGoogTrans(short);
-        localStorage.setItem("sdr-lang-picked", "1");
-        window.location.reload();
+      if (LANGS.some((l) => l.code === short) && short !== "en") {
+        setSuggested(short);
         return;
       }
       fetch("https://ipapi.co/json/")
@@ -93,63 +116,103 @@ export function LanguageSwitcher() {
           const code =
             (d.region_code && STATE_LANG[d.region_code]) ||
             (d.country_code && REGION_LANG[d.country_code]);
-          if (code) {
-            setGoogTrans(code);
-            localStorage.setItem("sdr-lang-picked", "1");
-            window.location.reload();
-          }
+          if (code && code !== "en") setSuggested(code);
         })
         .catch(() => {});
     }
   }, []);
 
+  function applyLang(code: string) {
+    setGoogTrans(code);
+    localStorage.setItem("sdr-lang-picked", "1");
+    setLang(code);
+    window.location.reload();
+  }
+
+  function dismissSuggestion() {
+    localStorage.setItem("sdr-lang-dismissed", "1");
+    setSuggested(null);
+  }
+
+  const active = LANGS.find((l) => l.code === lang) ?? LANGS[0];
+  const suggestedLang = suggested ? LANGS.find((l) => l.code === suggested) : null;
+
   return (
     <>
-      {/* Native Google Translate widget mount */}
-      <div
-        id="google_translate_element"
-        className="sdr-gt notranslate"
-        translate="no"
-      />
+      <div id="google_translate_element" style={{ position: "absolute", left: -9999, top: -9999, height: 0, overflow: "hidden" }} />
       <style>{`
-        /* Hide Google's top banner + tooltip; keep the dropdown itself visible */
-        .goog-te-banner-frame, .goog-tooltip, .goog-tooltip:hover,
-        .goog-te-balloon-frame { display: none !important; }
+        .goog-te-banner-frame, .skiptranslate { display: none !important; }
         body { top: 0 !important; }
         font { background: transparent !important; box-shadow: none !important; }
-
-        /* Style the native "Select Language" dropdown to match the site */
-        .sdr-gt { line-height: 1; }
-        .sdr-gt .goog-te-gadget {
-          font-family: inherit !important;
-          font-size: 0 !important;
-          color: transparent !important;
-        }
-        .sdr-gt .goog-te-gadget > span,
-        .sdr-gt .goog-te-gadget > div > span { display: none !important; }
-        .sdr-gt .goog-te-gadget .goog-te-combo {
-          margin: 0 !important;
-          padding: 8px 28px 8px 12px !important;
-          font-size: 12px !important;
-          font-family: inherit !important;
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
-          color: hsl(var(--foreground)) !important;
-          background: transparent !important;
-          border: 1px solid rgba(212, 175, 55, 0.4) !important;
-          border-radius: 9999px !important;
-          cursor: pointer;
-          appearance: none;
-          -webkit-appearance: none;
-          background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'><polyline points='6 9 12 15 18 9'/></svg>") !important;
-          background-repeat: no-repeat !important;
-          background-position: right 10px center !important;
-          background-size: 10px 10px !important;
-          max-width: 160px;
-        }
-        .sdr-gt .goog-te-gadget .goog-te-combo:hover { background-color: rgba(212, 175, 55, 0.08) !important; }
-        .sdr-gt .goog-te-gadget .goog-te-combo option { color: #111; background: #fff; }
       `}</style>
+
+      <div className="relative">
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-label="Change language"
+          className="grid h-10 min-w-10 place-items-center gap-1 rounded-full border border-gold/40 px-2 text-[11px] font-medium uppercase tracking-widest text-gold transition hover:bg-gold/10"
+        >
+          <span className="notranslate flex items-center gap-1">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+            </svg>
+            {active.code.toUpperCase()}
+          </span>
+        </button>
+
+        {open && (
+          <div className="absolute right-0 top-full z-[60] mt-2 max-h-72 w-52 overflow-y-auto rounded-2xl border border-gold/30 bg-ink/95 p-1 shadow-xl backdrop-blur-xl notranslate">
+            {LANGS.map((l) => (
+              <button
+                key={l.code}
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  applyLang(l.code);
+                }}
+                className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition hover:bg-gold/10 ${
+                  l.code === lang ? "bg-gold/10 text-gold" : "text-foreground/85"
+                }`}
+              >
+                <span>{l.native}</span>
+                <span className="text-[10px] uppercase tracking-widest text-gold/60">{l.code}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Soft suggestion banner — click to translate, dismiss to keep English */}
+      {suggestedLang && !open && (
+        <div className="fixed inset-x-3 bottom-4 z-[70] mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-gold/30 bg-ink/95 p-3 shadow-xl backdrop-blur-xl notranslate md:right-6 md:left-auto md:mx-0">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-gold/40 text-gold">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3c3 3 3 15 0 18" />
+            </svg>
+          </span>
+          <div className="min-w-0 flex-1 text-xs leading-snug text-foreground/85">
+            Translate this site to <span className="font-semibold text-gold">{suggestedLang.native}</span>?
+          </div>
+          <button
+            type="button"
+            onClick={() => applyLang(suggestedLang.code)}
+            className="shrink-0 rounded-full bg-[image:var(--gradient-gold)] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-ink"
+          >
+            Translate
+          </button>
+          <button
+            type="button"
+            onClick={dismissSuggestion}
+            aria-label="Keep English"
+            className="shrink-0 rounded-full p-1 text-muted-foreground hover:text-gold"
+          >
+            ✕
+          </button>
+        </div>
+      )}
     </>
   );
 }
