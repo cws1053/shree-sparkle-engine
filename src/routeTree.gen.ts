@@ -9,20 +9,81 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as YellowSapphirePukhrajStoneRouteImport } from './routes/yellow-sapphire-pukhraj-stone'
 import { Route as ShopRouteImport } from './routes/shop'
+import { Route as RudrakshaRouteImport } from './routes/rudraksha'
+import { Route as RubyManikStoneRouteImport } from './routes/ruby-manik-stone'
+import { Route as RedCoralMoongaStoneRouteImport } from './routes/red-coral-moonga-stone'
+import { Route as PearlMotiStoneRouteImport } from './routes/pearl-moti-stone'
+import { Route as HessoniteGomedStoneRouteImport } from './routes/hessonite-gomed-stone'
+import { Route as EmeraldPannaStoneRouteImport } from './routes/emerald-panna-stone'
+import { Route as DiamondHeeraStoneRouteImport } from './routes/diamond-heera-stone'
+import { Route as CatsEyeLahsuniyaStoneRouteImport } from './routes/cats-eye-lahsuniya-stone'
 import { Route as CartRouteImport } from './routes/cart'
+import { Route as BlueSapphireNeelamStoneRouteImport } from './routes/blue-sapphire-neelam-stone'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProductIdRouteImport } from './routes/product.$id'
 import { Route as CategorySlugRouteImport } from './routes/category.$slug'
 
+const YellowSapphirePukhrajStoneRoute =
+  YellowSapphirePukhrajStoneRouteImport.update({
+    id: '/yellow-sapphire-pukhraj-stone',
+    path: '/yellow-sapphire-pukhraj-stone',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ShopRoute = ShopRouteImport.update({
   id: '/shop',
   path: '/shop',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RudrakshaRoute = RudrakshaRouteImport.update({
+  id: '/rudraksha',
+  path: '/rudraksha',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RubyManikStoneRoute = RubyManikStoneRouteImport.update({
+  id: '/ruby-manik-stone',
+  path: '/ruby-manik-stone',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RedCoralMoongaStoneRoute = RedCoralMoongaStoneRouteImport.update({
+  id: '/red-coral-moonga-stone',
+  path: '/red-coral-moonga-stone',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PearlMotiStoneRoute = PearlMotiStoneRouteImport.update({
+  id: '/pearl-moti-stone',
+  path: '/pearl-moti-stone',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HessoniteGomedStoneRoute = HessoniteGomedStoneRouteImport.update({
+  id: '/hessonite-gomed-stone',
+  path: '/hessonite-gomed-stone',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmeraldPannaStoneRoute = EmeraldPannaStoneRouteImport.update({
+  id: '/emerald-panna-stone',
+  path: '/emerald-panna-stone',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DiamondHeeraStoneRoute = DiamondHeeraStoneRouteImport.update({
+  id: '/diamond-heera-stone',
+  path: '/diamond-heera-stone',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CatsEyeLahsuniyaStoneRoute = CatsEyeLahsuniyaStoneRouteImport.update({
+  id: '/cats-eye-lahsuniya-stone',
+  path: '/cats-eye-lahsuniya-stone',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CartRoute = CartRouteImport.update({
   id: '/cart',
   path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlueSapphireNeelamStoneRoute = BlueSapphireNeelamStoneRouteImport.update({
+  id: '/blue-sapphire-neelam-stone',
+  path: '/blue-sapphire-neelam-stone',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -43,44 +104,137 @@ const CategorySlugRoute = CategorySlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/blue-sapphire-neelam-stone': typeof BlueSapphireNeelamStoneRoute
   '/cart': typeof CartRoute
+  '/cats-eye-lahsuniya-stone': typeof CatsEyeLahsuniyaStoneRoute
+  '/diamond-heera-stone': typeof DiamondHeeraStoneRoute
+  '/emerald-panna-stone': typeof EmeraldPannaStoneRoute
+  '/hessonite-gomed-stone': typeof HessoniteGomedStoneRoute
+  '/pearl-moti-stone': typeof PearlMotiStoneRoute
+  '/red-coral-moonga-stone': typeof RedCoralMoongaStoneRoute
+  '/ruby-manik-stone': typeof RubyManikStoneRoute
+  '/rudraksha': typeof RudrakshaRoute
   '/shop': typeof ShopRoute
+  '/yellow-sapphire-pukhraj-stone': typeof YellowSapphirePukhrajStoneRoute
   '/category/$slug': typeof CategorySlugRoute
   '/product/$id': typeof ProductIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/blue-sapphire-neelam-stone': typeof BlueSapphireNeelamStoneRoute
   '/cart': typeof CartRoute
+  '/cats-eye-lahsuniya-stone': typeof CatsEyeLahsuniyaStoneRoute
+  '/diamond-heera-stone': typeof DiamondHeeraStoneRoute
+  '/emerald-panna-stone': typeof EmeraldPannaStoneRoute
+  '/hessonite-gomed-stone': typeof HessoniteGomedStoneRoute
+  '/pearl-moti-stone': typeof PearlMotiStoneRoute
+  '/red-coral-moonga-stone': typeof RedCoralMoongaStoneRoute
+  '/ruby-manik-stone': typeof RubyManikStoneRoute
+  '/rudraksha': typeof RudrakshaRoute
   '/shop': typeof ShopRoute
+  '/yellow-sapphire-pukhraj-stone': typeof YellowSapphirePukhrajStoneRoute
   '/category/$slug': typeof CategorySlugRoute
   '/product/$id': typeof ProductIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/blue-sapphire-neelam-stone': typeof BlueSapphireNeelamStoneRoute
   '/cart': typeof CartRoute
+  '/cats-eye-lahsuniya-stone': typeof CatsEyeLahsuniyaStoneRoute
+  '/diamond-heera-stone': typeof DiamondHeeraStoneRoute
+  '/emerald-panna-stone': typeof EmeraldPannaStoneRoute
+  '/hessonite-gomed-stone': typeof HessoniteGomedStoneRoute
+  '/pearl-moti-stone': typeof PearlMotiStoneRoute
+  '/red-coral-moonga-stone': typeof RedCoralMoongaStoneRoute
+  '/ruby-manik-stone': typeof RubyManikStoneRoute
+  '/rudraksha': typeof RudrakshaRoute
   '/shop': typeof ShopRoute
+  '/yellow-sapphire-pukhraj-stone': typeof YellowSapphirePukhrajStoneRoute
   '/category/$slug': typeof CategorySlugRoute
   '/product/$id': typeof ProductIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cart' | '/shop' | '/category/$slug' | '/product/$id'
+  fullPaths:
+    | '/'
+    | '/blue-sapphire-neelam-stone'
+    | '/cart'
+    | '/cats-eye-lahsuniya-stone'
+    | '/diamond-heera-stone'
+    | '/emerald-panna-stone'
+    | '/hessonite-gomed-stone'
+    | '/pearl-moti-stone'
+    | '/red-coral-moonga-stone'
+    | '/ruby-manik-stone'
+    | '/rudraksha'
+    | '/shop'
+    | '/yellow-sapphire-pukhraj-stone'
+    | '/category/$slug'
+    | '/product/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cart' | '/shop' | '/category/$slug' | '/product/$id'
-  id: '__root__' | '/' | '/cart' | '/shop' | '/category/$slug' | '/product/$id'
+  to:
+    | '/'
+    | '/blue-sapphire-neelam-stone'
+    | '/cart'
+    | '/cats-eye-lahsuniya-stone'
+    | '/diamond-heera-stone'
+    | '/emerald-panna-stone'
+    | '/hessonite-gomed-stone'
+    | '/pearl-moti-stone'
+    | '/red-coral-moonga-stone'
+    | '/ruby-manik-stone'
+    | '/rudraksha'
+    | '/shop'
+    | '/yellow-sapphire-pukhraj-stone'
+    | '/category/$slug'
+    | '/product/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/blue-sapphire-neelam-stone'
+    | '/cart'
+    | '/cats-eye-lahsuniya-stone'
+    | '/diamond-heera-stone'
+    | '/emerald-panna-stone'
+    | '/hessonite-gomed-stone'
+    | '/pearl-moti-stone'
+    | '/red-coral-moonga-stone'
+    | '/ruby-manik-stone'
+    | '/rudraksha'
+    | '/shop'
+    | '/yellow-sapphire-pukhraj-stone'
+    | '/category/$slug'
+    | '/product/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BlueSapphireNeelamStoneRoute: typeof BlueSapphireNeelamStoneRoute
   CartRoute: typeof CartRoute
+  CatsEyeLahsuniyaStoneRoute: typeof CatsEyeLahsuniyaStoneRoute
+  DiamondHeeraStoneRoute: typeof DiamondHeeraStoneRoute
+  EmeraldPannaStoneRoute: typeof EmeraldPannaStoneRoute
+  HessoniteGomedStoneRoute: typeof HessoniteGomedStoneRoute
+  PearlMotiStoneRoute: typeof PearlMotiStoneRoute
+  RedCoralMoongaStoneRoute: typeof RedCoralMoongaStoneRoute
+  RubyManikStoneRoute: typeof RubyManikStoneRoute
+  RudrakshaRoute: typeof RudrakshaRoute
   ShopRoute: typeof ShopRoute
+  YellowSapphirePukhrajStoneRoute: typeof YellowSapphirePukhrajStoneRoute
   CategorySlugRoute: typeof CategorySlugRoute
   ProductIdRoute: typeof ProductIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/yellow-sapphire-pukhraj-stone': {
+      id: '/yellow-sapphire-pukhraj-stone'
+      path: '/yellow-sapphire-pukhraj-stone'
+      fullPath: '/yellow-sapphire-pukhraj-stone'
+      preLoaderRoute: typeof YellowSapphirePukhrajStoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shop': {
       id: '/shop'
       path: '/shop'
@@ -88,11 +242,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rudraksha': {
+      id: '/rudraksha'
+      path: '/rudraksha'
+      fullPath: '/rudraksha'
+      preLoaderRoute: typeof RudrakshaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ruby-manik-stone': {
+      id: '/ruby-manik-stone'
+      path: '/ruby-manik-stone'
+      fullPath: '/ruby-manik-stone'
+      preLoaderRoute: typeof RubyManikStoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/red-coral-moonga-stone': {
+      id: '/red-coral-moonga-stone'
+      path: '/red-coral-moonga-stone'
+      fullPath: '/red-coral-moonga-stone'
+      preLoaderRoute: typeof RedCoralMoongaStoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pearl-moti-stone': {
+      id: '/pearl-moti-stone'
+      path: '/pearl-moti-stone'
+      fullPath: '/pearl-moti-stone'
+      preLoaderRoute: typeof PearlMotiStoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hessonite-gomed-stone': {
+      id: '/hessonite-gomed-stone'
+      path: '/hessonite-gomed-stone'
+      fullPath: '/hessonite-gomed-stone'
+      preLoaderRoute: typeof HessoniteGomedStoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/emerald-panna-stone': {
+      id: '/emerald-panna-stone'
+      path: '/emerald-panna-stone'
+      fullPath: '/emerald-panna-stone'
+      preLoaderRoute: typeof EmeraldPannaStoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/diamond-heera-stone': {
+      id: '/diamond-heera-stone'
+      path: '/diamond-heera-stone'
+      fullPath: '/diamond-heera-stone'
+      preLoaderRoute: typeof DiamondHeeraStoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cats-eye-lahsuniya-stone': {
+      id: '/cats-eye-lahsuniya-stone'
+      path: '/cats-eye-lahsuniya-stone'
+      fullPath: '/cats-eye-lahsuniya-stone'
+      preLoaderRoute: typeof CatsEyeLahsuniyaStoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cart': {
       id: '/cart'
       path: '/cart'
       fullPath: '/cart'
       preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blue-sapphire-neelam-stone': {
+      id: '/blue-sapphire-neelam-stone'
+      path: '/blue-sapphire-neelam-stone'
+      fullPath: '/blue-sapphire-neelam-stone'
+      preLoaderRoute: typeof BlueSapphireNeelamStoneRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -121,8 +338,18 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BlueSapphireNeelamStoneRoute: BlueSapphireNeelamStoneRoute,
   CartRoute: CartRoute,
+  CatsEyeLahsuniyaStoneRoute: CatsEyeLahsuniyaStoneRoute,
+  DiamondHeeraStoneRoute: DiamondHeeraStoneRoute,
+  EmeraldPannaStoneRoute: EmeraldPannaStoneRoute,
+  HessoniteGomedStoneRoute: HessoniteGomedStoneRoute,
+  PearlMotiStoneRoute: PearlMotiStoneRoute,
+  RedCoralMoongaStoneRoute: RedCoralMoongaStoneRoute,
+  RubyManikStoneRoute: RubyManikStoneRoute,
+  RudrakshaRoute: RudrakshaRoute,
   ShopRoute: ShopRoute,
+  YellowSapphirePukhrajStoneRoute: YellowSapphirePukhrajStoneRoute,
   CategorySlugRoute: CategorySlugRoute,
   ProductIdRoute: ProductIdRoute,
 }
