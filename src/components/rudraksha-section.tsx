@@ -34,37 +34,53 @@ export function RudrakshaSection() {
         </motion.div>
 
         <div className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
-          {RUDRAKSHA.map((r, i) => (
-            <motion.div
-              key={r.mukhi}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ delay: (i % 5) * 0.06 }}
-              whileHover={{ y: -8, rotate: 4 }}
-              className="group relative flex flex-col items-center gap-3 rounded-2xl border border-gold/20 bg-card p-5 text-center backdrop-blur transition hover:border-gold/50 hover:shadow-[0_20px_50px_-20px_oklch(0.55_0.15_55/.6)]"
-            >
-              <div className="relative h-28 w-28">
-                <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,oklch(0.75_0.15_60/.35),transparent_65%)] blur-xl" />
-                <div className="absolute inset-0 rounded-full ring-1 ring-gold/25 animate-spin-slow" />
-                <img
-                  src={r.image}
-                  alt={`${r.mukhi} Mukhi Rudraksha`}
-                  loading="lazy"
-                  className="relative h-full w-full rounded-full object-cover shadow-[0_10px_30px_-10px_oklch(0.35_0.1_40/.7)] transition group-hover:scale-105"
-                  onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).src =
-                      "https://shreedevratna.com/wp-content/uploads/2026/07/Natural-8-Mukhi-Rudraksha-3.webp";
-                  }}
-                />
-                <span className="absolute -bottom-2 left-1/2 grid h-7 min-w-7 -translate-x-1/2 place-items-center rounded-full bg-[image:var(--gradient-gold)] px-2 font-display text-xs font-bold text-ink shadow-lg">
-                  {r.mukhi}
-                </span>
-              </div>
-              <p className="mt-3 font-display text-sm text-foreground">{r.planet}</p>
-              <p className="text-xs text-muted-foreground">{r.benefit}</p>
-            </motion.div>
-          ))}
+          {RUDRAKSHA.map((r, i) => {
+            const pid = findRudrakshaProductId(r.mukhi);
+            const inner = (
+              <>
+                <div className="relative h-28 w-28">
+                  <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,oklch(0.75_0.15_60/.35),transparent_65%)] blur-xl" />
+                  <div className="absolute inset-0 rounded-full ring-1 ring-gold/25 animate-spin-slow" />
+                  <img
+                    src={r.image}
+                    alt={`${r.mukhi} Mukhi Rudraksha`}
+                    loading="lazy"
+                    className="relative h-full w-full rounded-full object-cover shadow-[0_10px_30px_-10px_oklch(0.35_0.1_40/.7)] transition group-hover:scale-105"
+                    onError={(e) => {
+                      (e.currentTarget as HTMLImageElement).src =
+                        "https://shreedevratna.com/wp-content/uploads/2026/07/Natural-8-Mukhi-Rudraksha-3.webp";
+                    }}
+                  />
+                  <span className="absolute -bottom-2 left-1/2 grid h-7 min-w-7 -translate-x-1/2 place-items-center rounded-full bg-[image:var(--gradient-gold)] px-2 font-display text-xs font-bold text-ink shadow-lg">
+                    {r.mukhi}
+                  </span>
+                </div>
+                <p className="mt-3 font-display text-sm text-foreground">{r.planet}</p>
+                <p className="text-xs text-muted-foreground">{r.benefit}</p>
+              </>
+            );
+            const cardCls = "group relative flex flex-col items-center gap-3 rounded-2xl border border-gold/20 bg-card p-5 text-center backdrop-blur transition hover:border-gold/50 hover:shadow-[0_20px_50px_-20px_oklch(0.55_0.15_55/.6)]";
+            return (
+              <motion.div
+                key={r.mukhi}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ delay: (i % 5) * 0.06 }}
+                whileHover={{ y: -8, rotate: 4 }}
+              >
+                {pid ? (
+                  <Link to="/product/$id" params={{ id: pid }} className={cardCls}>
+                    {inner}
+                  </Link>
+                ) : (
+                  <Link to="/category/$slug" params={{ slug: "rudraksha" }} className={cardCls}>
+                    {inner}
+                  </Link>
+                )}
+              </motion.div>
+            );
+          })}
         </div>
 
         <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
