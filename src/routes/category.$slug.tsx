@@ -223,7 +223,7 @@ function CategoryPage() {
               </button>
             </div>
           ) : (
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <div className={view === "single" ? "grid gap-4 grid-cols-1" : "grid gap-4 grid-cols-2 xl:grid-cols-3"}>
               {filtered.map((p: Product, i: number) => (
                 <ProductCard key={p.id} product={p} category={category} index={i} />
               ))}
