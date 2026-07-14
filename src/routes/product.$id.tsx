@@ -7,7 +7,9 @@ import { getProduct, formatPrice, type Product, type Category } from "@/lib/cata
 import { useCart } from "@/lib/cart";
 import {
   METAL_RATES, SETTING_WEIGHTS, SETTING_LABELS, RING_SIZES, metalCost,
+  RUDRAKSHA_FORMS, RUDRAKSHA_STRINGS, RUDRAKSHA_SIZES, rudrakshaCost,
   type MetalKey, type SettingKey,
+  type RudrakshaFormKey, type RudrakshaStringKey,
 } from "@/lib/metal-prices";
 
 export const Route = createFileRoute("/product/$id")({
@@ -56,28 +58,50 @@ function ProductPage() {
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
 
+  const isRudraksha = category.slug === "rudraksha";
+
+  // Gemstone state
   const [setting, setSetting] = useState<SettingKey>("loose");
   const [metal, setMetal] = useState<MetalKey>("gold22");
   const [ringSize, setRingSize] = useState<string>("14");
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
 
-  const metalPrice = useMemo(() => metalCost(setting, metal), [setting, metal]);
-  const unitPrice = (product.price ?? 0) + metalPrice;
+  // Rudraksha state
+  const [rForm, setRForm] = useState<RudrakshaFormKey>("bead");
+  const [rString, setRString] = useState<RudrakshaStringKey>("thread");
+  const [rSize, setRSize] = useState<string>("M");
+
+  const gemMetalPrice = useMemo(() => metalCost(setting, metal), [setting, metal]);
+  const rudrakshaPrice = useMemo(() => rudrakshaCost(rForm, rString), [rForm, rString]);
+  const addOnPrice = isRudraksha ? rudrakshaPrice : gemMetalPrice;
+  const unitPrice = (product.price ?? 0) + addOnPrice;
   const settingWeight = SETTING_WEIGHTS[setting];
 
   const related = category.products.filter((p: Product) => p.id !== product.id).slice(0, 4);
 
+  const variantSummary = isRudraksha
+    ? `${RUDRAKSHA_FORMS[rForm].label} · ${RUDRAKSHA_STRINGS[rString].label}${rForm === "bracelet" ? ` · Size ${rSize}` : ""}`
+    : `${SETTING_LABELS[setting]}${setting !== "loose" ? ` in ${METAL_RATES[metal].label}` : ""}${setting === "ring" ? ` · Size ${ringSize}` : ""}`;
+
   const whatsappMsg = encodeURIComponent(
-    `Hi, I'm interested in this stone: ${product.title} (/product/${product.id})\nSetting: ${SETTING_LABELS[setting]}${setting !== "loose" ? ` in ${METAL_RATES[metal].label}` : ""}${setting === "ring" ? ` · Size ${ringSize}` : ""}`,
+    `Hi, I'm interested in this: ${product.title} (/product/${product.id})\n${variantSummary}`,
   );
 
   const handleAdd = () => {
-    add(product, category.slug, qty, {
-      setting: SETTING_LABELS[setting],
-      metal: setting === "loose" ? undefined : METAL_RATES[metal].label,
-      ringSize: setting === "ring" ? ringSize : undefined,
-      metalCost: metalPrice,
-    }, unitPrice);
+    const variant = isRudraksha
+      ? {
+          setting: RUDRAKSHA_FORMS[rForm].label,
+          metal: RUDRAKSHA_STRINGS[rString].label,
+          ringSize: rForm === "bracelet" ? rSize : undefined,
+          metalCost: rudrakshaPrice,
+        }
+      : {
+          setting: SETTING_LABELS[setting],
+          metal: setting === "loose" ? undefined : METAL_RATES[metal].label,
+          ringSize: setting === "ring" ? ringSize : undefined,
+          metalCost: gemMetalPrice,
+        };
+    add(product, category.slug, qty, variant, unitPrice);
     setAdded(true);
     setTimeout(() => setAdded(false), 1600);
   };
