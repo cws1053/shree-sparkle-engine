@@ -73,6 +73,7 @@ function CategoryPage() {
   const [onlySale, setOnlySale] = useState(false);
   const [sort, setSort] = useState<SortKey>("featured");
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [view, setView] = useState<"grid" | "single">("grid");
 
   const filtered = useMemo(() => {
     let list = category.products.filter((p: Product) => {
@@ -157,6 +158,24 @@ function CategoryPage() {
             {filtered.length} of {category.products.length} pieces
           </p>
           <div className="ml-auto flex items-center gap-2">
+            <div className="inline-flex overflow-hidden rounded-full border border-gold/30">
+              <button
+                onClick={() => setView("grid")}
+                aria-label="Grid view — two per row"
+                title="2 per row"
+                className={`grid h-9 w-9 place-items-center transition ${view === "grid" ? "bg-gold text-ink" : "text-gold-soft hover:bg-gold/10"}`}
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+              </button>
+              <button
+                onClick={() => setView("single")}
+                aria-label="Single column view"
+                title="1 per row"
+                className={`grid h-9 w-9 place-items-center transition ${view === "single" ? "bg-gold text-ink" : "text-gold-soft hover:bg-gold/10"}`}
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="5" rx="1"/><rect x="3" y="11" width="18" height="5" rx="1"/><rect x="3" y="18" width="18" height="3" rx="1"/></svg>
+              </button>
+            </div>
             <label className="text-[10px] uppercase tracking-widest text-muted-foreground">Sort</label>
             <select
               value={sort}
@@ -204,7 +223,7 @@ function CategoryPage() {
               </button>
             </div>
           ) : (
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <div className={view === "single" ? "grid gap-4 grid-cols-1" : "grid gap-4 grid-cols-2 xl:grid-cols-3"}>
               {filtered.map((p: Product, i: number) => (
                 <ProductCard key={p.id} product={p} category={category} index={i} />
               ))}

@@ -24,10 +24,13 @@ function CartPage() {
   const whatsappMsg = mounted
     ? encodeURIComponent(
         `Hi, I'd like a quote for:\n\n${items
-          .map(
-            (i, idx) =>
-              `${idx + 1}. ${i.title} × ${i.qty} — ${formatPrice((i.price ?? 0) * i.qty)}`,
-          )
+          .map((i, idx) => {
+            const v = i.variant;
+            const opts = v
+              ? ` [${[v.setting, v.metal, v.ringSize && `Ring size ${v.ringSize}`].filter(Boolean).join(" · ")}]`
+              : "";
+            return `${idx + 1}. ${i.title}${opts} × ${i.qty} — ${formatPrice((i.price ?? 0) * i.qty)}`;
+          })
           .join("\n")}\n\nSubtotal: ${formatPrice(subtotal)}\n\nThank you.`,
       )
     : "";
@@ -86,7 +89,7 @@ function CartPage() {
                     >
                       <Link
                         to="/product/$id"
-                        params={{ id: item.id }}
+                        params={{ id: item.productId }}
                         className="relative overflow-hidden rounded-xl bg-ink"
                       >
                         <img
@@ -98,7 +101,7 @@ function CartPage() {
                       <div className="min-w-0">
                         <Link
                           to="/product/$id"
-                          params={{ id: item.id }}
+                          params={{ id: item.productId }}
                           className="line-clamp-2 font-display text-base text-gold-soft hover:text-gold"
                         >
                           {item.title}
@@ -106,6 +109,13 @@ function CartPage() {
                         <p className="mt-1 text-xs text-muted-foreground capitalize">
                           {item.categorySlug.replace(/-/g, " ")}
                         </p>
+                        {item.variant && (
+                          <p className="mt-1 text-[11px] text-gold/70">
+                            {[item.variant.setting, item.variant.metal, item.variant.ringSize && `Size ${item.variant.ringSize}`]
+                              .filter(Boolean)
+                              .join(" · ")}
+                          </p>
+                        )}
                         <div className="mt-3 flex flex-wrap items-center gap-3">
                           <div className="inline-flex items-center rounded-full border border-gold/30">
                             <button

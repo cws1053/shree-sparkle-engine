@@ -1,10 +1,14 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { motion } from "motion/react";
+import { useMemo, useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { SiteNav, SiteFooter } from "@/components/site-nav";
 import { ProductCard } from "@/components/product-card";
 import { getProduct, formatPrice, type Product, type Category } from "@/lib/catalog";
 import { useCart } from "@/lib/cart";
+import {
+  METAL_RATES, SETTING_WEIGHTS, SETTING_LABELS, RING_SIZES, metalCost,
+  type MetalKey, type SettingKey,
+} from "@/lib/metal-prices";
 
 export const Route = createFileRoute("/product/$id")({
   loader: ({ params }) => {
@@ -52,14 +56,28 @@ function ProductPage() {
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
 
+  const [setting, setSetting] = useState<SettingKey>("loose");
+  const [metal, setMetal] = useState<MetalKey>("gold22");
+  const [ringSize, setRingSize] = useState<string>("14");
+  const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
+
+  const metalPrice = useMemo(() => metalCost(setting, metal), [setting, metal]);
+  const unitPrice = (product.price ?? 0) + metalPrice;
+  const settingWeight = SETTING_WEIGHTS[setting];
+
   const related = category.products.filter((p: Product) => p.id !== product.id).slice(0, 4);
 
   const whatsappMsg = encodeURIComponent(
-    `Hi, I'm interested in this stone: ${product.title} (/product/${product.id})`,
+    `Hi, I'm interested in this stone: ${product.title} (/product/${product.id})\nSetting: ${SETTING_LABELS[setting]}${setting !== "loose" ? ` in ${METAL_RATES[metal].label}` : ""}${setting === "ring" ? ` · Size ${ringSize}` : ""}`,
   );
 
   const handleAdd = () => {
-    add(product, category.slug, qty);
+    add(product, category.slug, qty, {
+      setting: SETTING_LABELS[setting],
+      metal: setting === "loose" ? undefined : METAL_RATES[metal].label,
+      ringSize: setting === "ring" ? ringSize : undefined,
+      metalCost: metalPrice,
+    }, unitPrice);
     setAdded(true);
     setTimeout(() => setAdded(false), 1600);
   };
@@ -147,17 +165,121 @@ function ProductPage() {
 
               <div className="mt-6 flex items-baseline gap-3">
                 <span className="font-display text-4xl text-gold-gradient">
-                  {formatPrice(product.price)}
+                  {formatPrice(unitPrice)}
                 </span>
-                {product.priceOriginal && product.priceOriginal !== product.price && (
+                {product.priceOriginal && product.priceOriginal !== product.price && setting === "loose" && (
                   <span className="text-lg text-muted-foreground line-through">
                     {formatPrice(product.priceOriginal)}
                   </span>
                 )}
               </div>
               <p className="mt-1 text-xs text-muted-foreground">
-                Inclusive of all taxes · Certificate included
+                {setting === "loose"
+                  ? "Loose stone · Inclusive of all taxes · Certificate included"
+                  : `Gemstone ${formatPrice(product.price)} + ${METAL_RATES[metal].label} setting ${formatPrice(metalPrice)} (${settingWeight}g @ ₹${METAL_RATES[metal].pricePerGram.toLocaleString("en-IN")}/g · live market rate)`}
               </p>
+
+              {/* Setting selector */}
+              <div className="mt-8">
+                <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Choose setting</p>
+                <div className="mt-3 grid grid-cols-3 gap-2">
+                  {(["loose", "ring", "pendant"] as SettingKey[]).map((s) => (
+                    <button
+                      key={s}
+                      onClick={() => setSetting(s)}
+                      className={`rounded-2xl border px-3 py-3 text-center text-xs uppercase tracking-widest transition ${
+                        setting === s
+                          ? "border-gold bg-gold/15 text-gold shadow-[0_0_20px_-6px_var(--color-gold)]"
+                          : "border-gold/25 text-gold-soft hover:border-gold/60"
+                      }`}
+                    >
+                      <span className="block text-lg" aria-hidden>
+                        {s === "loose" ? "◈" : s === "ring" ? "⌾" : "◐"}
+                      </span>
+                      <span className="mt-1 block">{SETTING_LABELS[s]}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Metal selector */}
+              <AnimatePresence>
+                {setting !== "loose" && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="mt-6 overflow-hidden"
+                  >
+                    <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Choose metal</p>
+                    <div className="mt-3 grid grid-cols-2 gap-2">
+                      {(Object.keys(METAL_RATES) as MetalKey[]).map((m) => {
+                        const cost = metalCost(setting, m);
+                        return (
+                          <button
+                            key={m}
+                            onClick={() => setMetal(m)}
+                            className={`rounded-xl border px-3 py-2.5 text-left text-xs transition ${
+                              metal === m
+                                ? "border-gold bg-gold/10 text-gold"
+                                : "border-gold/25 text-gold-soft hover:border-gold/60"
+                            }`}
+                          >
+                            <span className="block font-medium">{METAL_RATES[m].label}</span>
+                            <span className="mt-0.5 block text-[10px] text-muted-foreground">
+                              +{formatPrice(cost)} · ₹{METAL_RATES[m].pricePerGram.toLocaleString("en-IN")}/g
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <p className="mt-2 text-[10px] text-muted-foreground">
+                      * Gold & silver update with today's bullion market rate.
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              {/* Ring size */}
+              <AnimatePresence>
+                {setting === "ring" && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="mt-6 overflow-hidden"
+                  >
+                    <div className="flex items-baseline justify-between">
+                      <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Ring size (Indian)</p>
+                      <button
+                        onClick={() => setSizeGuideOpen(true)}
+                        className="text-[11px] uppercase tracking-widest text-gold underline-offset-4 hover:underline"
+                      >
+                        How to measure ↗
+                      </button>
+                    </div>
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {RING_SIZES.map((r) => (
+                        <button
+                          key={r.size}
+                          onClick={() => setRingSize(r.size)}
+                          className={`min-w-11 rounded-full border px-3 py-2 text-xs transition ${
+                            ringSize === r.size
+                              ? "border-gold bg-gold text-ink"
+                              : "border-gold/25 text-gold-soft hover:border-gold/60"
+                          }`}
+                          title={`${r.mmDiameter} mm inner diameter`}
+                        >
+                          {r.size}
+                        </button>
+                      ))}
+                    </div>
+                    <p className="mt-2 text-[10px] text-muted-foreground">
+                      Custom size? Mention it on WhatsApp — no extra cost.
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
               <div className="mt-8 space-y-4">
                 <div className="flex items-center gap-3">
@@ -308,6 +430,77 @@ function ProductPage() {
           </div>
         </section>
       )}
+
+      {/* Ring size guide modal */}
+      <AnimatePresence>
+        {sizeGuideOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              onClick={() => setSizeGuideOpen(false)}
+              className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm"
+            />
+            <motion.div
+              initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }}
+              className="fixed inset-x-4 top-16 z-50 mx-auto max-h-[85svh] max-w-lg overflow-y-auto rounded-3xl border border-gold/30 bg-ink p-6 shadow-2xl md:inset-x-auto md:left-1/2 md:-translate-x-1/2"
+            >
+              <div className="flex items-center justify-between">
+                <h3 className="font-display text-xl text-gold-gradient">Ring size guide</h3>
+                <button onClick={() => setSizeGuideOpen(false)} className="grid h-9 w-9 place-items-center rounded-full border border-gold/30 text-gold-soft hover:bg-gold/10" aria-label="Close">✕</button>
+              </div>
+
+              <div className="mt-5 space-y-4 text-sm text-muted-foreground">
+                <div className="rounded-2xl border border-gold/20 p-4">
+                  <p className="mb-2 text-[10px] uppercase tracking-[0.3em] text-gold/70">Method 1 — String</p>
+                  <ol className="space-y-1.5">
+                    <li>1. Wrap a thin string around the base of the finger.</li>
+                    <li>2. Mark where the string overlaps.</li>
+                    <li>3. Measure the length in mm — that's the inner circumference.</li>
+                    <li>4. Match it to the chart below.</li>
+                  </ol>
+                </div>
+                <div className="rounded-2xl border border-gold/20 p-4">
+                  <p className="mb-2 text-[10px] uppercase tracking-[0.3em] text-gold/70">Method 2 — Existing ring</p>
+                  <ol className="space-y-1.5">
+                    <li>1. Take a ring that already fits comfortably.</li>
+                    <li>2. Measure its inner diameter in mm.</li>
+                    <li>3. Match the mm value to the Indian size column.</li>
+                  </ol>
+                </div>
+                <p className="text-[11px] leading-relaxed">
+                  Tip: measure at the end of the day when fingers are slightly larger.
+                  For a knuckle-wide finger, pick one size larger.
+                </p>
+              </div>
+
+              <div className="mt-5 overflow-hidden rounded-2xl border border-gold/20">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-gold/10 text-[10px] uppercase tracking-widest text-gold-soft">
+                    <tr>
+                      <th className="p-2.5">India</th>
+                      <th className="p-2.5">Inner Ø (mm)</th>
+                      <th className="p-2.5">Circumference (mm)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {RING_SIZES.map((r) => (
+                      <tr key={r.size} className="border-t border-gold/10 text-muted-foreground">
+                        <td className="p-2.5 text-gold-soft">{r.size}</td>
+                        <td className="p-2.5">{r.mmDiameter}</td>
+                        <td className="p-2.5">{r.mmCircumference}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <p className="mt-5 rounded-xl border border-gold/25 bg-gold/5 p-3 text-[11px] leading-relaxed text-gold-soft">
+                Need a size not listed? Send us your circumference in mm on WhatsApp — we craft custom sizes at no extra charge.
+              </p>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
 
       <SiteFooter />
     </div>
