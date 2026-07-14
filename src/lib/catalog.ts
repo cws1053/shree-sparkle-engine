@@ -32,6 +32,20 @@ export function getCategory(slug: string): Category | undefined {
   return catalog[slug];
 }
 
+export function firstProductId(slug: string): string | undefined {
+  return catalog[slug]?.products?.[0]?.id;
+}
+
+export function findRudrakshaProductId(mukhi: number | string): string | undefined {
+  const list = catalog["rudraksha"]?.products ?? [];
+  const n = String(mukhi);
+  const hit =
+    list.find((p) => new RegExp(`^${n}[\\s-]*mukhi`, "i").test(p.title)) ||
+    list.find((p) => new RegExp(`(^|[^0-9])${n}[\\s-]*mukhi`, "i").test(p.title)) ||
+    list.find((p) => p.id.startsWith(`${n}-mukhi`));
+  return hit?.id ?? list[0]?.id;
+}
+
 export function getProduct(
   id: string,
 ): { product: Product; category: Category } | undefined {
