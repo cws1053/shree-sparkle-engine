@@ -249,7 +249,6 @@ function OrbitVisual({ large = false }: { large?: boolean }) {
         const angle = (i / GEMS.length) * 2 * Math.PI - Math.PI / 2;
         const x = Math.cos(angle) * (large ? 44 : 42);
         const y = Math.sin(angle) * (large ? 44 : 42);
-        const pid = firstProductId(g.slug);
         const inner = (
           <>
             <Gem3D color={g.color} glow={g.glow} size={large ? 80 : 58} image={g.image} />
@@ -273,15 +272,9 @@ function OrbitVisual({ large = false }: { large?: boolean }) {
               whileHover={{ scale: 1.2 }}
               className="group grid place-items-center"
             >
-              {pid ? (
-                <Link to="/product/$id" params={{ id: pid }} className="grid place-items-center">
-                  {inner}
-                </Link>
-              ) : (
-                <Link to="/category/$slug" params={{ slug: g.slug }} className="grid place-items-center">
-                  {inner}
-                </Link>
-              )}
+              <Link to="/category/$slug" params={{ slug: g.slug }} className="grid place-items-center">
+                {inner}
+              </Link>
             </motion.div>
           </div>
         );
@@ -436,15 +429,9 @@ function GemCard({ gem, index }: { gem: Gem; index: number }) {
               <span className="ml-1 text-[10px] text-muted-foreground">· {cat?.products.length ?? 0} pieces</span>
             </p>
           </div>
-          {pid ? (
-            <Link to="/product/$id" params={{ id: pid }} className="text-xs uppercase tracking-[0.3em] text-gold transition-all hover:tracking-[0.4em]">
-              Shop →
-            </Link>
-          ) : (
-            <Link to="/category/$slug" params={{ slug: gem.slug }} className="text-xs uppercase tracking-[0.3em] text-gold transition-all hover:tracking-[0.4em]">
-              Explore →
-            </Link>
-          )}
+          <Link to="/category/$slug" params={{ slug: gem.slug }} className="text-xs uppercase tracking-[0.3em] text-gold transition-all hover:tracking-[0.4em]">
+            Explore →
+          </Link>
         </div>
       </motion.div>
     </motion.div>
@@ -510,7 +497,6 @@ function PlanetCorrespondence() {
           <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-gold/10 blur-3xl" />
           <div className="relative grid gap-3 md:grid-cols-2">
             {GEMS.map((g, i) => {
-              const pid = firstProductId(g.slug);
               const body = (
                 <>
                   <div className="relative shrink-0">
@@ -537,15 +523,9 @@ function PlanetCorrespondence() {
                   whileHover={{ y: -2 }}
                   className="group flex items-center gap-4 rounded-2xl border border-transparent p-4 transition hover:border-gold/30 hover:bg-gold/5"
                 >
-                  {pid ? (
-                    <Link to="/product/$id" params={{ id: pid }} className="flex items-center gap-4 flex-1 min-w-0">
-                      {body}
-                    </Link>
-                  ) : (
-                    <Link to="/category/$slug" params={{ slug: g.slug }} className="flex items-center gap-4 flex-1 min-w-0">
-                      {body}
-                    </Link>
-                  )}
+                  <Link to="/category/$slug" params={{ slug: g.slug }} className="flex items-center gap-4 flex-1 min-w-0">
+                    {body}
+                  </Link>
                 </motion.div>
               );
             })}

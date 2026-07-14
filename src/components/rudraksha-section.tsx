@@ -35,7 +35,6 @@ export function RudrakshaSection() {
 
         <div className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
           {RUDRAKSHA.map((r, i) => {
-            const pid = findRudrakshaProductId(r.mukhi);
             const inner = (
               <>
                 <div className="relative h-28 w-28">
@@ -57,6 +56,7 @@ export function RudrakshaSection() {
                 </div>
                 <p className="mt-3 font-display text-sm text-foreground">{r.planet}</p>
                 <p className="text-xs text-muted-foreground">{r.benefit}</p>
+                <span className="mt-1 text-[10px] uppercase tracking-[0.25em] text-gold/80">Explore →</span>
               </>
             );
             const cardCls = "group relative flex flex-col items-center gap-3 rounded-2xl border border-gold/20 bg-card p-5 text-center backdrop-blur transition hover:border-gold/50 hover:shadow-[0_20px_50px_-20px_oklch(0.55_0.15_55/.6)]";
@@ -69,15 +69,9 @@ export function RudrakshaSection() {
                 transition={{ delay: (i % 5) * 0.06 }}
                 whileHover={{ y: -8, rotate: 4 }}
               >
-                {pid ? (
-                  <Link to="/product/$id" params={{ id: pid }} className={cardCls}>
-                    {inner}
-                  </Link>
-                ) : (
-                  <Link to="/category/$slug" params={{ slug: "rudraksha" }} className={cardCls}>
-                    {inner}
-                  </Link>
-                )}
+                <Link to="/category/$slug" params={{ slug: "rudraksha" }} className={cardCls}>
+                  {inner}
+                </Link>
               </motion.div>
             );
           })}
