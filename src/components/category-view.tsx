@@ -246,7 +246,7 @@ export function CategoryView({ category }: { category: Category }) {
               </button>
             </div>
           ) : (
-            <div className={view === "single" ? "grid gap-4 grid-cols-1" : "grid gap-4 grid-cols-2 xl:grid-cols-3"}>
+            <div className={view === "single" ? "grid gap-4 grid-cols-1 max-w-2xl mx-auto" : "grid gap-4 grid-cols-2"}>
               {filtered.map((p: Product, i: number) => (
                 <ProductCard key={p.id} product={p} category={category} index={i} />
               ))}
