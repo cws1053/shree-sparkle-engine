@@ -1,5 +1,6 @@
 // Golden vector glyphs — Vedic planetary deities & symbols.
 // Each glyph is a hand-drawn SVG rendered in a gold gradient.
+import { useId } from "react";
 
 type Props = { planet: string; size?: number; className?: string };
 
@@ -19,9 +20,11 @@ function key(p: string): string {
 }
 
 export function PlanetGlyph({ planet, size = 44, className = "" }: Props) {
-  const id = `pg-${key(planet)}-${Math.random().toString(36).slice(2, 6)}`;
+  const uid = useId().replace(/:/g, "");
+  const id = `pg-${key(planet)}-${uid}`;
   const gradId = `${id}-grad`;
   const k = key(planet);
+
 
   return (
     <svg
@@ -59,12 +62,15 @@ export function PlanetGlyph({ planet, size = 44, className = "" }: Props) {
             <circle cx="32" cy="32" r="2.2" fill="#0a0710" stroke="none" />
             {Array.from({ length: 12 }).map((_, i) => {
               const a = (i / 12) * Math.PI * 2;
-              const x1 = 32 + Math.cos(a) * 14;
-              const y1 = 32 + Math.sin(a) * 14;
-              const x2 = 32 + Math.cos(a) * (i % 2 ? 22 : 26);
-              const y2 = 32 + Math.sin(a) * (i % 2 ? 22 : 26);
+              const r1 = 14;
+              const r2 = i % 2 ? 22 : 26;
+              const x1 = Number((32 + Math.cos(a) * r1).toFixed(3));
+              const y1 = Number((32 + Math.sin(a) * r1).toFixed(3));
+              const x2 = Number((32 + Math.cos(a) * r2).toFixed(3));
+              const y2 = Number((32 + Math.sin(a) * r2).toFixed(3));
               return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} />;
             })}
+
           </>
         )}
 
