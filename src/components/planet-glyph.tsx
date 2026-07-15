@@ -20,9 +20,11 @@ function key(p: string): string {
 }
 
 export function PlanetGlyph({ planet, size = 44, className = "" }: Props) {
-  const id = `pg-${key(planet)}-${Math.random().toString(36).slice(2, 6)}`;
+  const uid = useId().replace(/:/g, "");
+  const id = `pg-${key(planet)}-${uid}`;
   const gradId = `${id}-grad`;
   const k = key(planet);
+
 
   return (
     <svg
