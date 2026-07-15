@@ -13,11 +13,14 @@ import { Route as YellowSapphirePukhrajStoneRouteImport } from './routes/yellow-
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as RudrakshaRouteImport } from './routes/rudraksha'
 import { Route as RubyManikStoneRouteImport } from './routes/ruby-manik-stone'
+import { Route as RefundReturnsRouteImport } from './routes/refund-returns'
 import { Route as RedCoralMoongaStoneRouteImport } from './routes/red-coral-moonga-stone'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as PearlMotiStoneRouteImport } from './routes/pearl-moti-stone'
 import { Route as HessoniteGomedStoneRouteImport } from './routes/hessonite-gomed-stone'
 import { Route as EmeraldPannaStoneRouteImport } from './routes/emerald-panna-stone'
 import { Route as DiamondHeeraStoneRouteImport } from './routes/diamond-heera-stone'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CatsEyeLahsuniyaStoneRouteImport } from './routes/cats-eye-lahsuniya-stone'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as BlueSapphireNeelamStoneRouteImport } from './routes/blue-sapphire-neelam-stone'
@@ -46,9 +49,19 @@ const RubyManikStoneRoute = RubyManikStoneRouteImport.update({
   path: '/ruby-manik-stone',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RefundReturnsRoute = RefundReturnsRouteImport.update({
+  id: '/refund-returns',
+  path: '/refund-returns',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RedCoralMoongaStoneRoute = RedCoralMoongaStoneRouteImport.update({
   id: '/red-coral-moonga-stone',
   path: '/red-coral-moonga-stone',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PearlMotiStoneRoute = PearlMotiStoneRouteImport.update({
@@ -69,6 +82,11 @@ const EmeraldPannaStoneRoute = EmeraldPannaStoneRouteImport.update({
 const DiamondHeeraStoneRoute = DiamondHeeraStoneRouteImport.update({
   id: '/diamond-heera-stone',
   path: '/diamond-heera-stone',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CatsEyeLahsuniyaStoneRoute = CatsEyeLahsuniyaStoneRouteImport.update({
@@ -107,11 +125,14 @@ export interface FileRoutesByFullPath {
   '/blue-sapphire-neelam-stone': typeof BlueSapphireNeelamStoneRoute
   '/cart': typeof CartRoute
   '/cats-eye-lahsuniya-stone': typeof CatsEyeLahsuniyaStoneRoute
+  '/contact': typeof ContactRoute
   '/diamond-heera-stone': typeof DiamondHeeraStoneRoute
   '/emerald-panna-stone': typeof EmeraldPannaStoneRoute
   '/hessonite-gomed-stone': typeof HessoniteGomedStoneRoute
   '/pearl-moti-stone': typeof PearlMotiStoneRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/red-coral-moonga-stone': typeof RedCoralMoongaStoneRoute
+  '/refund-returns': typeof RefundReturnsRoute
   '/ruby-manik-stone': typeof RubyManikStoneRoute
   '/rudraksha': typeof RudrakshaRoute
   '/shop': typeof ShopRoute
@@ -124,11 +145,14 @@ export interface FileRoutesByTo {
   '/blue-sapphire-neelam-stone': typeof BlueSapphireNeelamStoneRoute
   '/cart': typeof CartRoute
   '/cats-eye-lahsuniya-stone': typeof CatsEyeLahsuniyaStoneRoute
+  '/contact': typeof ContactRoute
   '/diamond-heera-stone': typeof DiamondHeeraStoneRoute
   '/emerald-panna-stone': typeof EmeraldPannaStoneRoute
   '/hessonite-gomed-stone': typeof HessoniteGomedStoneRoute
   '/pearl-moti-stone': typeof PearlMotiStoneRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/red-coral-moonga-stone': typeof RedCoralMoongaStoneRoute
+  '/refund-returns': typeof RefundReturnsRoute
   '/ruby-manik-stone': typeof RubyManikStoneRoute
   '/rudraksha': typeof RudrakshaRoute
   '/shop': typeof ShopRoute
@@ -142,11 +166,14 @@ export interface FileRoutesById {
   '/blue-sapphire-neelam-stone': typeof BlueSapphireNeelamStoneRoute
   '/cart': typeof CartRoute
   '/cats-eye-lahsuniya-stone': typeof CatsEyeLahsuniyaStoneRoute
+  '/contact': typeof ContactRoute
   '/diamond-heera-stone': typeof DiamondHeeraStoneRoute
   '/emerald-panna-stone': typeof EmeraldPannaStoneRoute
   '/hessonite-gomed-stone': typeof HessoniteGomedStoneRoute
   '/pearl-moti-stone': typeof PearlMotiStoneRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/red-coral-moonga-stone': typeof RedCoralMoongaStoneRoute
+  '/refund-returns': typeof RefundReturnsRoute
   '/ruby-manik-stone': typeof RubyManikStoneRoute
   '/rudraksha': typeof RudrakshaRoute
   '/shop': typeof ShopRoute
@@ -161,11 +188,14 @@ export interface FileRouteTypes {
     | '/blue-sapphire-neelam-stone'
     | '/cart'
     | '/cats-eye-lahsuniya-stone'
+    | '/contact'
     | '/diamond-heera-stone'
     | '/emerald-panna-stone'
     | '/hessonite-gomed-stone'
     | '/pearl-moti-stone'
+    | '/privacy-policy'
     | '/red-coral-moonga-stone'
+    | '/refund-returns'
     | '/ruby-manik-stone'
     | '/rudraksha'
     | '/shop'
@@ -178,11 +208,14 @@ export interface FileRouteTypes {
     | '/blue-sapphire-neelam-stone'
     | '/cart'
     | '/cats-eye-lahsuniya-stone'
+    | '/contact'
     | '/diamond-heera-stone'
     | '/emerald-panna-stone'
     | '/hessonite-gomed-stone'
     | '/pearl-moti-stone'
+    | '/privacy-policy'
     | '/red-coral-moonga-stone'
+    | '/refund-returns'
     | '/ruby-manik-stone'
     | '/rudraksha'
     | '/shop'
@@ -195,11 +228,14 @@ export interface FileRouteTypes {
     | '/blue-sapphire-neelam-stone'
     | '/cart'
     | '/cats-eye-lahsuniya-stone'
+    | '/contact'
     | '/diamond-heera-stone'
     | '/emerald-panna-stone'
     | '/hessonite-gomed-stone'
     | '/pearl-moti-stone'
+    | '/privacy-policy'
     | '/red-coral-moonga-stone'
+    | '/refund-returns'
     | '/ruby-manik-stone'
     | '/rudraksha'
     | '/shop'
@@ -213,11 +249,14 @@ export interface RootRouteChildren {
   BlueSapphireNeelamStoneRoute: typeof BlueSapphireNeelamStoneRoute
   CartRoute: typeof CartRoute
   CatsEyeLahsuniyaStoneRoute: typeof CatsEyeLahsuniyaStoneRoute
+  ContactRoute: typeof ContactRoute
   DiamondHeeraStoneRoute: typeof DiamondHeeraStoneRoute
   EmeraldPannaStoneRoute: typeof EmeraldPannaStoneRoute
   HessoniteGomedStoneRoute: typeof HessoniteGomedStoneRoute
   PearlMotiStoneRoute: typeof PearlMotiStoneRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   RedCoralMoongaStoneRoute: typeof RedCoralMoongaStoneRoute
+  RefundReturnsRoute: typeof RefundReturnsRoute
   RubyManikStoneRoute: typeof RubyManikStoneRoute
   RudrakshaRoute: typeof RudrakshaRoute
   ShopRoute: typeof ShopRoute
@@ -256,11 +295,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RubyManikStoneRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/refund-returns': {
+      id: '/refund-returns'
+      path: '/refund-returns'
+      fullPath: '/refund-returns'
+      preLoaderRoute: typeof RefundReturnsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/red-coral-moonga-stone': {
       id: '/red-coral-moonga-stone'
       path: '/red-coral-moonga-stone'
       fullPath: '/red-coral-moonga-stone'
       preLoaderRoute: typeof RedCoralMoongaStoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pearl-moti-stone': {
@@ -289,6 +342,13 @@ declare module '@tanstack/react-router' {
       path: '/diamond-heera-stone'
       fullPath: '/diamond-heera-stone'
       preLoaderRoute: typeof DiamondHeeraStoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cats-eye-lahsuniya-stone': {
@@ -341,11 +401,14 @@ const rootRouteChildren: RootRouteChildren = {
   BlueSapphireNeelamStoneRoute: BlueSapphireNeelamStoneRoute,
   CartRoute: CartRoute,
   CatsEyeLahsuniyaStoneRoute: CatsEyeLahsuniyaStoneRoute,
+  ContactRoute: ContactRoute,
   DiamondHeeraStoneRoute: DiamondHeeraStoneRoute,
   EmeraldPannaStoneRoute: EmeraldPannaStoneRoute,
   HessoniteGomedStoneRoute: HessoniteGomedStoneRoute,
   PearlMotiStoneRoute: PearlMotiStoneRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
   RedCoralMoongaStoneRoute: RedCoralMoongaStoneRoute,
+  RefundReturnsRoute: RefundReturnsRoute,
   RubyManikStoneRoute: RubyManikStoneRoute,
   RudrakshaRoute: RudrakshaRoute,
   ShopRoute: ShopRoute,

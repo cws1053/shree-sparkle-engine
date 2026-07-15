@@ -160,21 +160,54 @@ export function SiteNav() {
 }
 
 export function SiteFooter() {
+  const a = {
+    line1: "Shop-9, 3rd Floor, Yogi Arced",
+    line2: "Opp. Gruham Empayar, Kosad",
+    city: "Amroli, Surat 394107",
+  };
   return (
-    <footer className="relative mt-24 border-t border-gold/15 py-10">
-      <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 px-5 text-center md:flex-row md:justify-between md:text-left md:px-8">
-        <div className="flex items-center gap-2">
-          <span className="grid h-8 w-8 place-items-center rounded-full border border-gold/40 text-gold">॥</span>
-          <span className="font-display tracking-widest text-gold-soft">SHREE DEV RATNA</span>
+    <footer className="relative mt-24 border-t border-gold/15 py-12">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 md:grid-cols-4 md:px-8">
+        <div>
+          <div className="flex items-center gap-2">
+            <span className="grid h-8 w-8 place-items-center rounded-full border border-gold/40 text-gold">॥</span>
+            <span className="font-display tracking-widest text-gold-soft">SHREE DEV RATNA</span>
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+            Certified navratna & rudraksha from Surat — matched to your horoscope, energised, dispatched worldwide.
+          </p>
         </div>
-        <p className="text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Shree Dev Ratna · Sacred gems, honestly certified.
-        </p>
-        <div className="flex gap-4 text-xs uppercase tracking-widest text-muted-foreground">
-          <Link to="/shop" className="hover:text-gold">Shop</Link>
-          <Link to="/cart" className="hover:text-gold">Cart</Link>
-          <a href="https://wa.me/919664593780" className="hover:text-gold">WhatsApp</a>
+
+        <div>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Visit</p>
+          <address className="mt-3 not-italic text-xs leading-relaxed text-muted-foreground">
+            {a.line1}<br />{a.line2}<br />{a.city}<br />Gujarat, India
+          </address>
         </div>
+
+        <div>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Reach us</p>
+          <ul className="mt-3 space-y-1.5 text-xs text-muted-foreground">
+            <li><a href="tel:919664593780" className="hover:text-gold">☎ +91 96645 93780</a></li>
+            <li><a href="https://wa.me/919664593780" target="_blank" rel="noopener noreferrer" className="hover:text-gold">✆ WhatsApp</a></li>
+            <li><a href="mailto:support@shreedevratna.com" className="hover:text-gold">✉ support@shreedevratna.com</a></li>
+            <li><a href="https://instagram.com/shreedevratna" target="_blank" rel="noopener noreferrer" className="hover:text-gold">Instagram</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Company</p>
+          <ul className="mt-3 space-y-1.5 text-xs text-muted-foreground">
+            <li><Link to="/shop" className="hover:text-gold">Shop</Link></li>
+            <li><Link to="/cart" className="hover:text-gold">Cart</Link></li>
+            <li><Link to="/contact" className="hover:text-gold">Contact Us</Link></li>
+            <li><Link to="/refund-returns" className="hover:text-gold">Refund & Returns</Link></li>
+            <li><Link to="/privacy-policy" className="hover:text-gold">Privacy Policy</Link></li>
+          </ul>
+        </div>
+      </div>
+      <div className="mx-auto mt-10 max-w-7xl border-t border-gold/10 px-5 pt-5 text-center text-[11px] text-muted-foreground md:px-8">
+        © {new Date().getFullYear()} Shree Dev Ratna · Sacred gems, honestly certified · GIA · IGI · GRS · Gübelin
       </div>
     </footer>
   );
