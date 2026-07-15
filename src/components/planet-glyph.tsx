@@ -1,5 +1,6 @@
 // Golden vector glyphs — Vedic planetary deities & symbols.
 // Each glyph is a hand-drawn SVG rendered in a gold gradient.
+import { useId } from "react";
 
 type Props = { planet: string; size?: number; className?: string };
 
