@@ -9,11 +9,11 @@ const ThemeCtx = createContext<{ theme: Theme; toggle: () => void; set: (t: Them
 });
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    let initial: Theme = "light";
+    let initial: Theme = "dark";
     try {
       const saved = localStorage.getItem(KEY) as Theme | null;
       if (saved === "light" || saved === "dark") initial = saved;
@@ -23,8 +23,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (!ready) return;
     document.documentElement.classList.toggle("dark", theme === "dark");
+    if (!ready) return;
     try { localStorage.setItem(KEY, theme); } catch {}
   }, [theme, ready]);
 
