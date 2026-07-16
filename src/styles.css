@@ -101,16 +101,31 @@
 
 @layer base {
   * { border-color: var(--color-border); }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; background-color: var(--color-background); }
+  /* Solid background-color fallback FIRST so mobile browsers that drop
+     background-attachment: fixed on a tall page never expose white. */
   body {
-    background: var(--gradient-page);
+    background-color: var(--color-background);
+    background-image: var(--gradient-page);
     background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     transition: background-color .4s ease, color .4s ease;
   }
+  /* Mobile Safari / Chromium mobile often ignore fixed backgrounds and
+     the gradient stops at the first viewport → rest of the page paints
+     the body background-color, which is now the correct theme color. */
+  @media (max-width: 767px) {
+    body { background-attachment: scroll; background-size: 100% 100vh; }
+  }
   h1, h2, h3 { font-family: var(--font-display); letter-spacing: 0.02em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow, .animate-float, .animate-pulse-glow { animation: none !important; }
 }
 
 @utility text-gold-gradient {
