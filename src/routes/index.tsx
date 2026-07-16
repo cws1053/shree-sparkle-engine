@@ -125,10 +125,12 @@ function Nav() {
 
 function Hero() {
   const ref = useRef<HTMLDivElement>(null);
+  const isMobile = useIsMobile();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [0, 200]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
-  const rotate = useTransform(scrollYProgress, [0, 1], [0, 45]);
+  // Lighter parallax on mobile — big transforms on huge images make phones stutter.
+  const y = useTransform(scrollYProgress, [0, 1], [0, isMobile ? 60 : 200]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, isMobile ? 1.04 : 1.15]);
+  const rotate = useTransform(scrollYProgress, [0, 1], [0, isMobile ? 0 : 45]);
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   return (
@@ -139,10 +141,10 @@ function Hero() {
           src={mandalaImg}
           alt=""
           style={{ rotate }}
-          className="absolute left-1/2 top-1/2 h-[140vmin] w-[140vmin] -translate-x-1/2 -translate-y-1/2 opacity-[0.08] animate-spin-slow"
+          className="absolute left-1/2 top-1/2 h-[110vmin] w-[110vmin] -translate-x-1/2 -translate-y-1/2 opacity-[0.08] md:h-[140vmin] md:w-[140vmin] md:animate-spin-slow"
         />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,oklch(0.4_0.15_320/.35),transparent_60%)]" />
-        <Sparkles />
+        {!isMobile && <Sparkles />}
       </div>
 
       <motion.div style={{ opacity }} className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-5 md:grid-cols-2 md:gap-12 md:px-8">
@@ -176,13 +178,13 @@ function Hero() {
               alt="Shree Dev Ratna Navratna gemstones"
               width={1600}
               height={1600}
-              animate={{ y: [0, -18, 0] }}
+              animate={isMobile ? undefined : { y: [0, -18, 0] }}
               transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
               className="relative z-10 h-full w-full rounded-full object-cover shadow-[var(--shadow-deep)] ring-1 ring-gold/20"
             />
-            {/* Orbit rings */}
-            <div className="absolute inset-[-8%] rounded-full border border-gold/20 animate-spin-slow" />
-            <div className="absolute inset-[-16%] rounded-full border border-dashed border-gold/10" style={{ animation: "spin-slow 60s linear infinite reverse" }} />
+            {/* Orbit rings — spin desktop only */}
+            <div className="absolute inset-[-8%] rounded-full border border-gold/20 md:animate-spin-slow" />
+            <div className="absolute inset-[-16%] hidden rounded-full border border-dashed border-gold/10 md:block" style={{ animation: "spin-slow 60s linear infinite reverse" }} />
           </div>
         </motion.div>
       </motion.div>
