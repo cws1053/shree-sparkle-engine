@@ -10,6 +10,7 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { RudrakshaSection } from "@/components/rudraksha-section";
 import { YouTubeSection } from "@/components/youtube-section";
 import { getCategory } from "@/lib/catalog";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 import { PlanetGlyph } from "@/components/planet-glyph";
 
