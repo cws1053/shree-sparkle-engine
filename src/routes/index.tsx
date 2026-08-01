@@ -141,11 +141,11 @@ function Hero() {
         <motion.img
           src={mandalaImg}
           alt=""
-          style={{ rotate }}
-          className="absolute left-1/2 top-1/2 h-[110vmin] w-[110vmin] -translate-x-1/2 -translate-y-1/2 opacity-[0.08] md:h-[140vmin] md:w-[140vmin] md:animate-spin-slow"
+          style={{ rotate, willChange: "transform" }}
+          className="absolute left-1/2 top-1/2 h-[110vmin] w-[110vmin] -translate-x-1/2 -translate-y-1/2 animate-spin-slow opacity-[0.08] md:h-[140vmin] md:w-[140vmin]"
         />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,oklch(0.4_0.15_320/.35),transparent_60%)]" />
-        {!isMobile && <Sparkles />}
+        <Sparkles count={isMobile ? 16 : 40} />
       </div>
 
       <motion.div style={{ opacity }} className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-5 md:grid-cols-2 md:gap-12 md:px-8">
