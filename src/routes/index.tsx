@@ -163,7 +163,7 @@ function Hero() {
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75 }} className="mt-8 flex flex-wrap items-center justify-center gap-4 md:justify-start">
             <a href="#collection" className="group relative overflow-hidden rounded-full bg-[image:var(--gradient-gold)] px-8 py-4 text-sm font-medium uppercase tracking-widest text-ink shadow-[var(--shadow-gold)] transition hover:scale-[1.03]">
               <span className="relative z-10">Explore Navratna</span>
-              <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
+              <span className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 animate-sweep bg-gradient-to-r from-transparent via-white/45 to-transparent" />
             </a>
             <a href="https://wa.me/919664593780" className="rounded-full border border-gold/40 px-8 py-4 text-sm uppercase tracking-widest text-gold-soft transition hover:border-gold hover:bg-gold/10">
               Consult Now
