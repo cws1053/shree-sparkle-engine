@@ -384,7 +384,7 @@ function GemCard({ gem, index }: { gem: Gem; index: number }) {
           style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}
           className="glass relative flex h-full flex-col overflow-hidden rounded-3xl p-7"
         >
-          <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-40 blur-3xl transition group-hover:opacity-70"
+          <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 animate-drift rounded-full opacity-40 blur-3xl transition group-hover:opacity-70"
             style={{ background: `radial-gradient(circle, ${gem.glow}, transparent 70%)` }} />
           <div className="relative flex items-start justify-between" style={{ transform: "translateZ(40px)" }}>
             <div className="min-w-0">
