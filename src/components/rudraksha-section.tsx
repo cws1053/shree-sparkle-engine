@@ -37,8 +37,8 @@ export function RudrakshaSection() {
           {RUDRAKSHA.map((r, i) => {
             const inner = (
               <>
-                <div className="relative h-28 w-28">
-                  <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,oklch(0.75_0.15_60/.35),transparent_65%)] blur-xl" />
+                <div className="relative h-28 w-28 animate-float" style={{ animationDelay: `${(i % 5) * 0.4}s` }}>
+                  <div className="absolute inset-0 animate-breathe rounded-full bg-[radial-gradient(circle,oklch(0.75_0.15_60/.35),transparent_65%)] blur-xl" />
                   <div className="absolute inset-0 rounded-full ring-1 ring-gold/25 animate-spin-slow" />
                   <img
                     src={r.image}
