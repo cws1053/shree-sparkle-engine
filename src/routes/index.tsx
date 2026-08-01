@@ -179,13 +179,14 @@ function Hero() {
               alt="Shree Dev Ratna Navratna gemstones"
               width={1600}
               height={1600}
-              animate={isMobile ? undefined : { y: [0, -18, 0] }}
+              animate={{ y: [0, isMobile ? -10 : -18, 0] }}
               transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+              style={{ willChange: "transform" }}
               className="relative z-10 h-full w-full rounded-full object-cover shadow-[var(--shadow-deep)] ring-1 ring-gold/20"
             />
-            {/* Orbit rings — spin desktop only */}
-            <div className="absolute inset-[-8%] rounded-full border border-gold/20 md:animate-spin-slow" />
-            <div className="absolute inset-[-16%] hidden rounded-full border border-dashed border-gold/10 md:block" style={{ animation: "spin-slow 60s linear infinite reverse" }} />
+            {/* Orbit rings — continuous spin on all sizes (transform-only, GPU cheap) */}
+            <div className="absolute inset-[-8%] animate-spin-slow rounded-full border border-gold/20" />
+            <div className="absolute inset-[-16%] rounded-full border border-dashed border-gold/10" style={{ animation: "spin-slow 60s linear infinite reverse" }} />
           </div>
         </motion.div>
       </motion.div>
@@ -197,8 +198,8 @@ function Hero() {
   );
 }
 
-function Sparkles() {
-  const dots = Array.from({ length: 40 });
+function Sparkles({ count = 40 }: { count?: number }) {
+  const dots = Array.from({ length: count });
   return (
     <div className="absolute inset-0">
       {dots.map((_, i) => {
