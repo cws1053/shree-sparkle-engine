@@ -129,9 +129,9 @@ function Hero() {
   const isMobile = useIsMobile();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   // Lighter parallax on mobile — big transforms on huge images make phones stutter.
-  const y = useTransform(scrollYProgress, [0, 1], [0, isMobile ? 60 : 200]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, isMobile ? 1.04 : 1.15]);
-  const rotate = useTransform(scrollYProgress, [0, 1], [0, isMobile ? 0 : 45]);
+  const y = useTransform(scrollYProgress, [0, 1], [0, isMobile ? 110 : 200]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, isMobile ? 1.08 : 1.15]);
+  const rotate = useTransform(scrollYProgress, [0, 1], [0, isMobile ? 25 : 45]);
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   return (
