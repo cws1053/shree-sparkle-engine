@@ -129,9 +129,9 @@ function Hero() {
   const isMobile = useIsMobile();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   // Lighter parallax on mobile — big transforms on huge images make phones stutter.
-  const y = useTransform(scrollYProgress, [0, 1], [0, isMobile ? 60 : 200]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, isMobile ? 1.04 : 1.15]);
-  const rotate = useTransform(scrollYProgress, [0, 1], [0, isMobile ? 0 : 45]);
+  const y = useTransform(scrollYProgress, [0, 1], [0, isMobile ? 110 : 200]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, isMobile ? 1.08 : 1.15]);
+  const rotate = useTransform(scrollYProgress, [0, 1], [0, isMobile ? 25 : 45]);
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   return (
@@ -141,11 +141,11 @@ function Hero() {
         <motion.img
           src={mandalaImg}
           alt=""
-          style={{ rotate }}
-          className="absolute left-1/2 top-1/2 h-[110vmin] w-[110vmin] -translate-x-1/2 -translate-y-1/2 opacity-[0.08] md:h-[140vmin] md:w-[140vmin] md:animate-spin-slow"
+          style={{ rotate, willChange: "transform" }}
+          className="absolute left-1/2 top-1/2 h-[110vmin] w-[110vmin] -translate-x-1/2 -translate-y-1/2 animate-spin-slow opacity-[0.08] md:h-[140vmin] md:w-[140vmin]"
         />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,oklch(0.4_0.15_320/.35),transparent_60%)]" />
-        {!isMobile && <Sparkles />}
+        <Sparkles count={isMobile ? 16 : 40} />
       </div>
 
       <motion.div style={{ opacity }} className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-5 md:grid-cols-2 md:gap-12 md:px-8">
@@ -163,7 +163,7 @@ function Hero() {
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75 }} className="mt-8 flex flex-wrap items-center justify-center gap-4 md:justify-start">
             <a href="#collection" className="group relative overflow-hidden rounded-full bg-[image:var(--gradient-gold)] px-8 py-4 text-sm font-medium uppercase tracking-widest text-ink shadow-[var(--shadow-gold)] transition hover:scale-[1.03]">
               <span className="relative z-10">Explore Navratna</span>
-              <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
+              <span className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 animate-sweep bg-gradient-to-r from-transparent via-white/45 to-transparent" />
             </a>
             <a href="https://wa.me/919664593780" className="rounded-full border border-gold/40 px-8 py-4 text-sm uppercase tracking-widest text-gold-soft transition hover:border-gold hover:bg-gold/10">
               Consult Now
@@ -179,13 +179,14 @@ function Hero() {
               alt="Shree Dev Ratna Navratna gemstones"
               width={1600}
               height={1600}
-              animate={isMobile ? undefined : { y: [0, -18, 0] }}
+              animate={{ y: [0, isMobile ? -10 : -18, 0] }}
               transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+              style={{ willChange: "transform" }}
               className="relative z-10 h-full w-full rounded-full object-cover shadow-[var(--shadow-deep)] ring-1 ring-gold/20"
             />
-            {/* Orbit rings — spin desktop only */}
-            <div className="absolute inset-[-8%] rounded-full border border-gold/20 md:animate-spin-slow" />
-            <div className="absolute inset-[-16%] hidden rounded-full border border-dashed border-gold/10 md:block" style={{ animation: "spin-slow 60s linear infinite reverse" }} />
+            {/* Orbit rings — continuous spin on all sizes (transform-only, GPU cheap) */}
+            <div className="absolute inset-[-8%] animate-spin-slow rounded-full border border-gold/20" />
+            <div className="absolute inset-[-16%] rounded-full border border-dashed border-gold/10" style={{ animation: "spin-slow 60s linear infinite reverse" }} />
           </div>
         </motion.div>
       </motion.div>
@@ -197,8 +198,8 @@ function Hero() {
   );
 }
 
-function Sparkles() {
-  const dots = Array.from({ length: 40 });
+function Sparkles({ count = 40 }: { count?: number }) {
+  const dots = Array.from({ length: count });
   return (
     <div className="absolute inset-0">
       {dots.map((_, i) => {
@@ -383,7 +384,7 @@ function GemCard({ gem, index }: { gem: Gem; index: number }) {
           style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}
           className="glass relative flex h-full flex-col overflow-hidden rounded-3xl p-7"
         >
-          <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-40 blur-3xl transition group-hover:opacity-70"
+          <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 animate-drift rounded-full opacity-40 blur-3xl transition group-hover:opacity-70"
             style={{ background: `radial-gradient(circle, ${gem.glow}, transparent 70%)` }} />
           <div className="relative flex items-start justify-between" style={{ transform: "translateZ(40px)" }}>
             <div className="min-w-0">
