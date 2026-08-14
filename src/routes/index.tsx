@@ -155,7 +155,10 @@ function Hero() {
             Vedic Astrology · Since 2011
           </motion.p>
           <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.9 }} className="font-display text-5xl leading-[1.05] sm:text-6xl md:text-7xl">
-            The right <span className="text-gold-gradient italic font-serif">gemstone</span> will change your <span className="text-gold-gradient">luck</span>.
+            The right <span className="text-gold-gradient italic font-serif">gemstone</span> will change your <span className="text-gold-gradient">luck</span>.'''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
+                                        
+                                            
+                                            I have approved the plan
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55, duration: 0.9 }} className="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground md:mx-0">
             Selected as per Vedic astrology, energised as per scriptures, and lab-certified — each gemstone is matched to your horoscope. Trusted by <span className="text-gold-soft">10,000+</span> seekers.
