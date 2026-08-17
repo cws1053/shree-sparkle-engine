@@ -15,8 +15,26 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { PlanetGlyph } from "@/components/planet-glyph";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Shree Dev Ratna — Certified Navratna Gemstones & Rudraksha" },
+      {
+        name: "description",
+        content:
+          "Lab-certified, energised Navratna gemstones and Rudraksha matched to your Vedic horoscope. Free astrological guidance from Surat, India.",
+      },
+      { property: "og:title", content: "Shree Dev Ratna — Certified Navratna Gemstones & Rudraksha" },
+      {
+        property: "og:description",
+        content: "Nine celestial gems and authentic Rudraksha, chosen for your birth chart.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Home,
 });
+
 
 type Gem = {
   name: string;
