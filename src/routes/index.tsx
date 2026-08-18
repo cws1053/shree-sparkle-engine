@@ -26,7 +26,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Shree Dev Ratna — Certified Navratna Gemstones & Rudraksha" },
       {
         property: "og:description",
-        content: "Nine celestial gems and authentic Rudraksha, chosen for your birth chart.",
+        content: "Lab-certified, energised Navratna gemstones and Rudraksha matched to your Vedic horoscope. Free astrological guidance from Surat, India.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
