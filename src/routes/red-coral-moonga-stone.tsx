@@ -14,8 +14,10 @@ export const Route = createFileRoute("/red-coral-moonga-stone")({
     loaderData
       ? buildCategoryHead(loaderData.category)
       : { meta: [{ title: "Red Coral (Moonga)" }, { name: "robots", content: "noindex" }] },
-  component: () => {
-    const { category } = Route.useLoaderData() as { category: Category };
-    return <CategoryView category={category} />;
-  },
+  component: CategoryRoute,
 });
+
+function CategoryRoute() {
+  const { category } = Route.useLoaderData() as { category: Category };
+  return <CategoryView category={category} />;
+}
