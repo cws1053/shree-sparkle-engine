@@ -3,13 +3,13 @@ import type { Product } from "./catalog";
 
 export type CartVariant = {
   setting?: string; // "Loose Gemstone" | "Ring" | "Pendant"
-  metal?: string;   // "22K Gold" | "Silver 92.5" | "Panchdhatu"
+  metal?: string; // "22K Gold" | "Silver 92.5" | "Panchdhatu"
   ringSize?: string;
   metalCost?: number;
 };
 
 export type CartItem = {
-  id: string;      // unique per product + variant
+  id: string; // unique per product + variant
   productId: string;
   title: string;
   image: string;
@@ -23,7 +23,13 @@ type CartContextValue = {
   items: CartItem[];
   count: number;
   subtotal: number;
-  add: (p: Product, categorySlug: string, qty?: number, variant?: CartVariant, unitPrice?: number) => void;
+  add: (
+    p: Product,
+    categorySlug: string,
+    qty?: number,
+    variant?: CartVariant,
+    unitPrice?: number,
+  ) => void;
   remove: (id: string) => void;
   setQty: (id: string, qty: number) => void;
   clear: () => void;
@@ -45,13 +51,19 @@ export function CartProvider({ children }: { children: ReactNode }) {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) setItems(JSON.parse(raw));
-    } catch { /* ignore */ }
+    } catch {
+      /* ignore */
+    }
     setHydrated(true);
   }, []);
 
   useEffect(() => {
     if (!hydrated) return;
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch { /* ignore */ }
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch {
+      /* ignore */
+    }
   }, [items, hydrated]);
 
   const value = useMemo<CartContextValue>(() => {
@@ -87,7 +99,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       remove: (id) => setItems((prev) => prev.filter((i) => i.id !== id)),
       setQty: (id, qty) =>
         setItems((prev) =>
-          qty <= 0 ? prev.filter((i) => i.id !== id) : prev.map((i) => (i.id === id ? { ...i, qty } : i)),
+          qty <= 0
+            ? prev.filter((i) => i.id !== id)
+            : prev.map((i) => (i.id === id ? { ...i, qty } : i)),
         ),
       clear: () => setItems([]),
     };

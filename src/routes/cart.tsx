@@ -61,9 +61,7 @@ function CartPage() {
               <div className="mx-auto grid h-24 w-24 place-items-center rounded-full border border-gold/30 text-4xl text-gold">
                 ◈
               </div>
-              <p className="mt-6 font-display text-2xl text-gold-soft">
-                Nothing here yet
-              </p>
+              <p className="mt-6 font-display text-2xl text-gold-soft">Nothing here yet</p>
               <p className="mt-2 text-sm text-muted-foreground">
                 Browse the nine sacred navratna and find your ratna.
               </p>
@@ -111,7 +109,11 @@ function CartPage() {
                         </p>
                         {item.variant && (
                           <p className="mt-1 text-[11px] text-gold/70">
-                            {[item.variant.setting, item.variant.metal, item.variant.ringSize && `Size ${item.variant.ringSize}`]
+                            {[
+                              item.variant.setting,
+                              item.variant.metal,
+                              item.variant.ringSize && `Size ${item.variant.ringSize}`,
+                            ]
                               .filter(Boolean)
                               .join(" · ")}
                           </p>
@@ -122,13 +124,19 @@ function CartPage() {
                               onClick={() => setQty(item.id, item.qty - 1)}
                               className="grid h-9 w-9 place-items-center text-gold-soft hover:bg-gold/10"
                               aria-label="Decrease"
-                            >−</button>
-                            <span className="min-w-6 text-center text-xs text-gold-soft">{item.qty}</span>
+                            >
+                              −
+                            </button>
+                            <span className="min-w-6 text-center text-xs text-gold-soft">
+                              {item.qty}
+                            </span>
                             <button
                               onClick={() => setQty(item.id, item.qty + 1)}
                               className="grid h-9 w-9 place-items-center text-gold-soft hover:bg-gold/10"
                               aria-label="Increase"
-                            >+</button>
+                            >
+                              +
+                            </button>
                           </div>
                           <button
                             onClick={() => remove(item.id)}
@@ -197,8 +205,7 @@ function CartPage() {
                   ☎ Call to order
                 </a>
                 <p className="mt-4 text-center text-[11px] leading-relaxed text-muted-foreground">
-                  A Jyotish consultant will confirm horoscope match & finalise
-                  your order.
+                  A Jyotish consultant will confirm horoscope match & finalise your order.
                 </p>
               </aside>
             </div>

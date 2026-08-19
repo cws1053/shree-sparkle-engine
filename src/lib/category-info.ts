@@ -20,20 +20,25 @@ const INFO: Record<string, CategoryInfo> = {
     wearFinger: "Little finger (Kanishtika)",
     wearDay: "Wednesday morning, Shukla Paksha",
     mantra: "ॐ बुं बुधाय नमः (108 times)",
-    intro: "Panna strengthens Budh (Mercury) — governs intellect, speech, business, communication and nervous system.",
+    intro:
+      "Panna strengthens Budh (Mercury) — governs intellect, speech, business, communication and nervous system.",
   },
   "ruby-manik-stone": {
     origins: ["Burma (Mogok)", "Mozambique", "Thailand", "Madagascar"],
     caratGuide: "1/10th of body weight in ratti (e.g. 60 kg → ~6 ratti / 5.4 ct).",
     qualities: [
-      { tier: "AAA — Burmese Pigeon Blood", note: "Vivid red with slight blue, unheated, most powerful." },
+      {
+        tier: "AAA — Burmese Pigeon Blood",
+        note: "Vivid red with slight blue, unheated, most powerful.",
+      },
       { tier: "AA — Mozambique", note: "Rich red, excellent fire, most-worn today." },
       { tier: "A — African/Thai", note: "Darker tone, treated, affordable entry." },
     ],
     wearFinger: "Ring finger (Anamika)",
     wearDay: "Sunday sunrise, Shukla Paksha",
     mantra: "ॐ सूर्याय नमः (108 times)",
-    intro: "Manik strengthens Surya (Sun) — governs authority, confidence, vitality, father and government favour.",
+    intro:
+      "Manik strengthens Surya (Sun) — governs authority, confidence, vitality, father and government favour.",
   },
   "blue-sapphire-neelam-stone": {
     origins: ["Kashmir", "Ceylon (Sri Lanka)", "Burma", "Madagascar"],
@@ -46,7 +51,8 @@ const INFO: Record<string, CategoryInfo> = {
     wearFinger: "Middle finger (Madhyama)",
     wearDay: "Saturday evening, Krishna Paksha",
     mantra: "ॐ शं शनैश्चराय नमः (108 times)",
-    intro: "Neelam is the fastest-acting ratna — strengthens Shani (Saturn) for discipline, career and karmic balance.",
+    intro:
+      "Neelam is the fastest-acting ratna — strengthens Shani (Saturn) for discipline, career and karmic balance.",
   },
   "yellow-sapphire-pukhraj-stone": {
     origins: ["Ceylon (Sri Lanka)", "Burma", "Bangkok"],
@@ -59,7 +65,8 @@ const INFO: Record<string, CategoryInfo> = {
     wearFinger: "Index finger (Tarjani)",
     wearDay: "Thursday sunrise, Shukla Paksha",
     mantra: "ॐ बृं बृहस्पतये नमः (108 times)",
-    intro: "Pukhraj strengthens Guru (Jupiter) — governs wisdom, wealth, marriage (for women), children and dharma.",
+    intro:
+      "Pukhraj strengthens Guru (Jupiter) — governs wisdom, wealth, marriage (for women), children and dharma.",
   },
   "pearl-moti-stone": {
     origins: ["Basra (Persian Gulf)", "South Sea", "Venezuela", "Keshi"],
@@ -85,7 +92,8 @@ const INFO: Record<string, CategoryInfo> = {
     wearFinger: "Ring finger (Anamika)",
     wearDay: "Tuesday sunrise, Shukla Paksha",
     mantra: "ॐ अं अंगारकाय नमः (108 times)",
-    intro: "Moonga strengthens Mangal (Mars) — governs courage, energy, brothers, property and blood.",
+    intro:
+      "Moonga strengthens Mangal (Mars) — governs courage, energy, brothers, property and blood.",
   },
   "hessonite-gomed-stone": {
     origins: ["Ceylon (Sri Lanka)", "Africa", "Brazil"],
@@ -109,7 +117,8 @@ const INFO: Record<string, CategoryInfo> = {
     wearFinger: "Middle finger (Madhyama)",
     wearDay: "Saturday night / eclipse, Krishna Paksha",
     mantra: "ॐ कें केतवे नमः (108 times)",
-    intro: "Lahsuniya pacifies Ketu — grants moksha, intuition, hidden knowledge and shields from evil eye.",
+    intro:
+      "Lahsuniya pacifies Ketu — grants moksha, intuition, hidden knowledge and shields from evil eye.",
   },
   "diamond-heera-stone": {
     origins: ["South Africa", "Russia", "India (Golconda)", "Australia"],
@@ -121,9 +130,10 @@ const INFO: Record<string, CategoryInfo> = {
     wearFinger: "Middle or Ring finger",
     wearDay: "Friday sunrise, Shukla Paksha",
     mantra: "ॐ शुं शुक्राय नमः (108 times)",
-    intro: "Heera strengthens Shukra (Venus) — governs love, luxury, arts, beauty and marital harmony.",
+    intro:
+      "Heera strengthens Shukra (Venus) — governs love, luxury, arts, beauty and marital harmony.",
   },
-  "rudraksha": {
+  rudraksha: {
     origins: ["Nepal (Himalaya)", "Java (Indonesia)", "Haridwar"],
     caratGuide: "Sized in mm — Nepali beads 18–30 mm, Java beads 6–14 mm.",
     qualities: [
@@ -133,7 +143,8 @@ const INFO: Record<string, CategoryInfo> = {
     wearFinger: "Worn as pendant / bracelet / mala — not on finger",
     wearDay: "Monday sunrise after Shiva puja",
     mantra: "ॐ नमः शिवाय (108 times) + bead-specific beej",
-    intro: "Rudraksha is the tear of Lord Shiva — each mukhi (face) rules a planet and unlocks a specific siddhi.",
+    intro:
+      "Rudraksha is the tear of Lord Shiva — each mukhi (face) rules a planet and unlocks a specific siddhi.",
   },
 };
 

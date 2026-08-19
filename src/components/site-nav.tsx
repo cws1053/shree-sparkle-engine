@@ -97,7 +97,14 @@ export function SiteNav() {
             aria-label="Cart"
             className="relative grid h-10 w-10 place-items-center rounded-full border border-gold/40 text-gold transition hover:bg-gold/10"
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+            >
               <path d="M3 4h2l2.4 12.5a2 2 0 0 0 2 1.5h8.5a2 2 0 0 0 2-1.6L21 8H6" />
               <circle cx="10" cy="21" r="1.4" />
               <circle cx="17" cy="21" r="1.4" />
@@ -108,14 +115,14 @@ export function SiteNav() {
               </span>
             )}
           </Link>
-          <button
-            aria-label="menu"
-            onClick={() => setOpen((v) => !v)}
-            className="md:hidden"
-          >
+          <button aria-label="menu" onClick={() => setOpen((v) => !v)} className="md:hidden">
             <div className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full border border-gold/40 text-gold">
-              <span className={`h-px w-4 bg-gold transition-transform ${open ? "translate-y-[3px] rotate-45" : ""}`} />
-              <span className={`h-px w-4 bg-gold transition-transform ${open ? "-translate-y-[3px] -rotate-45" : ""}`} />
+              <span
+                className={`h-px w-4 bg-gold transition-transform ${open ? "translate-y-[3px] rotate-45" : ""}`}
+              />
+              <span
+                className={`h-px w-4 bg-gold transition-transform ${open ? "-translate-y-[3px] -rotate-45" : ""}`}
+              />
             </div>
           </button>
         </div>
@@ -138,10 +145,16 @@ export function SiteNav() {
                 All Gems
               </Link>
               <div className="mt-1 border-t border-gold/10 pt-2">
-                <p className="px-3 pb-2 text-[10px] uppercase tracking-[0.3em] text-gold/60">Categories & Products</p>
+                <p className="px-3 pb-2 text-[10px] uppercase tracking-[0.3em] text-gold/60">
+                  Categories & Products
+                </p>
                 <div className="max-h-[60vh] overflow-y-auto pr-1">
                   {categories.map((c) => (
-                    <MobileCategoryAccordion key={c.slug} category={c} onNavigate={() => setOpen(false)} />
+                    <MobileCategoryAccordion
+                      key={c.slug}
+                      category={c}
+                      onNavigate={() => setOpen(false)}
+                    />
                   ))}
                 </div>
               </div>
@@ -170,44 +183,100 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-5 md:grid-cols-4 md:px-8">
         <div>
           <div className="flex items-center gap-2">
-            <span className="grid h-8 w-8 place-items-center rounded-full border border-gold/40 text-gold">॥</span>
+            <span className="grid h-8 w-8 place-items-center rounded-full border border-gold/40 text-gold">
+              ॥
+            </span>
             <span className="font-display tracking-widest text-gold-soft">SHREE DEV RATNA</span>
           </div>
           <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-            Certified navratna & rudraksha from Surat — matched to your horoscope, energised, dispatched worldwide.
+            Certified navratna & rudraksha from Surat — matched to your horoscope, energised,
+            dispatched worldwide.
           </p>
         </div>
 
         <div>
           <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Visit</p>
           <address className="mt-3 not-italic text-xs leading-relaxed text-muted-foreground">
-            {a.line1}<br />{a.line2}<br />{a.city}<br />Gujarat, India
+            {a.line1}
+            <br />
+            {a.line2}
+            <br />
+            {a.city}
+            <br />
+            Gujarat, India
           </address>
         </div>
 
         <div>
           <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Reach us</p>
           <ul className="mt-3 space-y-1.5 text-xs text-muted-foreground">
-            <li><a href="tel:919664593780" className="hover:text-gold">☎ +91 96645 93780</a></li>
-            <li><a href="https://wa.me/919664593780" target="_blank" rel="noopener noreferrer" className="hover:text-gold">✆ WhatsApp</a></li>
-            <li><a href="mailto:support@shreedevratna.com" className="hover:text-gold">✉ support@shreedevratna.com</a></li>
-            <li><a href="https://instagram.com/shreedevratna" target="_blank" rel="noopener noreferrer" className="hover:text-gold">Instagram</a></li>
+            <li>
+              <a href="tel:919664593780" className="hover:text-gold">
+                ☎ +91 96645 93780
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://wa.me/919664593780"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-gold"
+              >
+                ✆ WhatsApp
+              </a>
+            </li>
+            <li>
+              <a href="mailto:support@shreedevratna.com" className="hover:text-gold">
+                ✉ support@shreedevratna.com
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://instagram.com/shreedevratna"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-gold"
+              >
+                Instagram
+              </a>
+            </li>
           </ul>
         </div>
 
         <div>
           <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Company</p>
           <ul className="mt-3 space-y-1.5 text-xs text-muted-foreground">
-            <li><Link to="/shop" className="hover:text-gold">Shop</Link></li>
-            <li><Link to="/cart" className="hover:text-gold">Cart</Link></li>
-            <li><Link to="/contact" className="hover:text-gold">Contact Us</Link></li>
-            <li><Link to="/refund-returns" className="hover:text-gold">Refund & Returns</Link></li>
-            <li><Link to="/privacy-policy" className="hover:text-gold">Privacy Policy</Link></li>
+            <li>
+              <Link to="/shop" className="hover:text-gold">
+                Shop
+              </Link>
+            </li>
+            <li>
+              <Link to="/cart" className="hover:text-gold">
+                Cart
+              </Link>
+            </li>
+            <li>
+              <Link to="/contact" className="hover:text-gold">
+                Contact Us
+              </Link>
+            </li>
+            <li>
+              <Link to="/refund-returns" className="hover:text-gold">
+                Refund & Returns
+              </Link>
+            </li>
+            <li>
+              <Link to="/privacy-policy" className="hover:text-gold">
+                Privacy Policy
+              </Link>
+            </li>
           </ul>
         </div>
       </div>
       <div className="mx-auto mt-10 max-w-7xl border-t border-gold/10 px-5 pt-5 text-center text-[11px] text-muted-foreground md:px-8">
-        © {new Date().getFullYear()} Shree Dev Ratna · Sacred gems, honestly certified · GIA · IGI · GRS · Gübelin
+        © {new Date().getFullYear()} Shree Dev Ratna · Sacred gems, honestly certified · GIA · IGI ·
+        GRS · Gübelin
       </div>
     </footer>
   );
@@ -264,7 +333,12 @@ function MobileCategoryAccordion({
                   onClick={onNavigate}
                   className="flex items-center gap-2 rounded-md px-2 py-1.5 text-[12px] text-muted-foreground hover:bg-gold/5 hover:text-gold"
                 >
-                  <img src={p.image} alt="" loading="lazy" className="h-6 w-6 shrink-0 rounded-full object-cover ring-1 ring-gold/20" />
+                  <img
+                    src={p.image}
+                    alt=""
+                    loading="lazy"
+                    className="h-6 w-6 shrink-0 rounded-full object-cover ring-1 ring-gold/20"
+                  />
                   <span className="truncate">{p.title}</span>
                 </Link>
               ))}
@@ -285,4 +359,3 @@ function MobileCategoryAccordion({
     </div>
   );
 }
-

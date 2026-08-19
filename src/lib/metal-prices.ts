@@ -2,12 +2,13 @@
 // These drive live jewellery cost when a user picks a Ring or Pendant setting.
 export type MetalKey = "gold22" | "gold18" | "silver" | "panchdhatu";
 
-export const METAL_RATES: Record<MetalKey, { label: string; pricePerGram: number; note: string }> = {
-  gold22: { label: "22K Gold", pricePerGram: 7480, note: "Market rate today" },
-  gold18: { label: "18K Gold", pricePerGram: 6120, note: "Market rate today" },
-  silver: { label: "Silver 92.5", pricePerGram: 105, note: "Market rate today" },
-  panchdhatu: { label: "Panchdhatu", pricePerGram: 480, note: "Vedic 5-metal alloy" },
-};
+export const METAL_RATES: Record<MetalKey, { label: string; pricePerGram: number; note: string }> =
+  {
+    gold22: { label: "22K Gold", pricePerGram: 7480, note: "Market rate today" },
+    gold18: { label: "18K Gold", pricePerGram: 6120, note: "Market rate today" },
+    silver: { label: "Silver 92.5", pricePerGram: 105, note: "Market rate today" },
+    panchdhatu: { label: "Panchdhatu", pricePerGram: 480, note: "Vedic 5-metal alloy" },
+  };
 
 export type SettingKey = "loose" | "ring" | "pendant";
 
@@ -26,8 +27,8 @@ export const SETTING_LABELS: Record<SettingKey, string> = {
 
 // Indian ring sizes (IS 1279) — inner diameter in mm.
 export const RING_SIZES: { size: string; mmDiameter: number; mmCircumference: number }[] = [
-  { size: "6",  mmDiameter: 14.1, mmCircumference: 44.2 },
-  { size: "8",  mmDiameter: 14.8, mmCircumference: 46.5 },
+  { size: "6", mmDiameter: 14.1, mmCircumference: 44.2 },
+  { size: "8", mmDiameter: 14.8, mmCircumference: 46.5 },
   { size: "10", mmDiameter: 15.5, mmCircumference: 48.7 },
   { size: "12", mmDiameter: 16.1, mmCircumference: 50.6 },
   { size: "14", mmDiameter: 16.8, mmCircumference: 52.8 },
@@ -56,33 +57,45 @@ export const RUDRAKSHA_FORMS: Record<
   RudrakshaFormKey,
   { label: string; icon: string; capGrams: number; note: string }
 > = {
-  bead:     { label: "Loose Bead",     icon: "◉", capGrams: 0,   note: "Raw energised bead" },
-  pendant:  { label: "Pendant",         icon: "◐", capGrams: 1.2, note: "Capped pendant on chain-loop" },
-  bracelet: { label: "Bracelet",        icon: "◍", capGrams: 2.5, note: "Elastic / metal-cap strung" },
-  mala:     { label: "Mala (108 + 1)",  icon: "☸", capGrams: 5.0, note: "Full japa mala, hand-knotted" },
+  bead: { label: "Loose Bead", icon: "◉", capGrams: 0, note: "Raw energised bead" },
+  pendant: { label: "Pendant", icon: "◐", capGrams: 1.2, note: "Capped pendant on chain-loop" },
+  bracelet: { label: "Bracelet", icon: "◍", capGrams: 2.5, note: "Elastic / metal-cap strung" },
+  mala: { label: "Mala (108 + 1)", icon: "☸", capGrams: 5.0, note: "Full japa mala, hand-knotted" },
 };
 
 export const RUDRAKSHA_STRINGS: Record<
   RudrakshaStringKey,
   { label: string; pricePerGram: number; addFlat: number; note: string }
 > = {
-  thread:     { label: "Red Mauli Thread", pricePerGram: 0,    addFlat: 51,   note: "Traditional cotton mauli" },
-  silver:     { label: "Silver 92.5 Cap",   pricePerGram: 105,  addFlat: 250,  note: "Sterling silver capping" },
-  panchdhatu: { label: "Panchdhatu Cap",    pricePerGram: 480,  addFlat: 350,  note: "Vedic 5-metal alloy" },
-  gold22:     { label: "22K Gold Cap",      pricePerGram: 7480, addFlat: 600,  note: "Today's bullion rate" },
+  thread: {
+    label: "Red Mauli Thread",
+    pricePerGram: 0,
+    addFlat: 51,
+    note: "Traditional cotton mauli",
+  },
+  silver: {
+    label: "Silver 92.5 Cap",
+    pricePerGram: 105,
+    addFlat: 250,
+    note: "Sterling silver capping",
+  },
+  panchdhatu: {
+    label: "Panchdhatu Cap",
+    pricePerGram: 480,
+    addFlat: 350,
+    note: "Vedic 5-metal alloy",
+  },
+  gold22: { label: "22K Gold Cap", pricePerGram: 7480, addFlat: 600, note: "Today's bullion rate" },
 };
 
 export const RUDRAKSHA_SIZES: { size: string; label: string; note: string }[] = [
-  { size: "S", label: "Small",   note: "Wrist 5.5–6.0\"" },
-  { size: "M", label: "Medium",  note: "Wrist 6.0–6.5\" (most common)" },
-  { size: "L", label: "Large",   note: "Wrist 6.5–7.0\"" },
-  { size: "XL", label: "X-Large", note: "Wrist 7.0–7.5\"" },
+  { size: "S", label: "Small", note: 'Wrist 5.5–6.0"' },
+  { size: "M", label: "Medium", note: 'Wrist 6.0–6.5" (most common)' },
+  { size: "L", label: "Large", note: 'Wrist 6.5–7.0"' },
+  { size: "XL", label: "X-Large", note: 'Wrist 7.0–7.5"' },
 ];
 
-export function rudrakshaCost(
-  form: RudrakshaFormKey,
-  string: RudrakshaStringKey,
-): number {
+export function rudrakshaCost(form: RudrakshaFormKey, string: RudrakshaStringKey): number {
   const cap = RUDRAKSHA_FORMS[form].capGrams;
   const s = RUDRAKSHA_STRINGS[string];
   return Math.round(cap * s.pricePerGram + s.addFlat);

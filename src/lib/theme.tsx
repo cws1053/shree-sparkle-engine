@@ -35,7 +35,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [theme, ready]);
 
   return (
-    <ThemeCtx.Provider value={{ theme, toggle: () => setTheme(t => t === "light" ? "dark" : "light"), set: setTheme }}>
+    <ThemeCtx.Provider
+      value={{
+        theme,
+        toggle: () => setTheme((t) => (t === "light" ? "dark" : "light")),
+        set: setTheme,
+      }}
+    >
       {children}
     </ThemeCtx.Provider>
   );

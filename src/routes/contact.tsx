@@ -6,9 +6,16 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Contact Shree Dev Ratna — Surat Gemstone Studio" },
-      { name: "description", content: "Visit our Surat studio, call, WhatsApp or email us for certified gemstone & rudraksha guidance." },
+      {
+        name: "description",
+        content:
+          "Visit our Surat studio, call, WhatsApp or email us for certified gemstone & rudraksha guidance.",
+      },
       { property: "og:title", content: "Contact Shree Dev Ratna" },
-      { property: "og:description", content: "Reach our Surat studio for Vedic gemstone consultation." },
+      {
+        property: "og:description",
+        content: "Reach our Surat studio for Vedic gemstone consultation.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -39,54 +46,104 @@ function ContactPage() {
             <span className="text-gold-gradient">Contact Us</span>
           </h1>
           <p className="mt-3 max-w-2xl text-muted-foreground">
-            For gemstone consultation, custom orders, certification queries or a personal jyotish sitting — reach us any of these ways.
+            For gemstone consultation, custom orders, certification queries or a personal jyotish
+            sitting — reach us any of these ways.
           </p>
 
           <div className="mt-10 grid gap-4 md:grid-cols-2">
             <Card title="Studio Address">
               <address className="not-italic text-gold-soft">
-                {a.line1}<br />
-                {a.line2}<br />
-                {a.city} {a.pincode}<br />
+                {a.line1}
+                <br />
+                {a.line2}
+                <br />
+                {a.city} {a.pincode}
+                <br />
                 {a.state}, {a.country}
               </address>
               <a
                 href={`https://www.google.com/maps/search/?api=1&query=${mapsQuery}`}
-                target="_blank" rel="noopener noreferrer"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mt-4 inline-block rounded-full border border-gold/40 px-5 py-2 text-[11px] uppercase tracking-widest text-gold-soft hover:bg-gold/10"
-              >Open in Google Maps</a>
+              >
+                Open in Google Maps
+              </a>
             </Card>
 
             <Card title="Call / WhatsApp">
-              <p>Phone / WhatsApp<br />
-                <a href={`tel:${siteInfo.phoneRaw}`} className="font-display text-lg text-gold-soft hover:text-gold">{siteInfo.phone}</a>
+              <p>
+                Phone / WhatsApp
+                <br />
+                <a
+                  href={`tel:${siteInfo.phoneRaw}`}
+                  className="font-display text-lg text-gold-soft hover:text-gold"
+                >
+                  {siteInfo.phone}
+                </a>
               </p>
               <p className="mt-3">{siteInfo.hours}</p>
               <div className="mt-4 flex flex-wrap gap-2">
-                <a href={siteInfo.whatsapp} target="_blank" rel="noopener noreferrer"
-                  className="rounded-full bg-[image:var(--gradient-gold)] px-5 py-2 text-[11px] uppercase tracking-widest text-ink">WhatsApp</a>
-                <a href={`tel:${siteInfo.phoneRaw}`}
-                  className="rounded-full border border-gold/40 px-5 py-2 text-[11px] uppercase tracking-widest text-gold-soft hover:bg-gold/10">Call</a>
+                <a
+                  href={siteInfo.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full bg-[image:var(--gradient-gold)] px-5 py-2 text-[11px] uppercase tracking-widest text-ink"
+                >
+                  WhatsApp
+                </a>
+                <a
+                  href={`tel:${siteInfo.phoneRaw}`}
+                  className="rounded-full border border-gold/40 px-5 py-2 text-[11px] uppercase tracking-widest text-gold-soft hover:bg-gold/10"
+                >
+                  Call
+                </a>
               </div>
             </Card>
 
             <Card title="Email">
-              <p>Support & orders<br />
-                <a href={`mailto:${siteInfo.emailSupport}`} className="text-gold-soft hover:text-gold">{siteInfo.emailSupport}</a>
+              <p>
+                Support & orders
+                <br />
+                <a
+                  href={`mailto:${siteInfo.emailSupport}`}
+                  className="text-gold-soft hover:text-gold"
+                >
+                  {siteInfo.emailSupport}
+                </a>
               </p>
-              <p className="mt-3">General help<br />
-                <a href={`mailto:${siteInfo.emailHelp}`} className="text-gold-soft hover:text-gold">{siteInfo.emailHelp}</a>
+              <p className="mt-3">
+                General help
+                <br />
+                <a href={`mailto:${siteInfo.emailHelp}`} className="text-gold-soft hover:text-gold">
+                  {siteInfo.emailHelp}
+                </a>
               </p>
             </Card>
 
             <Card title="Follow">
               <div className="flex flex-wrap gap-3">
-                <a href={siteInfo.instagram} target="_blank" rel="noopener noreferrer"
-                  className="rounded-full border border-gold/40 px-5 py-2 text-[11px] uppercase tracking-widest text-gold-soft hover:bg-gold/10">Instagram</a>
-                <a href={siteInfo.facebook} target="_blank" rel="noopener noreferrer"
-                  className="rounded-full border border-gold/40 px-5 py-2 text-[11px] uppercase tracking-widest text-gold-soft hover:bg-gold/10">Facebook</a>
+                <a
+                  href={siteInfo.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border border-gold/40 px-5 py-2 text-[11px] uppercase tracking-widest text-gold-soft hover:bg-gold/10"
+                >
+                  Instagram
+                </a>
+                <a
+                  href={siteInfo.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border border-gold/40 px-5 py-2 text-[11px] uppercase tracking-widest text-gold-soft hover:bg-gold/10"
+                >
+                  Facebook
+                </a>
               </div>
-              <p className="mt-4 text-xs">Every gemstone we dispatch is lab-certified (GIA · IGI · GRS · Gübelin) and energised before delivery.</p>
+              <p className="mt-4 text-xs">
+                Every gemstone we dispatch is lab-certified (GIA · IGI · GRS · Gübelin) and
+                energised before delivery.
+              </p>
             </Card>
           </div>
         </div>

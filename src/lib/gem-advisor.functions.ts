@@ -36,7 +36,8 @@ export const askAdvisor = createServerFn({ method: "POST" })
       throw new Error(`AI error ${res.status}: ${t.slice(0, 200)}`);
     }
     const json = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> };
-    const reply = json.choices?.[0]?.message?.content ?? "I couldn't form a recommendation just now.";
+    const reply =
+      json.choices?.[0]?.message?.content ?? "I couldn't form a recommendation just now.";
 
     // Persist lead (best-effort) via server client
     try {

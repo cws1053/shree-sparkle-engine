@@ -11,7 +11,8 @@ function key(p: string): string {
   if (low.includes("moon") || low.includes("chandra")) return "moon";
   if (low.includes("mars") || low.includes("mangal")) return "mars";
   if (low.includes("mercury") || low.includes("budh")) return "mercury";
-  if (low.includes("jupiter") || low.includes("guru") || low.includes("brihaspati")) return "jupiter";
+  if (low.includes("jupiter") || low.includes("guru") || low.includes("brihaspati"))
+    return "jupiter";
   if (low.includes("venus") || low.includes("shukra")) return "venus";
   if (low.includes("saturn") || low.includes("shani")) return "saturn";
   if (low.includes("rahu")) return "rahu";
@@ -24,7 +25,6 @@ export function PlanetGlyph({ planet, size = 44, className = "" }: Props) {
   const id = `pg-${key(planet)}-${uid}`;
   const gradId = `${id}-grad`;
   const k = key(planet);
-
 
   return (
     <svg
@@ -70,16 +70,12 @@ export function PlanetGlyph({ planet, size = 44, className = "" }: Props) {
               const y2 = Number((32 + Math.sin(a) * r2).toFixed(3));
               return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} />;
             })}
-
           </>
         )}
 
         {k === "moon" && (
           <>
-            <path
-              d="M42 14 A20 20 0 1 0 42 50 A15 15 0 1 1 42 14 Z"
-              fill={`url(#${gradId})`}
-            />
+            <path d="M42 14 A20 20 0 1 0 42 50 A15 15 0 1 1 42 14 Z" fill={`url(#${gradId})`} />
             <circle cx="24" cy="24" r="1.4" fill="#0a0710" stroke="none" />
             <circle cx="22" cy="34" r="1" fill="#0a0710" stroke="none" />
           </>
@@ -90,8 +86,19 @@ export function PlanetGlyph({ planet, size = 44, className = "" }: Props) {
           <>
             <line x1="32" y1="18" x2="32" y2="52" />
             <path d="M22 22 L22 12 M32 22 L32 8 M42 22 L42 12" />
-            <path d="M18 22 Q22 16 22 12 Q22 16 26 22 M28 22 Q32 14 32 8 Q32 14 36 22 M38 22 Q42 16 42 12 Q42 16 46 22" fill={`url(#${gradId})`} />
-            <rect x="26" y="46" width="12" height="3" rx="1" fill={`url(#${gradId})`} stroke="none" />
+            <path
+              d="M18 22 Q22 16 22 12 Q22 16 26 22 M28 22 Q32 14 32 8 Q32 14 36 22 M38 22 Q42 16 42 12 Q42 16 46 22"
+              fill={`url(#${gradId})`}
+            />
+            <rect
+              x="26"
+              y="46"
+              width="12"
+              height="3"
+              rx="1"
+              fill={`url(#${gradId})`}
+              stroke="none"
+            />
           </>
         )}
 

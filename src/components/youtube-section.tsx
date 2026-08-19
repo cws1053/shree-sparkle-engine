@@ -17,7 +17,8 @@ export function YouTubeSection() {
             Talks from our <span className="text-gold-gradient">Acharya</span>
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Watch teachings on gemstones, planets, and Vedic living — curated from Swami Yogeshwarananda Giri.
+            Watch teachings on gemstones, planets, and Vedic living — curated from Swami
+            Yogeshwarananda Giri.
           </p>
         </div>
 
@@ -51,7 +52,9 @@ export function YouTubeSection() {
               </div>
               <div className="p-4">
                 <p className="font-display text-sm text-foreground line-clamp-2">{v.title}</p>
-                <p className="mt-1 text-[10px] uppercase tracking-widest text-gold/70">Watch on YouTube</p>
+                <p className="mt-1 text-[10px] uppercase tracking-widest text-gold/70">
+                  Watch on YouTube
+                </p>
               </div>
             </motion.a>
           ))}

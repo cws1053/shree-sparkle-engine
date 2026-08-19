@@ -25,18 +25,44 @@ const LANGS: { code: string; label: string; native: string }[] = [
 ];
 
 const REGION_LANG: Record<string, string> = {
-  IN: "hi", NP: "ne", PK: "ur", BD: "bn", LK: "ta",
-  AE: "ar", SA: "ar", QA: "ar", KW: "ar", OM: "ar",
-  CN: "zh-CN", TW: "zh-CN", HK: "zh-CN",
-  ES: "es", MX: "es", AR: "es",
-  FR: "fr", BE: "fr",
-  DE: "de", AT: "de",
+  IN: "hi",
+  NP: "ne",
+  PK: "ur",
+  BD: "bn",
+  LK: "ta",
+  AE: "ar",
+  SA: "ar",
+  QA: "ar",
+  KW: "ar",
+  OM: "ar",
+  CN: "zh-CN",
+  TW: "zh-CN",
+  HK: "zh-CN",
+  ES: "es",
+  MX: "es",
+  AR: "es",
+  FR: "fr",
+  BE: "fr",
+  DE: "de",
+  AT: "de",
 };
 
 const STATE_LANG: Record<string, string> = {
-  GJ: "gu", MH: "mr", TN: "ta", KA: "kn", KL: "ml",
-  AP: "te", TG: "te", WB: "bn", PB: "pa",
-  RJ: "hi", UP: "hi", MP: "hi", BR: "hi", HR: "hi", DL: "hi",
+  GJ: "gu",
+  MH: "mr",
+  TN: "ta",
+  KA: "kn",
+  KL: "ml",
+  AP: "te",
+  TG: "te",
+  WB: "bn",
+  PB: "pa",
+  RJ: "hi",
+  UP: "hi",
+  MP: "hi",
+  BR: "hi",
+  HR: "hi",
+  DL: "hi",
 };
 
 function getCookie(name: string): string | null {
@@ -147,7 +173,10 @@ export function LanguageSwitcher() {
 
   return (
     <>
-      <div id="google_translate_element" style={{ position: "absolute", left: -9999, top: -9999, height: 0, overflow: "hidden" }} />
+      <div
+        id="google_translate_element"
+        style={{ position: "absolute", left: -9999, top: -9999, height: 0, overflow: "hidden" }}
+      />
       <style>{`
         .goog-te-banner-frame, .skiptranslate { display: none !important; }
         body { top: 0 !important; }
@@ -162,7 +191,14 @@ export function LanguageSwitcher() {
           className="grid h-10 min-w-10 place-items-center gap-1 rounded-full border border-gold/40 px-2 text-[11px] font-medium uppercase tracking-widest text-gold transition hover:bg-gold/10"
         >
           <span className="notranslate flex items-center gap-1">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+            >
               <circle cx="12" cy="12" r="9" />
               <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
             </svg>
@@ -196,13 +232,21 @@ export function LanguageSwitcher() {
       {suggestedLang && !open && (
         <div className="fixed inset-x-3 bottom-4 z-[70] mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-gold/30 bg-ink/95 p-3 shadow-xl backdrop-blur-xl notranslate md:right-6 md:left-auto md:mx-0">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-gold/40 text-gold">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+            >
               <circle cx="12" cy="12" r="9" />
               <path d="M3 12h18M12 3c3 3 3 15 0 18" />
             </svg>
           </span>
           <div className="min-w-0 flex-1 text-xs leading-snug text-foreground/85">
-            Translate this site to <span className="font-semibold text-gold">{suggestedLang.native}</span>?
+            Translate this site to{" "}
+            <span className="font-semibold text-gold">{suggestedLang.native}</span>?
           </div>
           <button
             type="button"
