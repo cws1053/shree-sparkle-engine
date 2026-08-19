@@ -66,6 +66,14 @@ function currentLang(): string {
   return "en";
 }
 
+type GoogleTranslateNS = {
+  translate?: {
+    TranslateElement?: (new (opts: Record<string, unknown>, el: string) => unknown) & {
+      InlineLayout: { SIMPLE: unknown };
+    };
+  };
+};
+
 export function LanguageSwitcher() {
   const [lang, setLang] = useState("en");
   const [open, setOpen] = useState(false);
@@ -77,8 +85,8 @@ export function LanguageSwitcher() {
 
     // Inject Google Translate script once.
     if (!document.getElementById("google-translate-script")) {
-      (window as any).googleTranslateElementInit = function () {
-        const G = (window as any).google;
+      (window as unknown as Record<string, unknown>).googleTranslateElementInit = function () {
+        const G = (window as unknown as { google?: GoogleTranslateNS }).google;
         if (G?.translate?.TranslateElement) {
           new G.translate.TranslateElement(
             {
