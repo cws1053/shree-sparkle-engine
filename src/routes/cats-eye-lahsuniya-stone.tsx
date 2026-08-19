@@ -14,8 +14,10 @@ export const Route = createFileRoute("/cats-eye-lahsuniya-stone")({
     loaderData
       ? buildCategoryHead(loaderData.category)
       : { meta: [{ title: "Cat's Eye (Lahsuniya)" }, { name: "robots", content: "noindex" }] },
-  component: () => {
-    const { category } = Route.useLoaderData() as { category: Category };
-    return <CategoryView category={category} />;
-  },
+  component: CategoryRoute,
 });
+
+function CategoryRoute() {
+  const { category } = Route.useLoaderData() as { category: Category };
+  return <CategoryView category={category} />;
+}

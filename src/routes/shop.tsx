@@ -64,13 +64,9 @@ function Shop() {
               />
               <div className="relative flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">
-                    {c.planet}
-                  </p>
+                  <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">{c.planet}</p>
                   <h2 className="mt-2 font-display text-2xl text-gold-soft">{c.name}</h2>
-                  <p className="mt-1 font-devanagari text-lg text-foreground/80">
-                    {c.hindi}
-                  </p>
+                  <p className="mt-1 font-devanagari text-lg text-foreground/80">{c.hindi}</p>
                 </div>
                 <div
                   className="h-16 w-16 shrink-0 animate-float rounded-full ring-1 ring-white/20"

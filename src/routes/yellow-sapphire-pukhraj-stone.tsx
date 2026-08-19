@@ -14,8 +14,10 @@ export const Route = createFileRoute("/yellow-sapphire-pukhraj-stone")({
     loaderData
       ? buildCategoryHead(loaderData.category)
       : { meta: [{ title: "Yellow Sapphire (Pukhraj)" }, { name: "robots", content: "noindex" }] },
-  component: () => {
-    const { category } = Route.useLoaderData() as { category: Category };
-    return <CategoryView category={category} />;
-  },
+  component: CategoryRoute,
 });
+
+function CategoryRoute() {
+  const { category } = Route.useLoaderData() as { category: Category };
+  return <CategoryView category={category} />;
+}

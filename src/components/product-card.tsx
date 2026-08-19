@@ -52,9 +52,7 @@ export function ProductCard({
       </Link>
 
       <div className="flex flex-1 flex-col gap-2 p-4">
-        <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">
-          {category.name}
-        </p>
+        <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">{category.name}</p>
         <Link
           to="/product/$id"
           params={{ id: product.id }}

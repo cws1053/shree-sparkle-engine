@@ -46,9 +46,7 @@ export function findRudrakshaProductId(mukhi: number | string): string | undefin
   return hit?.id ?? list[0]?.id;
 }
 
-export function getProduct(
-  id: string,
-): { product: Product; category: Category } | undefined {
+export function getProduct(id: string): { product: Product; category: Category } | undefined {
   for (const cat of categories) {
     const product = cat.products.find((p) => p.id === id);
     if (product) return { product, category: cat };

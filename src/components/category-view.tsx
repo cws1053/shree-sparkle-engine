@@ -23,18 +23,14 @@ export function buildCategoryHead(c: Category) {
       { name: "description", content: desc },
       { property: "og:title", content: title },
       { property: "og:description", content: desc },
-      ...(c.products[0]?.image
-        ? [{ property: "og:image", content: c.products[0].image }]
-        : []),
+      ...(c.products[0]?.image ? [{ property: "og:image", content: c.products[0].image }] : []),
     ],
   };
 }
 
 export function CategoryView({ category }: { category: Category }) {
   const bounds = useMemo(() => {
-    const prices = category.products
-      .map((p: Product) => p.price ?? 0)
-      .filter((n: number) => n > 0);
+    const prices = category.products.map((p: Product) => p.price ?? 0).filter((n: number) => n > 0);
     const carats = category.products
       .map((p: Product) => p.carats ?? 0)
       .filter((n: number) => n > 0);
@@ -114,12 +110,10 @@ export function CategoryView({ category }: { category: Category }) {
             <h1 className="mt-2 font-display text-4xl leading-tight md:text-6xl">
               <span className="text-gold-gradient">{category.name}</span>
             </h1>
-            <p className="mt-2 font-devanagari text-2xl text-foreground/80">
-              {category.hindi}
-            </p>
+            <p className="mt-2 font-devanagari text-2xl text-foreground/80">{category.hindi}</p>
             <p className="mt-4 max-w-xl text-muted-foreground">
-              {category.products.length} certified natural stones — each energised
-              per Vedic scriptures, lab-tested, and matched to your birth chart.
+              {category.products.length} certified natural stones — each energised per Vedic
+              scriptures, lab-tested, and matched to your birth chart.
             </p>
           </div>
           <motion.div
@@ -153,7 +147,6 @@ export function CategoryView({ category }: { category: Category }) {
       {/* ABOUT / GUIDE */}
       <CategoryGuide category={category} />
 
-
       {/* CONTROLS */}
       <div className="sticky top-16 z-40 border-y border-gold/15 bg-ink/70 backdrop-blur-xl md:top-20">
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 md:px-8">
@@ -161,7 +154,14 @@ export function CategoryView({ category }: { category: Category }) {
             onClick={() => setFiltersOpen(true)}
             className="flex items-center gap-2 rounded-full border border-gold/40 px-4 py-2 text-xs uppercase tracking-widest text-gold-soft transition hover:bg-gold/10 lg:hidden"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
               <line x1="4" y1="6" x2="20" y2="6" />
               <line x1="7" y1="12" x2="17" y2="12" />
               <line x1="10" y1="18" x2="14" y2="18" />
@@ -199,7 +199,9 @@ export function CategoryView({ category }: { category: Category }) {
                 </svg>
               </button>
             </div>
-            <label className="text-[10px] uppercase tracking-widest text-muted-foreground">Sort</label>
+            <label className="text-[10px] uppercase tracking-widest text-muted-foreground">
+              Sort
+            </label>
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as SortKey)}
@@ -246,7 +248,13 @@ export function CategoryView({ category }: { category: Category }) {
               </button>
             </div>
           ) : (
-            <div className={view === "single" ? "grid gap-4 grid-cols-1 max-w-2xl mx-auto" : "grid gap-4 grid-cols-2"}>
+            <div
+              className={
+                view === "single"
+                  ? "grid gap-4 grid-cols-1 max-w-2xl mx-auto"
+                  : "grid gap-4 grid-cols-2"
+              }
+            >
               {filtered.map((p: Product, i: number) => (
                 <ProductCard key={p.id} product={p} category={category} index={i} />
               ))}
@@ -326,7 +334,10 @@ function FilterPanel({
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h3 className="font-display text-xl text-gold-soft">Refine</h3>
-        <button onClick={reset} className="text-[10px] uppercase tracking-widest text-gold/70 underline-offset-4 hover:underline">
+        <button
+          onClick={reset}
+          className="text-[10px] uppercase tracking-widest text-gold/70 underline-offset-4 hover:underline"
+        >
           Reset
         </button>
       </div>
@@ -409,7 +420,12 @@ function CategoryGuide({ category }: { category: Category }) {
   const stats = [
     { label: "Pieces in stock", value: `${category.products.length}` },
     { label: "Carat range", value: carats.length ? `${caratMin} – ${caratMax} ct` : "—" },
-    { label: "Price range", value: prices.length ? `₹${priceMin.toLocaleString("en-IN")} – ₹${priceMax.toLocaleString("en-IN")}` : "On request" },
+    {
+      label: "Price range",
+      value: prices.length
+        ? `₹${priceMin.toLocaleString("en-IN")} – ₹${priceMax.toLocaleString("en-IN")}`
+        : "On request",
+    },
     { label: "Planet", value: category.planet },
   ];
 
@@ -433,12 +449,17 @@ function CategoryGuide({ category }: { category: Category }) {
         {info && (
           <div className="mt-6 grid gap-5 md:grid-cols-3">
             <div className="rounded-2xl border border-gold/15 bg-ink/30 p-4">
-              <p className="text-[10px] uppercase tracking-[0.25em] text-gold/70">Recommended carat</p>
+              <p className="text-[10px] uppercase tracking-[0.25em] text-gold/70">
+                Recommended carat
+              </p>
               <p className="mt-2 text-sm leading-relaxed text-foreground/80">{info.caratGuide}</p>
               <p className="mt-3 text-[10px] uppercase tracking-[0.25em] text-gold/70">Origins</p>
               <p className="mt-1 flex flex-wrap gap-1.5">
                 {info.origins.map((o) => (
-                  <span key={o} className="rounded-full border border-gold/25 px-2.5 py-0.5 text-[11px] text-gold-soft">
+                  <span
+                    key={o}
+                    className="rounded-full border border-gold/25 px-2.5 py-0.5 text-[11px] text-gold-soft"
+                  >
                     {o}
                   </span>
                 ))}
@@ -469,9 +490,12 @@ function CategoryGuide({ category }: { category: Category }) {
 
             <div className="rounded-2xl border border-gold/15 bg-ink/30 p-4 md:col-span-2">
               <p className="text-[10px] uppercase tracking-[0.25em] text-gold/70">Beej Mantra</p>
-              <p className="mt-2 font-devanagari text-xl leading-snug text-gold-soft">{info.mantra}</p>
+              <p className="mt-2 font-devanagari text-xl leading-snug text-gold-soft">
+                {info.mantra}
+              </p>
               <p className="mt-2 text-[11px] text-muted-foreground">
-                Chant during dhaaran vidhi. Free consultation with our acharya on WhatsApp before purchase.
+                Chant during dhaaran vidhi. Free consultation with our acharya on WhatsApp before
+                purchase.
               </p>
             </div>
           </div>
@@ -480,4 +504,3 @@ function CategoryGuide({ category }: { category: Category }) {
     </section>
   );
 }
-

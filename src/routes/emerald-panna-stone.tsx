@@ -14,8 +14,10 @@ export const Route = createFileRoute("/emerald-panna-stone")({
     loaderData
       ? buildCategoryHead(loaderData.category)
       : { meta: [{ title: "Emerald (Panna)" }, { name: "robots", content: "noindex" }] },
-  component: () => {
-    const { category } = Route.useLoaderData() as { category: Category };
-    return <CategoryView category={category} />;
-  },
+  component: CategoryRoute,
 });
+
+function CategoryRoute() {
+  const { category } = Route.useLoaderData() as { category: Category };
+  return <CategoryView category={category} />;
+}

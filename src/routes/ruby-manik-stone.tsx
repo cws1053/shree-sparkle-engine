@@ -14,8 +14,10 @@ export const Route = createFileRoute("/ruby-manik-stone")({
     loaderData
       ? buildCategoryHead(loaderData.category)
       : { meta: [{ title: "Ruby (Manik)" }, { name: "robots", content: "noindex" }] },
-  component: () => {
-    const { category } = Route.useLoaderData() as { category: Category };
-    return <CategoryView category={category} />;
-  },
+  component: CategoryRoute,
 });
+
+function CategoryRoute() {
+  const { category } = Route.useLoaderData() as { category: Category };
+  return <CategoryView category={category} />;
+}

@@ -17,7 +17,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     try {
       const saved = localStorage.getItem(KEY) as Theme | null;
       if (saved === "light" || saved === "dark") initial = saved;
-    } catch {}
+    } catch {
+      /* localStorage unavailable */
+    }
     setTheme(initial);
     setReady(true);
   }, []);
@@ -25,11 +27,21 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
     if (!ready) return;
-    try { localStorage.setItem(KEY, theme); } catch {}
+    try {
+      localStorage.setItem(KEY, theme);
+    } catch {
+      /* localStorage unavailable */
+    }
   }, [theme, ready]);
 
   return (
-    <ThemeCtx.Provider value={{ theme, toggle: () => setTheme(t => t === "light" ? "dark" : "light"), set: setTheme }}>
+    <ThemeCtx.Provider
+      value={{
+        theme,
+        toggle: () => setTheme((t) => (t === "light" ? "dark" : "light")),
+        set: setTheme,
+      }}
+    >
       {children}
     </ThemeCtx.Provider>
   );

@@ -6,10 +6,19 @@ import { ProductCard } from "@/components/product-card";
 import { getProduct, formatPrice, type Product, type Category } from "@/lib/catalog";
 import { useCart } from "@/lib/cart";
 import {
-  METAL_RATES, SETTING_WEIGHTS, SETTING_LABELS, RING_SIZES, metalCost,
-  RUDRAKSHA_FORMS, RUDRAKSHA_STRINGS, RUDRAKSHA_SIZES, rudrakshaCost,
-  type MetalKey, type SettingKey,
-  type RudrakshaFormKey, type RudrakshaStringKey,
+  METAL_RATES,
+  SETTING_WEIGHTS,
+  SETTING_LABELS,
+  RING_SIZES,
+  metalCost,
+  RUDRAKSHA_FORMS,
+  RUDRAKSHA_STRINGS,
+  RUDRAKSHA_SIZES,
+  rudrakshaCost,
+  type MetalKey,
+  type SettingKey,
+  type RudrakshaFormKey,
+  type RudrakshaStringKey,
 } from "@/lib/metal-prices";
 
 export const Route = createFileRoute("/product/$id")({
@@ -21,10 +30,7 @@ export const Route = createFileRoute("/product/$id")({
   head: ({ loaderData }) => {
     if (!loaderData) {
       return {
-        meta: [
-          { title: "Product not found" },
-          { name: "robots", content: "noindex" },
-        ],
+        meta: [{ title: "Product not found" }, { name: "robots", content: "noindex" }],
       };
     }
     const { product, category } = loaderData;
@@ -46,7 +52,9 @@ export const Route = createFileRoute("/product/$id")({
     <div className="grid min-h-screen place-items-center bg-background">
       <div className="text-center text-foreground">
         <p className="font-display text-3xl text-gold-soft">Stone not found</p>
-        <Link to="/shop" className="mt-4 inline-block text-gold underline">Back to shop</Link>
+        <Link to="/shop" className="mt-4 inline-block text-gold underline">
+          Back to shop
+        </Link>
       </div>
     </div>
   ),
@@ -120,7 +128,9 @@ function ProductPage() {
 
         <div className="relative mx-auto max-w-6xl px-4 md:px-8">
           <nav className="mb-6 flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-widest text-muted-foreground">
-            <Link to="/shop" className="hover:text-gold">Shop</Link>
+            <Link to="/shop" className="hover:text-gold">
+              Shop
+            </Link>
             <span>/</span>
             <Link to="/category/$slug" params={{ slug: category.slug }} className="hover:text-gold">
               {category.name}
@@ -191,11 +201,13 @@ function ProductPage() {
                 <span className="font-display text-4xl text-gold-gradient">
                   {formatPrice(unitPrice)}
                 </span>
-                {product.priceOriginal && product.priceOriginal !== product.price && addOnPrice === 0 && (
-                  <span className="text-lg text-muted-foreground line-through">
-                    {formatPrice(product.priceOriginal)}
-                  </span>
-                )}
+                {product.priceOriginal &&
+                  product.priceOriginal !== product.price &&
+                  addOnPrice === 0 && (
+                    <span className="text-lg text-muted-foreground line-through">
+                      {formatPrice(product.priceOriginal)}
+                    </span>
+                  )}
               </div>
               <p className="mt-1 text-xs text-muted-foreground">
                 {isRudraksha
@@ -203,15 +215,17 @@ function ProductPage() {
                     ? "Loose energised bead · Free red mauli included · Certificate of authenticity"
                     : `Bead ${formatPrice(product.price)} + ${RUDRAKSHA_FORMS[rForm].label} in ${RUDRAKSHA_STRINGS[rString].label} ${formatPrice(rudrakshaPrice)}`
                   : setting === "loose"
-                  ? "Loose stone · Inclusive of all taxes · Certificate included"
-                  : `Gemstone ${formatPrice(product.price)} + ${METAL_RATES[metal].label} setting ${formatPrice(gemMetalPrice)} (${settingWeight}g @ ₹${METAL_RATES[metal].pricePerGram.toLocaleString("en-IN")}/g · live market rate)`}
+                    ? "Loose stone · Inclusive of all taxes · Certificate included"
+                    : `Gemstone ${formatPrice(product.price)} + ${METAL_RATES[metal].label} setting ${formatPrice(gemMetalPrice)} (${settingWeight}g @ ₹${METAL_RATES[metal].pricePerGram.toLocaleString("en-IN")}/g · live market rate)`}
               </p>
 
               {isRudraksha ? (
                 <>
                   {/* Rudraksha form selector */}
                   <div className="mt-8">
-                    <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Choose form</p>
+                    <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">
+                      Choose form
+                    </p>
                     <div className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-4">
                       {(Object.keys(RUDRAKSHA_FORMS) as RudrakshaFormKey[]).map((f) => (
                         <button
@@ -223,17 +237,25 @@ function ProductPage() {
                               : "border-gold/25 text-gold-soft hover:border-gold/60"
                           }`}
                         >
-                          <span className="block text-lg" aria-hidden>{RUDRAKSHA_FORMS[f].icon}</span>
-                          <span className="mt-1 block leading-tight">{RUDRAKSHA_FORMS[f].label}</span>
+                          <span className="block text-lg" aria-hidden>
+                            {RUDRAKSHA_FORMS[f].icon}
+                          </span>
+                          <span className="mt-1 block leading-tight">
+                            {RUDRAKSHA_FORMS[f].label}
+                          </span>
                         </button>
                       ))}
                     </div>
-                    <p className="mt-2 text-[10px] text-muted-foreground">{RUDRAKSHA_FORMS[rForm].note}</p>
+                    <p className="mt-2 text-[10px] text-muted-foreground">
+                      {RUDRAKSHA_FORMS[rForm].note}
+                    </p>
                   </div>
 
                   {/* Rudraksha stringing / capping */}
                   <div className="mt-6">
-                    <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Stringing / capping</p>
+                    <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">
+                      Stringing / capping
+                    </p>
                     <div className="mt-3 grid grid-cols-2 gap-2">
                       {(Object.keys(RUDRAKSHA_STRINGS) as RudrakshaStringKey[]).map((s) => {
                         const c = rudrakshaCost(rForm, s);
@@ -269,7 +291,9 @@ function ProductPage() {
                         exit={{ opacity: 0, height: 0 }}
                         className="mt-6 overflow-hidden"
                       >
-                        <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Bracelet size</p>
+                        <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">
+                          Bracelet size
+                        </p>
                         <div className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-4">
                           {RUDRAKSHA_SIZES.map((r) => (
                             <button
@@ -281,8 +305,12 @@ function ProductPage() {
                                   : "border-gold/25 text-gold-soft hover:border-gold/60"
                               }`}
                             >
-                              <span className="block font-medium">{r.size} · {r.label}</span>
-                              <span className="mt-0.5 block text-[10px] text-muted-foreground">{r.note}</span>
+                              <span className="block font-medium">
+                                {r.size} · {r.label}
+                              </span>
+                              <span className="mt-0.5 block text-[10px] text-muted-foreground">
+                                {r.note}
+                              </span>
                             </button>
                           ))}
                         </div>
@@ -297,7 +325,9 @@ function ProductPage() {
                 <>
                   {/* Gemstone Setting selector */}
                   <div className="mt-8">
-                    <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Choose setting</p>
+                    <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">
+                      Choose setting
+                    </p>
                     <div className="mt-3 grid grid-cols-3 gap-2">
                       {(["loose", "ring", "pendant"] as SettingKey[]).map((s) => (
                         <button
@@ -327,7 +357,9 @@ function ProductPage() {
                         exit={{ opacity: 0, height: 0 }}
                         className="mt-6 overflow-hidden"
                       >
-                        <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Choose metal</p>
+                        <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">
+                          Choose metal
+                        </p>
                         <div className="mt-3 grid grid-cols-2 gap-2">
                           {(Object.keys(METAL_RATES) as MetalKey[]).map((m) => {
                             const cost = metalCost(setting, m);
@@ -343,7 +375,8 @@ function ProductPage() {
                               >
                                 <span className="block font-medium">{METAL_RATES[m].label}</span>
                                 <span className="mt-0.5 block text-[10px] text-muted-foreground">
-                                  +{formatPrice(cost)} · ₹{METAL_RATES[m].pricePerGram.toLocaleString("en-IN")}/g
+                                  +{formatPrice(cost)} · ₹
+                                  {METAL_RATES[m].pricePerGram.toLocaleString("en-IN")}/g
                                 </span>
                               </button>
                             );
@@ -366,7 +399,9 @@ function ProductPage() {
                         className="mt-6 overflow-hidden"
                       >
                         <div className="flex items-baseline justify-between">
-                          <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">Ring size (Indian)</p>
+                          <p className="text-[10px] uppercase tracking-[0.3em] text-gold/70">
+                            Ring size (Indian)
+                          </p>
                           <button
                             onClick={() => setSizeGuideOpen(true)}
                             className="text-[11px] uppercase tracking-widest text-gold underline-offset-4 hover:underline"
@@ -406,13 +441,17 @@ function ProductPage() {
                       onClick={() => setQty((q) => Math.max(1, q - 1))}
                       className="grid h-11 w-11 place-items-center text-gold-soft hover:bg-gold/10"
                       aria-label="Decrease quantity"
-                    >−</button>
+                    >
+                      −
+                    </button>
                     <span className="min-w-8 text-center text-sm text-gold-soft">{qty}</span>
                     <button
                       onClick={() => setQty((q) => q + 1)}
                       className="grid h-11 w-11 place-items-center text-gold-soft hover:bg-gold/10"
                       aria-label="Increase quantity"
-                    >+</button>
+                    >
+                      +
+                    </button>
                   </div>
                   <button
                     onClick={handleAdd}
@@ -431,18 +470,18 @@ function ProductPage() {
 
               <div className="mt-10 space-y-3 border-t border-gold/15 pt-6 text-sm leading-relaxed text-muted-foreground">
                 <p>
-                  <span className="text-gold-soft">Origin:</span> Hand-selected from
-                  the world's finest mines — Colombia, Ceylon, Burma, Kashmir,
-                  and beyond, appropriate to this ratna.
+                  <span className="text-gold-soft">Origin:</span> Hand-selected from the world's
+                  finest mines — Colombia, Ceylon, Burma, Kashmir, and beyond, appropriate to this
+                  ratna.
                 </p>
                 <p>
-                  <span className="text-gold-soft">Energisation:</span> Consecrated
-                  as per Vedic scriptures on the appropriate <em>hora</em> before shipping.
+                  <span className="text-gold-soft">Energisation:</span> Consecrated as per Vedic
+                  scriptures on the appropriate <em>hora</em> before shipping.
                 </p>
                 <p>
-                  <span className="text-gold-soft">Guidance:</span> This{" "}
-                  {category.name} is the ratna of <em>{category.planet}</em>. Wear
-                  only after horoscope match — our Jyotish will guide you.
+                  <span className="text-gold-soft">Guidance:</span> This {category.name} is the
+                  ratna of <em>{category.planet}</em>. Wear only after horoscope match — our Jyotish
+                  will guide you.
                 </p>
               </div>
             </div>
@@ -453,8 +492,14 @@ function ProductPage() {
         <div className="mx-auto mt-20 grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
           <DetailCard title="Astrological Benefits" icon="✧">
             <ul className="space-y-1.5 text-sm text-muted-foreground">
-              <li>◈ Strengthens <span className="text-gold-soft">{category.planet}</span> in your kundli.</li>
-              <li>◈ Enhances the qualities associated with {category.name} — clarity, courage, prosperity.</li>
+              <li>
+                ◈ Strengthens <span className="text-gold-soft">{category.planet}</span> in your
+                kundli.
+              </li>
+              <li>
+                ◈ Enhances the qualities associated with {category.name} — clarity, courage,
+                prosperity.
+              </li>
               <li>◈ Balances doshas caused by an afflicted planet.</li>
               <li>◈ Recommended after a Jyotish reading of your birth chart.</li>
             </ul>
@@ -462,7 +507,10 @@ function ProductPage() {
 
           <DetailCard title="Dhaaran Vidhi (Wearing Ritual)" icon="🪔">
             <ol className="space-y-1.5 text-sm text-muted-foreground [counter-reset:step]">
-              <li>1. Wear on the auspicious day & hora of <span className="text-gold-soft">{category.planet}</span>.</li>
+              <li>
+                1. Wear on the auspicious day & hora of{" "}
+                <span className="text-gold-soft">{category.planet}</span>.
+              </li>
               <li>2. Cleanse in raw milk, Ganga jal, honey, curd, ghee (panchamrit).</li>
               <li>3. Chant the beej mantra 108 times.</li>
               <li>4. Wear on the correct finger in the recommended metal.</li>
@@ -492,11 +540,16 @@ function ProductPage() {
 
           <DetailCard title="Who Should Wear" icon="ॐ">
             <p className="text-sm text-muted-foreground">
-              Wear only after our Jyotish confirms that <span className="text-gold-soft">{category.planet}</span> is a
-              beneficial planet in your kundli — position, dasha, and yogas all matter.
-              <br /><br />
-              Not sure? <a href="https://wa.me/919664593780" className="text-gold underline">Chat with an Acharya</a> or
-              tap the ॥ button to consult our AI advisor.
+              Wear only after our Jyotish confirms that{" "}
+              <span className="text-gold-soft">{category.planet}</span> is a beneficial planet in
+              your kundli — position, dasha, and yogas all matter.
+              <br />
+              <br />
+              Not sure?{" "}
+              <a href="https://wa.me/919664593780" className="text-gold underline">
+                Chat with an Acharya
+              </a>{" "}
+              or tap the ॥ button to consult our AI advisor.
             </p>
           </DetailCard>
 
@@ -554,22 +607,34 @@ function ProductPage() {
         {sizeGuideOpen && (
           <>
             <motion.div
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
               onClick={() => setSizeGuideOpen(false)}
               className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm"
             />
             <motion.div
-              initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }}
+              initial={{ y: 40, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 40, opacity: 0 }}
               className="fixed inset-x-4 top-16 z-50 mx-auto max-h-[85svh] max-w-lg overflow-y-auto rounded-3xl border border-gold/30 bg-ink p-6 shadow-2xl md:inset-x-auto md:left-1/2 md:-translate-x-1/2"
             >
               <div className="flex items-center justify-between">
                 <h3 className="font-display text-xl text-gold-gradient">Ring size guide</h3>
-                <button onClick={() => setSizeGuideOpen(false)} className="grid h-9 w-9 place-items-center rounded-full border border-gold/30 text-gold-soft hover:bg-gold/10" aria-label="Close">✕</button>
+                <button
+                  onClick={() => setSizeGuideOpen(false)}
+                  className="grid h-9 w-9 place-items-center rounded-full border border-gold/30 text-gold-soft hover:bg-gold/10"
+                  aria-label="Close"
+                >
+                  ✕
+                </button>
               </div>
 
               <div className="mt-5 space-y-4 text-sm text-muted-foreground">
                 <div className="rounded-2xl border border-gold/20 p-4">
-                  <p className="mb-2 text-[10px] uppercase tracking-[0.3em] text-gold/70">Method 1 — String</p>
+                  <p className="mb-2 text-[10px] uppercase tracking-[0.3em] text-gold/70">
+                    Method 1 — String
+                  </p>
                   <ol className="space-y-1.5">
                     <li>1. Wrap a thin string around the base of the finger.</li>
                     <li>2. Mark where the string overlaps.</li>
@@ -578,7 +643,9 @@ function ProductPage() {
                   </ol>
                 </div>
                 <div className="rounded-2xl border border-gold/20 p-4">
-                  <p className="mb-2 text-[10px] uppercase tracking-[0.3em] text-gold/70">Method 2 — Existing ring</p>
+                  <p className="mb-2 text-[10px] uppercase tracking-[0.3em] text-gold/70">
+                    Method 2 — Existing ring
+                  </p>
                   <ol className="space-y-1.5">
                     <li>1. Take a ring that already fits comfortably.</li>
                     <li>2. Measure its inner diameter in mm.</li>
@@ -586,8 +653,8 @@ function ProductPage() {
                   </ol>
                 </div>
                 <p className="text-[11px] leading-relaxed">
-                  Tip: measure at the end of the day when fingers are slightly larger.
-                  For a knuckle-wide finger, pick one size larger.
+                  Tip: measure at the end of the day when fingers are slightly larger. For a
+                  knuckle-wide finger, pick one size larger.
                 </p>
               </div>
 
@@ -613,7 +680,8 @@ function ProductPage() {
               </div>
 
               <p className="mt-5 rounded-xl border border-gold/25 bg-gold/5 p-3 text-[11px] leading-relaxed text-gold-soft">
-                Need a size not listed? Send us your circumference in mm on WhatsApp — we craft custom sizes at no extra charge.
+                Need a size not listed? Send us your circumference in mm on WhatsApp — we craft
+                custom sizes at no extra charge.
               </p>
             </motion.div>
           </>
@@ -625,7 +693,15 @@ function ProductPage() {
   );
 }
 
-function DetailCard({ title, icon, children }: { title: string; icon: string; children: React.ReactNode }) {
+function DetailCard({
+  title,
+  icon,
+  children,
+}: {
+  title: string;
+  icon: string;
+  children: React.ReactNode;
+}) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -634,7 +710,9 @@ function DetailCard({ title, icon, children }: { title: string; icon: string; ch
       className="rounded-2xl border border-gold/20 bg-card p-6 backdrop-blur"
     >
       <div className="mb-3 flex items-center gap-2">
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-[image:var(--gradient-gold)] text-ink">{icon}</span>
+        <span className="grid h-9 w-9 place-items-center rounded-full bg-[image:var(--gradient-gold)] text-ink">
+          {icon}
+        </span>
         <h3 className="font-display text-lg text-foreground">{title}</h3>
       </div>
       {children}
