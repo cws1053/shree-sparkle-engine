@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as YellowSapphirePukhrajStoneRouteImport } from './routes/yellow-sapphire-pukhraj-stone'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as RudrakshaRouteImport } from './routes/rudraksha'
 import { Route as RubyManikStoneRouteImport } from './routes/ruby-manik-stone'
@@ -34,6 +35,11 @@ const YellowSapphirePukhrajStoneRoute =
     path: '/yellow-sapphire-pukhraj-stone',
     getParentRoute: () => rootRouteImport,
   } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShopRoute = ShopRouteImport.update({
   id: '/shop',
   path: '/shop',
@@ -136,6 +142,7 @@ export interface FileRoutesByFullPath {
   '/ruby-manik-stone': typeof RubyManikStoneRoute
   '/rudraksha': typeof RudrakshaRoute
   '/shop': typeof ShopRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/yellow-sapphire-pukhraj-stone': typeof YellowSapphirePukhrajStoneRoute
   '/category/$slug': typeof CategorySlugRoute
   '/product/$id': typeof ProductIdRoute
@@ -156,6 +163,7 @@ export interface FileRoutesByTo {
   '/ruby-manik-stone': typeof RubyManikStoneRoute
   '/rudraksha': typeof RudrakshaRoute
   '/shop': typeof ShopRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/yellow-sapphire-pukhraj-stone': typeof YellowSapphirePukhrajStoneRoute
   '/category/$slug': typeof CategorySlugRoute
   '/product/$id': typeof ProductIdRoute
@@ -177,6 +185,7 @@ export interface FileRoutesById {
   '/ruby-manik-stone': typeof RubyManikStoneRoute
   '/rudraksha': typeof RudrakshaRoute
   '/shop': typeof ShopRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/yellow-sapphire-pukhraj-stone': typeof YellowSapphirePukhrajStoneRoute
   '/category/$slug': typeof CategorySlugRoute
   '/product/$id': typeof ProductIdRoute
@@ -199,6 +208,7 @@ export interface FileRouteTypes {
     | '/ruby-manik-stone'
     | '/rudraksha'
     | '/shop'
+    | '/sitemap.xml'
     | '/yellow-sapphire-pukhraj-stone'
     | '/category/$slug'
     | '/product/$id'
@@ -219,6 +229,7 @@ export interface FileRouteTypes {
     | '/ruby-manik-stone'
     | '/rudraksha'
     | '/shop'
+    | '/sitemap.xml'
     | '/yellow-sapphire-pukhraj-stone'
     | '/category/$slug'
     | '/product/$id'
@@ -239,6 +250,7 @@ export interface FileRouteTypes {
     | '/ruby-manik-stone'
     | '/rudraksha'
     | '/shop'
+    | '/sitemap.xml'
     | '/yellow-sapphire-pukhraj-stone'
     | '/category/$slug'
     | '/product/$id'
@@ -260,6 +272,7 @@ export interface RootRouteChildren {
   RubyManikStoneRoute: typeof RubyManikStoneRoute
   RudrakshaRoute: typeof RudrakshaRoute
   ShopRoute: typeof ShopRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   YellowSapphirePukhrajStoneRoute: typeof YellowSapphirePukhrajStoneRoute
   CategorySlugRoute: typeof CategorySlugRoute
   ProductIdRoute: typeof ProductIdRoute
@@ -272,6 +285,13 @@ declare module '@tanstack/react-router' {
       path: '/yellow-sapphire-pukhraj-stone'
       fullPath: '/yellow-sapphire-pukhraj-stone'
       preLoaderRoute: typeof YellowSapphirePukhrajStoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/shop': {
@@ -412,6 +432,7 @@ const rootRouteChildren: RootRouteChildren = {
   RubyManikStoneRoute: RubyManikStoneRoute,
   RudrakshaRoute: RudrakshaRoute,
   ShopRoute: ShopRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   YellowSapphirePukhrajStoneRoute: YellowSapphirePukhrajStoneRoute,
   CategorySlugRoute: CategorySlugRoute,
   ProductIdRoute: ProductIdRoute,
