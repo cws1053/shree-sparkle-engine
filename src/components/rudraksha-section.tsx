@@ -1,44 +1,45 @@
 import { motion } from "motion/react";
 import { Link } from "@tanstack/react-router";
 
-// Real product images from the Shree Dev Ratna catalog (Natural-{N}-Mukhi series).
-const IMG = (n: number, v: number = 2) =>
-  `https://shreedevratna.com/wp-content/uploads/2026/07/Natural-${n}-Mukhi-Rudraksha-${v}.webp`;
+import { getPlaceholder } from "@/lib/placeholders";
+
+const DEFAULT_RUDRAKSHA = getPlaceholder("rudraksha");
+
 
 const RUDRAKSHA = [
-  { mukhi: "1", planet: "Sun · Surya", benefit: "Consciousness, authority, mokṣa", image: IMG(1) },
+  { mukhi: "1", planet: "Sun · Surya", benefit: "Consciousness, authority, mokṣa", image: DEFAULT_RUDRAKSHA },
   {
     mukhi: "2",
     planet: "Moon · Chandra",
     benefit: "Harmony in relationships & mind",
-    image: IMG(2),
+    image: DEFAULT_RUDRAKSHA,
   },
   {
     mukhi: "3",
     planet: "Mars · Mangal",
     benefit: "Confidence, past-karma release",
-    image: IMG(3, 3),
+    image: DEFAULT_RUDRAKSHA,
   },
   {
     mukhi: "4",
     planet: "Mercury · Budh",
     benefit: "Intellect, speech, learning",
-    image: IMG(4, 4),
+    image: DEFAULT_RUDRAKSHA,
   },
-  { mukhi: "5", planet: "Jupiter · Guru", benefit: "Wisdom, health, protection", image: IMG(5, 4) },
+  { mukhi: "5", planet: "Jupiter · Guru", benefit: "Wisdom, health, protection", image: DEFAULT_RUDRAKSHA },
   {
     mukhi: "6",
     planet: "Venus · Shukra",
     benefit: "Love, arts, family bliss",
-    image: "https://shreedevratna.com/wp-content/uploads/2026/07/Natural-6-Mukhi-Rudraksha.webp",
+    image: DEFAULT_RUDRAKSHA,
   },
-  { mukhi: "7", planet: "Saturn · Shani", benefit: "Wealth flow, obstacle removal", image: IMG(7) },
-  { mukhi: "8", planet: "Ketu / Ganesh", benefit: "Success, obstacle-breaker", image: IMG(8, 3) },
+  { mukhi: "7", planet: "Saturn · Shani", benefit: "Wealth flow, obstacle removal", image: DEFAULT_RUDRAKSHA },
+  { mukhi: "8", planet: "Ketu / Ganesh", benefit: "Success, obstacle-breaker", image: DEFAULT_RUDRAKSHA },
   {
     mukhi: "9",
     planet: "Durga · Bhairav",
     benefit: "Courage, fearlessness, śakti",
-    image: IMG(10),
+    image: DEFAULT_RUDRAKSHA,
   },
 ];
 
@@ -79,8 +80,7 @@ export function RudrakshaSection() {
                     loading="lazy"
                     className="relative h-full w-full rounded-full object-cover shadow-[0_10px_30px_-10px_oklch(0.35_0.1_40/.7)] transition group-hover:scale-105"
                     onError={(e) => {
-                      (e.currentTarget as HTMLImageElement).src =
-                        "https://shreedevratna.com/wp-content/uploads/2026/07/Natural-8-Mukhi-Rudraksha-3.webp";
+                      (e.currentTarget as HTMLImageElement).src = DEFAULT_RUDRAKSHA;
                     }}
                   />
                   <span className="absolute -bottom-2 left-1/2 grid h-7 min-w-7 -translate-x-1/2 place-items-center rounded-full bg-[image:var(--gradient-gold)] px-2 font-display text-xs font-bold text-ink shadow-lg">

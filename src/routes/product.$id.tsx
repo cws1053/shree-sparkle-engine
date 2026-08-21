@@ -1,4 +1,5 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
+import { getPlaceholder } from "@/lib/placeholders";
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { SiteNav, SiteFooter } from "@/components/site-nav";
@@ -155,11 +156,14 @@ function ProductPage() {
                   }}
                 />
                 <motion.img
-                  src={product.image}
+                  src={product.image && !product.image.includes("shreedevratna.com") ? product.image : getPlaceholder(category.slug)}
                   alt={product.title}
                   animate={{ y: [0, -10, 0] }}
                   transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
                   className="relative aspect-square w-full object-cover"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).src = getPlaceholder(category.slug);
+                  }}
                 />
                 {product.discount ? (
                   <span className="absolute left-4 top-4 rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase tracking-widest text-ink">

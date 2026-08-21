@@ -13,6 +13,7 @@ import { getCategory } from "@/lib/catalog";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 import { PlanetGlyph } from "@/components/planet-glyph";
+import { getPlaceholder } from "@/lib/placeholders";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -51,7 +52,13 @@ type Gem = {
   image: string;
 };
 
-const gemImg = (slug: string) => getCategory(slug)?.products?.[0]?.image ?? "";
+const gemImg = (slug: string) => {
+  const productImg = getCategory(slug)?.products?.[0]?.image;
+  if (!productImg || productImg.includes("shreedevratna.com")) {
+    return getPlaceholder(slug);
+  }
+  return productImg;
+};
 
 const GEMS: Gem[] = [
   {

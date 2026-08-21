@@ -5,6 +5,7 @@ import { SiteNav, SiteFooter } from "@/components/site-nav";
 import { ProductCard } from "@/components/product-card";
 import { type Category, type Product } from "@/lib/catalog";
 import { getCategoryInfo } from "@/lib/category-info";
+import { getPlaceholder } from "@/lib/placeholders";
 
 export type SortKey =
   | "featured"
@@ -129,11 +130,14 @@ export function CategoryView({ category }: { category: Category }) {
               }}
             />
             <motion.img
-              src={category.products[0]?.image}
+              src={category.products[0]?.image && !category.products[0].image.includes("shreedevratna.com") ? category.products[0].image : getPlaceholder(category.slug)}
               alt={category.name}
               animate={{ y: [0, -12, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
               className="relative h-full w-full rounded-full object-cover shadow-[var(--shadow-deep)] ring-1 ring-gold/30"
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).src = getPlaceholder(category.slug);
+              }}
             />
             <div className="pointer-events-none absolute inset-[-6%] rounded-full border border-gold/25 animate-spin-slow" />
             <div

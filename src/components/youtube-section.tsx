@@ -38,7 +38,7 @@ export function YouTubeSection() {
             >
               <div className="relative aspect-video overflow-hidden bg-ink">
                 <img
-                  src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`}
+                  src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`}
                   alt={v.title}
                   loading="lazy"
                   className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
