@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { useCart } from "@/lib/cart";
 import { formatPrice, type Category, type Product } from "@/lib/catalog";
+import { getPlaceholder } from "@/lib/placeholders";
 
 export function ProductCard({
   product,
@@ -36,10 +37,13 @@ export function ProductCard({
           }}
         />
         <img
-          src={product.image}
+          src={product.image && !product.image.includes("shreedevratna.com") ? product.image : getPlaceholder(category.slug)}
           alt={product.title}
           loading="lazy"
           className="relative h-full w-full object-cover transition duration-700 group-hover:scale-110"
+          onError={(e) => {
+            (e.currentTarget as HTMLImageElement).src = getPlaceholder(category.slug);
+          }}
         />
         {product.discount ? (
           <span className="absolute left-3 top-3 rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-ink">
