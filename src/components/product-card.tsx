@@ -37,7 +37,7 @@ export function ProductCard({
           }}
         />
         <img
-          src={product.image && !product.image.includes("shreedevratna.com") ? product.image : getPlaceholder(category.slug)}
+          src={product.image || getPlaceholder(category.slug)}
           alt={product.title}
           loading="lazy"
           className="relative h-full w-full object-cover transition duration-700 group-hover:scale-110"

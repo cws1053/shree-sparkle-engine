@@ -9,6 +9,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { RudrakshaSection } from "@/components/rudraksha-section";
 import { YouTubeSection } from "@/components/youtube-section";
+import { ReelsSection } from "@/components/reels-section";
 import { getCategory } from "@/lib/catalog";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -53,11 +54,8 @@ type Gem = {
 };
 
 const gemImg = (slug: string) => {
-  const productImg = getCategory(slug)?.products?.[0]?.image;
-  if (!productImg || productImg.includes("shreedevratna.com")) {
-    return getPlaceholder(slug);
-  }
-  return productImg;
+  const productImg = getCategory(slug)?.products?.find((p) => p.image)?.image;
+  return productImg || getPlaceholder(slug);
 };
 
 const GEMS: Gem[] = [
@@ -172,6 +170,7 @@ function Home() {
       <RudrakshaSection />
       <Difference />
       <PlanetCorrespondence />
+      <ReelsSection />
       <YouTubeSection />
       <Stats />
       <CTA />
