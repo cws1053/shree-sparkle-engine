@@ -89,9 +89,15 @@ export function RudrakshaSection() {
                 transition={{ delay: (i % 5) * 0.06 }}
                 whileHover={{ y: -8, rotate: 4 }}
               >
-                <Link to="/category/$slug" params={{ slug: "rudraksha" }} className={cardCls}>
-                  {inner}
-                </Link>
+                {r.productId ? (
+                  <Link to="/product/$id" params={{ id: r.productId }} className={cardCls}>
+                    {inner}
+                  </Link>
+                ) : (
+                  <Link to="/category/$slug" params={{ slug: "rudraksha" }} className={cardCls}>
+                    {inner}
+                  </Link>
+                )}
               </motion.div>
             );
           })}
