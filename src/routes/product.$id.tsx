@@ -66,6 +66,7 @@ function ProductPage() {
   const { add } = useCart();
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
+  const [activeImg, setActiveImg] = useState(0);
 
   const isRudraksha = category.slug === "rudraksha";
 
