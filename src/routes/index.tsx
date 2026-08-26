@@ -53,11 +53,8 @@ type Gem = {
 };
 
 const gemImg = (slug: string) => {
-  const productImg = getCategory(slug)?.products?.[0]?.image;
-  if (!productImg || productImg.includes("shreedevratna.com")) {
-    return getPlaceholder(slug);
-  }
-  return productImg;
+  const productImg = getCategory(slug)?.products?.find((p) => p.image)?.image;
+  return productImg || getPlaceholder(slug);
 };
 
 const GEMS: Gem[] = [
