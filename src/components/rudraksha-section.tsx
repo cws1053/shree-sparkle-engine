@@ -1,47 +1,32 @@
 import { motion } from "motion/react";
 import { Link } from "@tanstack/react-router";
 
+import { getRudrakshaByMukhi } from "@/lib/catalog";
 import { getPlaceholder } from "@/lib/placeholders";
 
 const DEFAULT_RUDRAKSHA = getPlaceholder("rudraksha");
 
-
-const RUDRAKSHA = [
-  { mukhi: "1", planet: "Sun · Surya", benefit: "Consciousness, authority, mokṣa", image: DEFAULT_RUDRAKSHA },
-  {
-    mukhi: "2",
-    planet: "Moon · Chandra",
-    benefit: "Harmony in relationships & mind",
-    image: DEFAULT_RUDRAKSHA,
-  },
-  {
-    mukhi: "3",
-    planet: "Mars · Mangal",
-    benefit: "Confidence, past-karma release",
-    image: DEFAULT_RUDRAKSHA,
-  },
-  {
-    mukhi: "4",
-    planet: "Mercury · Budh",
-    benefit: "Intellect, speech, learning",
-    image: DEFAULT_RUDRAKSHA,
-  },
-  { mukhi: "5", planet: "Jupiter · Guru", benefit: "Wisdom, health, protection", image: DEFAULT_RUDRAKSHA },
-  {
-    mukhi: "6",
-    planet: "Venus · Shukra",
-    benefit: "Love, arts, family bliss",
-    image: DEFAULT_RUDRAKSHA,
-  },
-  { mukhi: "7", planet: "Saturn · Shani", benefit: "Wealth flow, obstacle removal", image: DEFAULT_RUDRAKSHA },
-  { mukhi: "8", planet: "Ketu / Ganesh", benefit: "Success, obstacle-breaker", image: DEFAULT_RUDRAKSHA },
-  {
-    mukhi: "9",
-    planet: "Durga · Bhairav",
-    benefit: "Courage, fearlessness, śakti",
-    image: DEFAULT_RUDRAKSHA,
-  },
+const MUKHI_META: { mukhi: number; planet: string; benefit: string }[] = [
+  { mukhi: 1, planet: "Sun · Surya", benefit: "Consciousness, authority, mokṣa" },
+  { mukhi: 3, planet: "Mars · Mangal", benefit: "Confidence, past-karma release" },
+  { mukhi: 4, planet: "Mercury · Budh", benefit: "Intellect, speech, learning" },
+  { mukhi: 5, planet: "Jupiter · Guru", benefit: "Wisdom, health, protection" },
+  { mukhi: 6, planet: "Venus · Shukra", benefit: "Love, arts, family bliss" },
+  { mukhi: 7, planet: "Saturn · Shani", benefit: "Wealth flow, obstacle removal" },
+  { mukhi: 8, planet: "Ketu / Ganesh", benefit: "Success, obstacle-breaker" },
+  { mukhi: 10, planet: "Vishnu · All Grahas", benefit: "Shield from all directions" },
+  { mukhi: 12, planet: "Surya · Aditya", benefit: "Radiance, leadership, vitality" },
 ];
+
+const RUDRAKSHA = MUKHI_META.map((m) => {
+  const product = getRudrakshaByMukhi(m.mukhi);
+  return {
+    ...m,
+    mukhi: String(m.mukhi),
+    image: product?.image ?? DEFAULT_RUDRAKSHA,
+    productId: product?.id,
+  };
+});
 
 export function RudrakshaSection() {
   return (
