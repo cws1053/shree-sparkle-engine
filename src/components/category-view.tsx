@@ -130,7 +130,7 @@ export function CategoryView({ category }: { category: Category }) {
               }}
             />
             <motion.img
-              src={category.products[0]?.image && !category.products[0].image.includes("shreedevratna.com") ? category.products[0].image : getPlaceholder(category.slug)}
+              src={category.products.find((p) => p.image)?.image || getPlaceholder(category.slug)}
               alt={category.name}
               animate={{ y: [0, -12, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
