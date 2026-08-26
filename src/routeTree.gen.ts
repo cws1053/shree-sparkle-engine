@@ -22,6 +22,7 @@ import { Route as HessoniteGomedStoneRouteImport } from './routes/hessonite-gome
 import { Route as EmeraldPannaStoneRouteImport } from './routes/emerald-panna-stone'
 import { Route as DiamondHeeraStoneRouteImport } from './routes/diamond-heera-stone'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as CatsEyeLahsuniyaStoneRouteImport } from './routes/cats-eye-lahsuniya-stone'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as BlueSapphireNeelamStoneRouteImport } from './routes/blue-sapphire-neelam-stone'
@@ -95,6 +96,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CatsEyeLahsuniyaStoneRoute = CatsEyeLahsuniyaStoneRouteImport.update({
   id: '/cats-eye-lahsuniya-stone',
   path: '/cats-eye-lahsuniya-stone',
@@ -131,6 +137,7 @@ export interface FileRoutesByFullPath {
   '/blue-sapphire-neelam-stone': typeof BlueSapphireNeelamStoneRoute
   '/cart': typeof CartRoute
   '/cats-eye-lahsuniya-stone': typeof CatsEyeLahsuniyaStoneRoute
+  '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/diamond-heera-stone': typeof DiamondHeeraStoneRoute
   '/emerald-panna-stone': typeof EmeraldPannaStoneRoute
@@ -152,6 +159,7 @@ export interface FileRoutesByTo {
   '/blue-sapphire-neelam-stone': typeof BlueSapphireNeelamStoneRoute
   '/cart': typeof CartRoute
   '/cats-eye-lahsuniya-stone': typeof CatsEyeLahsuniyaStoneRoute
+  '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/diamond-heera-stone': typeof DiamondHeeraStoneRoute
   '/emerald-panna-stone': typeof EmeraldPannaStoneRoute
@@ -174,6 +182,7 @@ export interface FileRoutesById {
   '/blue-sapphire-neelam-stone': typeof BlueSapphireNeelamStoneRoute
   '/cart': typeof CartRoute
   '/cats-eye-lahsuniya-stone': typeof CatsEyeLahsuniyaStoneRoute
+  '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/diamond-heera-stone': typeof DiamondHeeraStoneRoute
   '/emerald-panna-stone': typeof EmeraldPannaStoneRoute
@@ -197,6 +206,7 @@ export interface FileRouteTypes {
     | '/blue-sapphire-neelam-stone'
     | '/cart'
     | '/cats-eye-lahsuniya-stone'
+    | '/checkout'
     | '/contact'
     | '/diamond-heera-stone'
     | '/emerald-panna-stone'
@@ -218,6 +228,7 @@ export interface FileRouteTypes {
     | '/blue-sapphire-neelam-stone'
     | '/cart'
     | '/cats-eye-lahsuniya-stone'
+    | '/checkout'
     | '/contact'
     | '/diamond-heera-stone'
     | '/emerald-panna-stone'
@@ -239,6 +250,7 @@ export interface FileRouteTypes {
     | '/blue-sapphire-neelam-stone'
     | '/cart'
     | '/cats-eye-lahsuniya-stone'
+    | '/checkout'
     | '/contact'
     | '/diamond-heera-stone'
     | '/emerald-panna-stone'
@@ -261,6 +273,7 @@ export interface RootRouteChildren {
   BlueSapphireNeelamStoneRoute: typeof BlueSapphireNeelamStoneRoute
   CartRoute: typeof CartRoute
   CatsEyeLahsuniyaStoneRoute: typeof CatsEyeLahsuniyaStoneRoute
+  CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
   DiamondHeeraStoneRoute: typeof DiamondHeeraStoneRoute
   EmeraldPannaStoneRoute: typeof EmeraldPannaStoneRoute
@@ -371,6 +384,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cats-eye-lahsuniya-stone': {
       id: '/cats-eye-lahsuniya-stone'
       path: '/cats-eye-lahsuniya-stone'
@@ -421,6 +441,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlueSapphireNeelamStoneRoute: BlueSapphireNeelamStoneRoute,
   CartRoute: CartRoute,
   CatsEyeLahsuniyaStoneRoute: CatsEyeLahsuniyaStoneRoute,
+  CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
   DiamondHeeraStoneRoute: DiamondHeeraStoneRoute,
   EmeraldPannaStoneRoute: EmeraldPannaStoneRoute,
