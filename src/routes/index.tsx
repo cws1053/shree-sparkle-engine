@@ -170,6 +170,7 @@ function Home() {
       <RudrakshaSection />
       <Difference />
       <PlanetCorrespondence />
+      <ReelsSection />
       <YouTubeSection />
       <Stats />
       <CTA />
