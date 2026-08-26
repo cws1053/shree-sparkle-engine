@@ -190,11 +190,17 @@ function CartPage() {
                   </span>
                 </div>
 
+                <Link
+                  to="/checkout"
+                  className="block w-full rounded-full bg-[image:var(--gradient-gold)] py-4 text-center text-sm font-medium uppercase tracking-widest text-ink shadow-[var(--shadow-gold)] transition hover:scale-[1.02]"
+                >
+                  Proceed to Checkout
+                </Link>
                 <a
                   href={`https://wa.me/919664593780?text=${whatsappMsg}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block w-full rounded-full bg-[image:var(--gradient-gold)] py-4 text-center text-sm font-medium uppercase tracking-widest text-ink shadow-[var(--shadow-gold)] transition hover:scale-[1.02]"
+                  className="mt-3 block w-full rounded-full border border-gold/40 py-4 text-center text-sm uppercase tracking-widest text-gold-soft transition hover:bg-gold/10"
                 >
                   Request Quote · WhatsApp
                 </a>
