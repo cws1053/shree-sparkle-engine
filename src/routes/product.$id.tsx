@@ -115,6 +115,9 @@ function ProductPage() {
     setTimeout(() => setAdded(false), 1600);
   };
 
+  const gallery = (product.images?.length ? product.images : [product.image]).filter(Boolean);
+  const mainImage = gallery[activeImg] || product.image || getPlaceholder(category.slug);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteNav />
