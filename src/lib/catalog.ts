@@ -4,11 +4,15 @@ export type Product = {
   id: string;
   title: string;
   image: string;
+  images?: string[];
   url: string;
   carats: number | null;
   priceOriginal: number | null;
   price: number | null;
   discount: number | null;
+  description?: string | null;
+  shortDescription?: string | null;
+  inStock?: boolean;
 };
 
 export type Category = {
