@@ -13,6 +13,7 @@ export type Product = {
   description?: string | null;
   shortDescription?: string | null;
   inStock?: boolean;
+  mukhi?: number | null;
 };
 
 export type Category = {
@@ -48,6 +49,10 @@ export function findRudrakshaProductId(mukhi: number | string): string | undefin
     list.find((p) => new RegExp(`(^|[^0-9])${n}[\\s-]*mukhi`, "i").test(p.title)) ||
     list.find((p) => p.id.startsWith(`${n}-mukhi`));
   return hit?.id ?? list[0]?.id;
+}
+
+export function getRudrakshaByMukhi(mukhi: number): Product | undefined {
+  return (catalog["rudraksha"]?.products ?? []).find((p) => p.mukhi === mukhi);
 }
 
 export function getProduct(id: string): { product: Product; category: Category } | undefined {
