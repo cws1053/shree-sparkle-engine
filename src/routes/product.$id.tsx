@@ -160,10 +160,11 @@ function ProductPage() {
                   }}
                 />
                 <motion.img
-                  src={product.image && !product.image.includes("shreedevratna.com") ? product.image : getPlaceholder(category.slug)}
+                  key={mainImage}
+                  src={mainImage}
                   alt={product.title}
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
                   className="relative aspect-square w-full object-cover"
                   onError={(e) => {
                     (e.currentTarget as HTMLImageElement).src = getPlaceholder(category.slug);
@@ -175,6 +176,29 @@ function ProductPage() {
                   </span>
                 ) : null}
               </div>
+              {gallery.length > 1 && (
+                <div className="mt-4 flex flex-wrap gap-3">
+                  {gallery.map((src, i) => (
+                    <button
+                      key={src}
+                      onClick={() => setActiveImg(i)}
+                      aria-label={`View image ${i + 1}`}
+                      className={`h-16 w-16 overflow-hidden rounded-xl border transition ${
+                        i === activeImg
+                          ? "border-gold shadow-[var(--shadow-gold)]"
+                          : "border-gold/20 opacity-70 hover:opacity-100"
+                      }`}
+                    >
+                      <img
+                        src={src}
+                        alt={`${product.title} view ${i + 1}`}
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
               <div className="mt-4 grid grid-cols-3 gap-3 text-center text-[10px] uppercase tracking-widest text-muted-foreground">
                 <div className="rounded-xl border border-gold/15 p-3">
                   <p className="text-gold-soft">Lab</p>
