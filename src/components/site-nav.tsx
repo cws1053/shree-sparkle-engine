@@ -81,12 +81,19 @@ export function SiteNav() {
               )}
             </AnimatePresence>
           </div>
+          <Link
+            to="/kundli-report"
+            className="text-sm uppercase tracking-widest text-gold transition hover:text-gold-soft"
+          >
+            Kundli Report
+          </Link>
           <a
             href="https://wa.me/919664593780"
             className="text-sm uppercase tracking-widest text-muted-foreground transition hover:text-gold"
           >
             Consult
           </a>
+
         </nav>
 
         <div className="flex items-center gap-2">
@@ -144,6 +151,14 @@ export function SiteNav() {
               >
                 All Gems
               </Link>
+              <Link
+                to="/kundli-report"
+                onClick={() => setOpen(false)}
+                className="rounded-lg px-3 py-3 font-display text-lg text-gold hover:bg-gold/10"
+              >
+                AI Kundli & Gemstone Report
+              </Link>
+
               <div className="mt-1 border-t border-gold/10 pt-2">
                 <p className="px-3 pb-2 text-[10px] uppercase tracking-[0.3em] text-gold/60">
                   Categories & Products

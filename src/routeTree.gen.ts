@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as YellowSapphirePukhrajStoneRouteImport } from './routes/yellow-sapphire-pukhraj-stone'
+import { Route as StoreAdminRouteImport } from './routes/store-admin'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as RudrakshaRouteImport } from './routes/rudraksha'
@@ -18,6 +19,7 @@ import { Route as RefundReturnsRouteImport } from './routes/refund-returns'
 import { Route as RedCoralMoongaStoneRouteImport } from './routes/red-coral-moonga-stone'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as PearlMotiStoneRouteImport } from './routes/pearl-moti-stone'
+import { Route as KundliReportRouteImport } from './routes/kundli-report'
 import { Route as HessoniteGomedStoneRouteImport } from './routes/hessonite-gomed-stone'
 import { Route as EmeraldPannaStoneRouteImport } from './routes/emerald-panna-stone'
 import { Route as DiamondHeeraStoneRouteImport } from './routes/diamond-heera-stone'
@@ -36,6 +38,11 @@ const YellowSapphirePukhrajStoneRoute =
     path: '/yellow-sapphire-pukhraj-stone',
     getParentRoute: () => rootRouteImport,
   } as any)
+const StoreAdminRoute = StoreAdminRouteImport.update({
+  id: '/store-admin',
+  path: '/store-admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -74,6 +81,11 @@ const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
 const PearlMotiStoneRoute = PearlMotiStoneRouteImport.update({
   id: '/pearl-moti-stone',
   path: '/pearl-moti-stone',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KundliReportRoute = KundliReportRouteImport.update({
+  id: '/kundli-report',
+  path: '/kundli-report',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HessoniteGomedStoneRoute = HessoniteGomedStoneRouteImport.update({
@@ -142,6 +154,7 @@ export interface FileRoutesByFullPath {
   '/diamond-heera-stone': typeof DiamondHeeraStoneRoute
   '/emerald-panna-stone': typeof EmeraldPannaStoneRoute
   '/hessonite-gomed-stone': typeof HessoniteGomedStoneRoute
+  '/kundli-report': typeof KundliReportRoute
   '/pearl-moti-stone': typeof PearlMotiStoneRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/red-coral-moonga-stone': typeof RedCoralMoongaStoneRoute
@@ -150,6 +163,7 @@ export interface FileRoutesByFullPath {
   '/rudraksha': typeof RudrakshaRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/store-admin': typeof StoreAdminRoute
   '/yellow-sapphire-pukhraj-stone': typeof YellowSapphirePukhrajStoneRoute
   '/category/$slug': typeof CategorySlugRoute
   '/product/$id': typeof ProductIdRoute
@@ -164,6 +178,7 @@ export interface FileRoutesByTo {
   '/diamond-heera-stone': typeof DiamondHeeraStoneRoute
   '/emerald-panna-stone': typeof EmeraldPannaStoneRoute
   '/hessonite-gomed-stone': typeof HessoniteGomedStoneRoute
+  '/kundli-report': typeof KundliReportRoute
   '/pearl-moti-stone': typeof PearlMotiStoneRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/red-coral-moonga-stone': typeof RedCoralMoongaStoneRoute
@@ -172,6 +187,7 @@ export interface FileRoutesByTo {
   '/rudraksha': typeof RudrakshaRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/store-admin': typeof StoreAdminRoute
   '/yellow-sapphire-pukhraj-stone': typeof YellowSapphirePukhrajStoneRoute
   '/category/$slug': typeof CategorySlugRoute
   '/product/$id': typeof ProductIdRoute
@@ -187,6 +203,7 @@ export interface FileRoutesById {
   '/diamond-heera-stone': typeof DiamondHeeraStoneRoute
   '/emerald-panna-stone': typeof EmeraldPannaStoneRoute
   '/hessonite-gomed-stone': typeof HessoniteGomedStoneRoute
+  '/kundli-report': typeof KundliReportRoute
   '/pearl-moti-stone': typeof PearlMotiStoneRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/red-coral-moonga-stone': typeof RedCoralMoongaStoneRoute
@@ -195,6 +212,7 @@ export interface FileRoutesById {
   '/rudraksha': typeof RudrakshaRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/store-admin': typeof StoreAdminRoute
   '/yellow-sapphire-pukhraj-stone': typeof YellowSapphirePukhrajStoneRoute
   '/category/$slug': typeof CategorySlugRoute
   '/product/$id': typeof ProductIdRoute
@@ -211,6 +229,7 @@ export interface FileRouteTypes {
     | '/diamond-heera-stone'
     | '/emerald-panna-stone'
     | '/hessonite-gomed-stone'
+    | '/kundli-report'
     | '/pearl-moti-stone'
     | '/privacy-policy'
     | '/red-coral-moonga-stone'
@@ -219,6 +238,7 @@ export interface FileRouteTypes {
     | '/rudraksha'
     | '/shop'
     | '/sitemap.xml'
+    | '/store-admin'
     | '/yellow-sapphire-pukhraj-stone'
     | '/category/$slug'
     | '/product/$id'
@@ -233,6 +253,7 @@ export interface FileRouteTypes {
     | '/diamond-heera-stone'
     | '/emerald-panna-stone'
     | '/hessonite-gomed-stone'
+    | '/kundli-report'
     | '/pearl-moti-stone'
     | '/privacy-policy'
     | '/red-coral-moonga-stone'
@@ -241,6 +262,7 @@ export interface FileRouteTypes {
     | '/rudraksha'
     | '/shop'
     | '/sitemap.xml'
+    | '/store-admin'
     | '/yellow-sapphire-pukhraj-stone'
     | '/category/$slug'
     | '/product/$id'
@@ -255,6 +277,7 @@ export interface FileRouteTypes {
     | '/diamond-heera-stone'
     | '/emerald-panna-stone'
     | '/hessonite-gomed-stone'
+    | '/kundli-report'
     | '/pearl-moti-stone'
     | '/privacy-policy'
     | '/red-coral-moonga-stone'
@@ -263,6 +286,7 @@ export interface FileRouteTypes {
     | '/rudraksha'
     | '/shop'
     | '/sitemap.xml'
+    | '/store-admin'
     | '/yellow-sapphire-pukhraj-stone'
     | '/category/$slug'
     | '/product/$id'
@@ -278,6 +302,7 @@ export interface RootRouteChildren {
   DiamondHeeraStoneRoute: typeof DiamondHeeraStoneRoute
   EmeraldPannaStoneRoute: typeof EmeraldPannaStoneRoute
   HessoniteGomedStoneRoute: typeof HessoniteGomedStoneRoute
+  KundliReportRoute: typeof KundliReportRoute
   PearlMotiStoneRoute: typeof PearlMotiStoneRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   RedCoralMoongaStoneRoute: typeof RedCoralMoongaStoneRoute
@@ -286,6 +311,7 @@ export interface RootRouteChildren {
   RudrakshaRoute: typeof RudrakshaRoute
   ShopRoute: typeof ShopRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  StoreAdminRoute: typeof StoreAdminRoute
   YellowSapphirePukhrajStoneRoute: typeof YellowSapphirePukhrajStoneRoute
   CategorySlugRoute: typeof CategorySlugRoute
   ProductIdRoute: typeof ProductIdRoute
@@ -298,6 +324,13 @@ declare module '@tanstack/react-router' {
       path: '/yellow-sapphire-pukhraj-stone'
       fullPath: '/yellow-sapphire-pukhraj-stone'
       preLoaderRoute: typeof YellowSapphirePukhrajStoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/store-admin': {
+      id: '/store-admin'
+      path: '/store-admin'
+      fullPath: '/store-admin'
+      preLoaderRoute: typeof StoreAdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -354,6 +387,13 @@ declare module '@tanstack/react-router' {
       path: '/pearl-moti-stone'
       fullPath: '/pearl-moti-stone'
       preLoaderRoute: typeof PearlMotiStoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kundli-report': {
+      id: '/kundli-report'
+      path: '/kundli-report'
+      fullPath: '/kundli-report'
+      preLoaderRoute: typeof KundliReportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hessonite-gomed-stone': {
@@ -446,6 +486,7 @@ const rootRouteChildren: RootRouteChildren = {
   DiamondHeeraStoneRoute: DiamondHeeraStoneRoute,
   EmeraldPannaStoneRoute: EmeraldPannaStoneRoute,
   HessoniteGomedStoneRoute: HessoniteGomedStoneRoute,
+  KundliReportRoute: KundliReportRoute,
   PearlMotiStoneRoute: PearlMotiStoneRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   RedCoralMoongaStoneRoute: RedCoralMoongaStoneRoute,
@@ -454,6 +495,7 @@ const rootRouteChildren: RootRouteChildren = {
   RudrakshaRoute: RudrakshaRoute,
   ShopRoute: ShopRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  StoreAdminRoute: StoreAdminRoute,
   YellowSapphirePukhrajStoneRoute: YellowSapphirePukhrajStoneRoute,
   CategorySlugRoute: CategorySlugRoute,
   ProductIdRoute: ProductIdRoute,
