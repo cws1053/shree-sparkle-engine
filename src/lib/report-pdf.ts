@@ -31,6 +31,8 @@ function ascii(s: string): string {
     .replace(/[“”]/g, '"')
     .replace(/₹/g, "Rs. ")
     .replace(/[^\x20-\x7E]/g, "")
+    .replace(/\(\s*\(([^()]*)\)\s*\)/g, "($1)")
+    .replace(/\(\s*\)/g, "")
     .replace(/\s{2,}/g, " ")
     .trim();
 }
@@ -466,7 +468,7 @@ export function buildReportPdf(report: Report, orderNo: string): jsPDF {
     table(
       ["Dosha", "Status", "Observation"],
       report.remedies.doshas.map((d) => [d.name, d.present ? "PRESENT" : "Not present", d.detail]),
-      [46, 26, CW - 72],
+      [44, 24, CW - 74],
     );
     bullets(report.remedies.doshas.map((d) => `${d.name} parihar: ${d.parihar}`));
   }
